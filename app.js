@@ -523,10 +523,25 @@
     });
   });
 
-  if ($('replay-intro-btn')) $('replay-intro-btn').addEventListener('click', () => {
-    closeAllSheets();
-    runLoader();
-  });
+  async function hardRefreshApp(btn) {
+    if (btn) btn.classList.add('spinning');
+    showToast('Refreshing Webs...');
+    try {
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.update().catch(() => {})));
+      }
+    } catch (e) {}
+    const u = new URL(location.href);
+    u.searchParams.set('_r', Date.now().toString(36));
+    location.replace(u.toString());
+  }
+  if ($('refresh-app-btn')) $('refresh-app-btn').addEventListener('click', () => hardRefreshApp($('refresh-app-btn')));
+  if ($('drawer-refresh-btn')) $('drawer-refresh-btn').addEventListener('click', () => hardRefreshApp($('drawer-refresh-btn')));
 
   // Edits & Approvals segmented control
 

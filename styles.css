@@ -1509,3 +1509,26 @@ html[data-mode="dark"] img[src*="black-diamond-logo"] {
 @media (min-width: 900px) and (max-width: 1180px) {
   #screen-packages.active { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Compact Refresh Icon Button */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-2);
+  cursor: pointer;
+  padding: 0;
+  transition: color .18s ease, border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.icon-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.icon-btn:active { transform: scale(.94); }
+.icon-btn.spinning svg { animation: websSpin .65s linear infinite; }
+@keyframes websSpin { to { transform: rotate(360deg); } }
