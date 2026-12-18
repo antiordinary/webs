@@ -17,6 +17,10 @@
   };
   const portalParam = (new URLSearchParams(window.location.search).get('portal') || '').toLowerCase();
   const LOCKED = PORTALS[portalParam] || null;
+  let activeSession = null;
+  function isClientLocked() {
+    return Boolean(LOCKED || (activeSession && activeSession.locked));
+  }
 
   const CLIENTS = {
     bd: {
@@ -225,15 +229,18 @@
 
   function supportUnlocked() {
     if (currentClient === 'ceo' && ceoSupportPreviewLocked) return false;
-    return CLIENTS[currentClient].subscribed !== false;
+    const c = CLIENTS[currentClient] || {};
+    if (c.isOnboarding) return true;
+    return c.subscribed !== false;
   }
 
   function renderSupport() {
     const a = $('home-wa-support');
+    const c = CLIENTS[currentClient] || {};
     const open = supportUnlocked();
     a.classList.toggle('locked', !open);
     a.querySelector('svg').outerHTML = open ? CHAT_ICON : LOCK_ICON;
-    $('support-sub').textContent = open ? 'Subscribers · Active Plan' : 'Care Plan Required';
+    $('support-sub').textContent = c.isOnboarding ? 'Onboarding · Direct WhatsApp' : (open ? 'Subscribers · Active Plan' : 'Care Plan Required');
     if (open) {
       a.setAttribute('href', SUPPORT_WA);
       a.setAttribute('target', '_blank');
@@ -241,10 +248,11 @@
       a.setAttribute('href', '#');
       a.removeAttribute('target');
     }
+    const locked = isClientLocked();
     const prev = $('ceo-support-preview');
-    if (prev) prev.style.display = (!LOCKED && currentClient === 'ceo') ? 'block' : 'none';
+    if (prev) prev.style.display = (!locked && currentClient === 'ceo') ? 'block' : 'none';
     const tPrev = $('ceo-trial-preview');
-    if (tPrev) tPrev.style.display = (!LOCKED && (currentClient === 'ceo' || currentClient === 'awtar')) ? 'block' : 'none';
+    if (tPrev) tPrev.style.display = (!locked && (currentClient === 'ceo' || currentClient === 'awtar')) ? 'block' : 'none';
   }
 
   const $ = (id) => document.getElementById(id);
@@ -328,7 +336,11 @@
   function pct(n) { return (n > 0 ? '+' : '') + Number(n).toFixed(1) + '%'; }
 
   function metricsFor(key) {
-    const mk = METRICS_KEY[key] || 'blackdiamond';
+    const mk = METRICS_KEY[key];
+    if (!mk) {
+      const cl = CLIENTS[key] || {};
+      return { gsc: { connected: false }, live: null, host: cl.domain || 'Onboarding', all: {} };
+    }
     const c = (LIVE_METRICS && LIVE_METRICS.clients && LIVE_METRICS.clients[mk]) || {};
     const host = METRICS_HOST[key] || 'blackdiamond.ae';
     const live = (c.live && c.live[host]) || null;
@@ -495,6 +507,13 @@
   }
 
   function realUpdates(key) {
+    const cl = CLIENTS[key];
+    if (cl && cl.isOnboarding) {
+      return localEvents(key).concat([
+        { title: 'Account created — ' + (cl.name || 'New Client'), sub: 'Package interest: ' + (cl.packageInterest || 'Not sure yet') + ' · Direct Support & Free Up preview ready', time: 'Today', kind: 'ok' },
+        { title: 'Google Search Console not connected yet', sub: (cl.domain || 'Your website') + ' · organic clicks and impressions will stream here once connected', time: 'Today', kind: 'info' }
+      ]);
+    }
     const m = metricsFor(key);
     const g = m.gsc, live = m.live;
     const stamp = fmtDubai(LIVE_METRICS.updatedAt);
@@ -533,7 +552,7 @@
 
   function loadLiveMetrics() {
     if (!window.fetch) return;
-    fetch('./data/live-metrics.json?v=25', { cache: 'no-store' })
+    fetch('./data/live-metrics.json?v=26', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
       .then((d) => {
         if (d && d.clients && d.updatedAt) {
@@ -583,8 +602,17 @@
     $('status-dot').classList.toggle('warn', key === 'ceo');
 
     const logo = $('client-logo');
-    logo.src = bdLogoSrc(c.logo);
-    logo.classList.toggle('invert-light', c.invertOnLight);
+    const logoLink = $('client-logo-link');
+    if (c.logo) {
+      logo.src = bdLogoSrc(c.logo);
+      logo.style.display = '';
+      if (logoLink) logoLink.style.display = '';
+    } else {
+      logo.removeAttribute('src');
+      logo.style.display = 'none';
+      if (logoLink) logoLink.style.display = 'none';
+    }
+    logo.classList.toggle('invert-light', Boolean(c.invertOnLight));
     logo.classList.toggle('gb-logo', key === 'gb');
     logo.classList.toggle('bd-logo', key === 'bd' || key === 'ceo');
     logo.alt = c.name || 'Client logo';
@@ -675,7 +703,7 @@
 
   // Webs globe Loading Screen
   // 0-1.4s globe draws (CSS) -> 1.3-1.7s green dot + "Webs" -> 1.7s "Welcome" typed letter by letter
-  // -> cursor keeps blinking ~1.35s -> smooth fade into Home. Tap anywhere to skip.
+  // -> calm hold across the 3.6s splash (webs-v26) -> smooth 0.6s fade into Sign In / portal. Tap anywhere to skip.
   let loaderTimers = [];
 
   function loaderClearTimers() {
@@ -703,7 +731,7 @@
     // Click / tap anywhere skips with the same smooth cross-fade
     loader.onclick = fadeOut;
     // Hold cleanly ~1.35s so globe + emerald pulse + Webs + tagline settle, then cross-fade smoothly
-    loaderTimers.push(setTimeout(fadeOut, 2400));
+    loaderTimers.push(setTimeout(fadeOut, 3600));
   }
 
   // Live time-of-day greeting (user's local clock)
@@ -801,7 +829,7 @@
 
   document.querySelectorAll('[data-set-client]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (LOCKED) return;
+      if (isClientLocked()) return;
       applyClient(btn.dataset.setClient);
       const t = CLIENT_THEME[btn.dataset.setClient];
       if (t) applyTheme(t);
@@ -2028,7 +2056,7 @@ function avatarSvg(id) {
         domain: rec.domain || 'Not provided',
         package: rec.packageLabel
       };
-      return fetch('https://formsubmit.co/ajax/itssauceyboii21@gmail.com', {
+      return fetch('https://formsubmit.co/ajax/aliifahed03@gmail.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload)
@@ -2298,11 +2326,316 @@ function avatarSvg(id) {
     });
   });
 
+  // ===================== webs-v26: Sign In, Create Account & Onboarding Portal =====================
+  const AUTH_SESSION_KEY = 'webs_auth_session';
+  const AUTH_ACCOUNTS_KEY = 'webs_accounts';
+
+  const BUILTIN_ACCOUNTS = [
+    { ids: ['ceo@webs.ae', 'ali@webs.ae', 'ali'], passwords: ['webs2026', 'ceo2026'], role: 'ceo', client: 'awtar', locked: false, theme: 'crimson', displayName: 'Ali', email: 'ceo@webs.ae' },
+    { ids: ['amir@awtarmusic.ae', 'awtar'], passwords: ['awtar2026'], role: 'client', client: 'awtar', locked: true, theme: 'crimson', displayName: 'Amir', email: 'amir@awtarmusic.ae' },
+    { ids: ['client@blackdiamond.ae', 'blackdiamond'], passwords: ['diamond2026'], role: 'client', client: 'bd', locked: true, theme: 'obsidian', displayName: 'Hassan', email: 'client@blackdiamond.ae' },
+    { ids: ['info@goldenballoon.ae', 'goldenballoon'], passwords: ['gb2026'], role: 'client', client: 'gb', locked: true, theme: 'navy-gold', displayName: 'Ali', email: 'info@goldenballoon.ae' }
+  ];
+
+  function loadCustomAccounts() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(AUTH_ACCOUNTS_KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function saveCustomAccounts(list) {
+    try { localStorage.setItem(AUTH_ACCOUNTS_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+
+  function loadStoredSession() {
+    try {
+      const raw = localStorage.getItem(AUTH_SESSION_KEY) || sessionStorage.getItem(AUTH_SESSION_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  function saveSession(session, remember) {
+    activeSession = session;
+    try {
+      localStorage.removeItem(AUTH_SESSION_KEY);
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      if (session) {
+        (remember ? localStorage : sessionStorage).setItem(AUTH_SESSION_KEY, JSON.stringify(session));
+      }
+    } catch (e) {}
+  }
+
+  function cleanWebsite(raw) {
+    return String(raw || '').trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+  }
+
+  function registerCustomClient(acc) {
+    const key = 'custom_' + acc.id;
+    const firstName = (acc.fullName || 'Client').trim().split(/\s+/)[0] || 'Client';
+    const domain = cleanWebsite(acc.website) || 'New website · Starting from scratch';
+    const fullUrl = cleanWebsite(acc.website) ? 'https://' + cleanWebsite(acc.website) + '/' : '#';
+    CLIENTS[key] = {
+      isOnboarding: true,
+      greeting: 'Hello ' + firstName,
+      status: 'Onboarding · Account Active',
+      name: acc.businessName || 'Your Business',
+      domain: domain,
+      email: acc.email || '',
+      pass: 'Your private account password',
+      logo: '',
+      invertOnLight: false,
+      subscribed: false,
+      packageInterest: acc.packageInterest || 'Not sure yet — advise me',
+      careName: 'Onboarding · ' + esc(acc.packageInterest || 'Package Selection'),
+      careDesc: 'Explore Packages, start your 7-day Free Up preview, or message Direct Support anytime.',
+      invoicePlan: 'Onboarding · ' + (acc.packageInterest || 'No active plan yet'),
+      invoiceAmount: 'AED 0',
+      invoiceStatus: 'Onboarding',
+      previewTitle: 'Your website preview will appear here',
+      editPages: [
+        { label: 'Home', url: fullUrl }
+      ],
+      updates: []
+    };
+    GREET_NAMES[key] = firstName;
+    CLIENT_THEME[key] = 'obsidian';
+    LIVE_SITES[key] = fullUrl;
+    CURRENT_PLAN[key] = null;
+    return key;
+  }
+
+  function showAuthScreen(defaultTab) {
+    const authEl = $('auth-screen');
+    if (authEl) authEl.hidden = false;
+    document.body.classList.add('auth-active');
+    document.body.classList.remove('client-locked');
+    setAuthTab(defaultTab || 'signin');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function hideAuthScreen() {
+    const authEl = $('auth-screen');
+    if (authEl) authEl.hidden = true;
+    document.body.classList.remove('auth-active');
+  }
+
+  function enterPortalForSession(session) {
+    activeSession = session;
+    hideAuthScreen();
+
+    let targetClient = session.client || 'awtar';
+    if (session.role === 'custom' && session.customAccount) {
+      targetClient = registerCustomClient(session.customAccount);
+    } else if (session.role === 'ceo') {
+      const saved = localStorage.getItem('webs_client');
+      if (saved && CLIENTS[saved] && !CLIENTS[saved].isOnboarding) targetClient = saved;
+    }
+
+    const locked = Boolean(session.locked);
+    document.body.classList.toggle('client-locked', locked);
+    if (locked && targetClient !== 'gb') {
+      document.querySelectorAll('[data-ceo-item="gb"], [data-set-client="gb"]').forEach((el) => { el.style.display = 'none'; });
+    } else {
+      document.querySelectorAll('[data-ceo-item="gb"], [data-set-client="gb"]').forEach((el) => { el.style.display = ''; });
+    }
+
+    switchTab('home');
+    applyClient(targetClient);
+    applyTheme(session.theme || CLIENT_THEME[targetClient] || 'obsidian');
+    applyMode(currentMode);
+  }
+
+  function setAuthTab(tab) {
+    const isSignup = tab === 'signup';
+    if ($('auth-tab-signin')) {
+      $('auth-tab-signin').classList.toggle('active', !isSignup);
+      $('auth-tab-signin').setAttribute('aria-selected', !isSignup ? 'true' : 'false');
+    }
+    if ($('auth-tab-signup')) {
+      $('auth-tab-signup').classList.toggle('active', isSignup);
+      $('auth-tab-signup').setAttribute('aria-selected', isSignup ? 'true' : 'false');
+    }
+    if ($('auth-form-signin')) $('auth-form-signin').hidden = isSignup;
+    if ($('auth-form-signup')) $('auth-form-signup').hidden = !isSignup;
+    if ($('signin-error')) $('signin-error').hidden = true;
+    if ($('signup-error')) $('signup-error').hidden = true;
+  }
+
+  document.querySelectorAll('[data-auth-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => setAuthTab(btn.dataset.authTab));
+  });
+
+  document.querySelectorAll('[data-toggle-pass]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const input = $(btn.dataset.togglePass);
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      const openSvg = btn.querySelector('.eye-open');
+      const closedSvg = btn.querySelector('.eye-closed');
+      if (openSvg) openSvg.hidden = show;
+      if (closedSvg) closedSvg.hidden = !show;
+      btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    });
+  });
+
+  if ($('auth-form-signin')) {
+    $('auth-form-signin').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const err = $('signin-error');
+      const id = ($('signin-id').value || '').trim().toLowerCase();
+      const pass = $('signin-pass').value || '';
+      const remember = $('signin-remember') ? $('signin-remember').checked : true;
+
+      if (!id || !pass) {
+        err.textContent = 'Please enter your email or username and password.';
+        err.hidden = false;
+        return;
+      }
+
+      const builtin = BUILTIN_ACCOUNTS.find((a) => a.ids.includes(id) && a.passwords.includes(pass));
+      if (builtin) {
+        err.hidden = true;
+        const sess = { role: builtin.role, client: builtin.client, locked: builtin.locked, theme: builtin.theme, email: builtin.email };
+        saveSession(sess, remember);
+        enterPortalForSession(sess);
+        showToast('Signed in');
+        return;
+      }
+
+      const custom = loadCustomAccounts().find((a) => (a.email || '').toLowerCase() === id && a.password === pass);
+      if (custom) {
+        err.hidden = true;
+        const sess = { role: 'custom', client: 'custom_' + custom.id, locked: true, theme: 'obsidian', email: custom.email, customAccount: custom };
+        saveSession(sess, remember);
+        enterPortalForSession(sess);
+        showToast('Welcome back, ' + custom.fullName.split(/\s+/)[0]);
+        return;
+      }
+
+      err.textContent = 'Invalid email/username or password. Please check your credentials and try again.';
+      err.hidden = false;
+    });
+  }
+
+  if ($('auth-form-signup')) {
+    $('auth-form-signup').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = $('signup-error');
+      const btn = $('signup-submit');
+      const fullName = ($('signup-name').value || '').trim();
+      const businessName = ($('signup-business').value || '').trim();
+      const website = ($('signup-website').value || '').trim();
+      const email = ($('signup-email').value || '').trim().toLowerCase();
+      const whatsapp = ($('signup-whatsapp').value || '').trim();
+      const password = $('signup-pass').value || '';
+      const packageInterest = ($('signup-package').value || 'Not sure yet — advise me').trim();
+
+      if (!fullName || !businessName || !email || !whatsapp || !password) {
+        err.textContent = 'Please complete all required fields.';
+        err.hidden = false;
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        err.textContent = 'Please enter a valid email address.';
+        err.hidden = false;
+        return;
+      }
+      if (password.length < 6) {
+        err.textContent = 'Password must be at least 6 characters.';
+        err.hidden = false;
+        return;
+      }
+
+      err.hidden = true;
+      btn.disabled = true;
+      const origLabel = btn.textContent;
+      btn.textContent = 'Creating Account...';
+
+      const acc = {
+        id: 'u' + Date.now().toString(36),
+        fullName,
+        businessName,
+        website,
+        email,
+        whatsapp,
+        password,
+        packageInterest,
+        createdAt: new Date().toISOString()
+      };
+
+      const existing = loadCustomAccounts().filter((a) => (a.email || '').toLowerCase() !== email);
+      existing.push(acc);
+      saveCustomAccounts(existing);
+
+      // Route warm lead email to aliifahed03@gmail.com via FormSubmit (non-blocking 3s timeout)
+      try {
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 3000) : null;
+        await fetch('https://formsubmit.co/ajax/aliifahed03@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          signal: ctrl ? ctrl.signal : undefined,
+          body: JSON.stringify({
+            _subject: 'New Webs Account Signup — ' + businessName,
+            _template: 'table',
+            _captcha: 'false',
+            full_name: fullName,
+            business_name: businessName,
+            website_url: website || 'Starting from scratch',
+            email: email,
+            whatsapp: whatsapp,
+            package_interest: packageInterest,
+            signed_up_at: new Date().toISOString()
+          })
+        }).catch(() => {});
+        if (timer) clearTimeout(timer);
+      } catch (ex) {}
+
+      btn.disabled = false;
+      btn.textContent = origLabel;
+
+      const sess = { role: 'custom', client: 'custom_' + acc.id, locked: true, theme: 'obsidian', email: acc.email, customAccount: acc };
+      saveSession(sess, true);
+      enterPortalForSession(sess);
+      showToast('Account created — welcome to Webs');
+    });
+  }
+
+  if ($('acct-signout')) {
+    $('acct-signout').addEventListener('click', () => {
+      closeAllSheets();
+      saveSession(null, false);
+      if (window.location.search.indexOf('portal=') !== -1 && window.history && window.history.replaceState) {
+        const cleanUrl = window.location.pathname + window.location.hash;
+        window.history.replaceState({}, '', cleanUrl);
+      }
+      if ($('signin-pass')) $('signin-pass').value = '';
+      showAuthScreen('signin');
+      showToast('Signed out');
+    });
+  }
+
   // Init
   document.body.setAttribute('data-screen', 'home');
-  applyClient(currentClient);
-  applyTheme(LOCKED ? LOCKED.theme : (CLIENT_THEME[currentClient] || 'crimson'));
   applyMode(currentMode);
   loadLiveMetrics();
+
+  if (LOCKED) {
+    activeSession = { role: 'client', client: LOCKED.client, locked: true, theme: LOCKED.theme };
+    hideAuthScreen();
+    applyClient(LOCKED.client);
+    applyTheme(LOCKED.theme);
+  } else {
+    const savedSess = loadStoredSession();
+    if (savedSess) {
+      enterPortalForSession(savedSess);
+    } else {
+      applyClient(currentClient);
+      applyTheme(CLIENT_THEME[currentClient] || 'crimson');
+      showAuthScreen('signin');
+    }
+  }
   runLoader();
 })();
