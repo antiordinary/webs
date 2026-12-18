@@ -3,7 +3,7 @@
   const WEBS_SUPPORT_CONFIG = {
     whatsappNumber: '971552335511',
     whatsappDisplay: '+971 55 233 5511',
-    email: 'support@webs.ae',
+    email: 'aliifahed03@gmail.com',
     label: 'Webs Customer Service'
   };
 
