@@ -1098,6 +1098,7 @@ body {
 .detail-list .chk { flex: none; margin-top: 3px; color: var(--accent); }
 .sheet-backdrop { background: rgba(15, 23, 42, 0.32); }
 .client-logo.gb-logo { height: 38px; max-width: 76px; }
+.client-logo.bd-logo { height: 46px; max-width: 72px; }
 
 /* Direct Support: subscribers-only lock */
 .action-card.locked { opacity: 0.92; }

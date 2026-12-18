@@ -26,7 +26,7 @@
       email: 'info@blackdiamond.ae',
       pass: 'Unlocked after private client login',
       logo: './assets/black-diamond-logo.svg',
-      invertOnLight: true,
+      invertOnLight: false,
       subscribed: true,
       leads: '29',
       visits: '1,290',
@@ -97,7 +97,7 @@
       email: 'admin@webs.ae',
       pass: 'Unlocked after private client login',
       logo: './assets/black-diamond-logo.svg',
-      invertOnLight: true,
+      invertOnLight: false,
       subscribed: true,
       leads: '67',
       visits: '3,130',
@@ -186,6 +186,7 @@
     logo.src = c.logo;
     logo.classList.toggle('invert-light', c.invertOnLight);
     logo.classList.toggle('gb-logo', key === 'gb');
+    logo.classList.toggle('bd-logo', key === 'bd' || key === 'ceo');
     logo.alt = c.name || 'Client logo';
     $('care-plan-name').innerHTML = c.careName || '01 Standard · <span class="num">AED 975</span>/mo';
     if ($('invoice-plan')) {
