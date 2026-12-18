@@ -1,4 +1,4 @@
-const CACHE = 'webs-v12';
+const CACHE = 'webs-v13';
 const ASSETS = [
   './',
   './index.html',
