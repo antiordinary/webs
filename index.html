@@ -2,9 +2,9 @@
 <html lang="en" data-theme="obsidian">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>webs — Client Portal</title>
-  <meta name="theme-color" content="#050507" id="meta-theme-color">
+  <meta name="theme-color" content="#F6F7F9" id="meta-theme-color">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="webs">
@@ -125,7 +125,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"/></svg>
             <div>
               <div class="action-title">Direct Support</div>
-              <div class="action-sub">WhatsApp priority line</div>
+              <div class="action-sub" id="support-sub">WhatsApp priority line</div>
             </div>
           </a>
         </div>
@@ -136,142 +136,123 @@
         </div>
         <div class="card" id="home-updates"></div>
 
+        <!-- Monthly Win Summary (moved from Billing) -->
+        <div class="card">
+          <div class="hero-top">
+            <span class="section-heading">Monthly Win Summary</span>
+            <span class="badge ok">December <span class="num">2026</span></span>
+          </div>
+          <div style="margin-top:10px">
+            <div class="kv-row"><span class="kv-key">WhatsApp inquiries</span><span class="num kv-val" id="win-wa">21</span></div>
+            <div class="kv-row"><span class="kv-key">Direct phone calls</span><span class="num kv-val" id="win-calls">8</span></div>
+            <div class="kv-row"><span class="kv-key">Total site visits</span><span class="num kv-val" id="win-visits">1,290</span></div>
+            <div class="kv-row"><span class="kv-key">Verified uptime</span><span class="num kv-val" style="color:var(--ok)">99.9%</span></div>
+            <div class="kv-row"><span class="kv-key">Edits completed</span><span class="num kv-val">3 updates live</span></div>
+          </div>
+        </div>
+
+
         <div class="card">
           <div class="hero-top">
             <div>
               <div class="section-label">Active Care Plan</div>
-              <div class="section-heading" style="margin-top:3px">01 Standard · <span class="num">AED 975</span>/mo</div>
+              <div class="section-heading" style="margin-top:3px" id="care-plan-name">01 Standard · <span class="num">AED 975</span>/mo</div>
             </div>
             <button class="btn sm accent-outline" type="button" data-go-tab="packages">Plans →</button>
           </div>
-          <div class="pkg-desc" style="margin-top:6px">Next invoice due <span class="num">1 Jan 2027</span> · Dedicated agent every Friday, <span class="num">9 AM – 5 PM</span>.</div>
+          <div class="pkg-desc" style="margin-top:6px" id="care-plan-desc">Next invoice due <span class="num">1 Jan 2027</span> · Dedicated agent every Friday, <span class="num">9 AM – 5 PM</span>.</div>
         </div>
       </section>
 
       <!-- SCREEN 2: PACKAGES -->
       <section class="screen" id="screen-packages">
-        <div class="serif page-title">Packages &amp; Plans</div>
-        <div class="page-sub" id="pkg-client-sub">Clear, fixed-price builds and monthly care plans.</div>
+        <div class="serif page-title">Packages</div>
+        <div class="page-sub" id="pkg-client-sub">Tap any plan to see the details.</div>
 
-        <!-- Start-Up Package -->
-        <div class="card highlight">
-          <div class="pkg-kicker">Start-Up Package · One-Time Build</div>
-          <div class="pkg-header">
-            <span class="serif pkg-name">Start-Up Package</span>
-            <span class="num pkg-price">AED 5,000 <span class="pkg-price-unit">one-time</span></span>
+        <div class="card highlight pkg-card" data-open-sheet="trial" role="button" tabindex="0" aria-label="Open 7-Day Free Trial details">
+          <div class="pkg-row">
+            <div class="pkg-title"><span class="serif pkg-name">7-Day Free Trial</span></div>
+            <span class="badge">Free</span>
           </div>
-          <p class="pkg-desc">Complete website build, Google &amp; social setup, business email, domain &amp; private server.</p>
-          <div class="pkg-footer">
-            <span class="num" style="font-size:13px;color:var(--text-3)">Split in 3 milestones · Full ownership</span>
-            <button class="btn sm accent-outline" type="button" data-open-sheet="startup">Read more →</button>
+          <div class="pkg-row pkg-row-price">
+            <span class="num pkg-price">AED 0 <span class="pkg-price-unit">/ 7 days</span></span>
+            <span class="pkg-chev" aria-hidden="true">›</span>
           </div>
+          <div class="pkg-line">Try our full website care free — zero commitment.</div>
         </div>
 
-        <div class="section-row">
-          <span class="section-label">Monthly Care &amp; Support Plans</span>
+        <div class="card highlight pkg-card" data-open-sheet="startup" role="button" tabindex="0" aria-label="Open Start-Up details">
+          <div class="pkg-row">
+            <div class="pkg-title"><span class="serif pkg-name">Start-Up</span></div>
+            <span class="badge">One-Time</span>
+          </div>
+          <div class="pkg-row pkg-row-price">
+            <span class="num pkg-price">AED 5,000 <span class="pkg-price-unit">one-time</span></span>
+            <span class="pkg-chev" aria-hidden="true">›</span>
+          </div>
+          <div class="pkg-line">Complete website launch with full ownership.</div>
+        </div>
+
+        <div class="section-row" style="margin-top:22px">
+          <span class="section-label">Monthly Care Plans</span>
           <span class="section-label"><span class="num">12</span>-month term</span>
         </div>
 
-        <!-- 01 Standard -->
-        <div class="card">
-          <div class="hero-top">
-            <div class="pkg-header" style="gap:8px">
-              <span class="num" style="font-size:13px;color:var(--text-3)">01</span>
-              <span class="serif pkg-name">Standard</span>
-            </div>
+        <div class="card pkg-card" data-open-sheet="standard" role="button" tabindex="0" aria-label="Open Standard details">
+          <div class="pkg-row">
+            <div class="pkg-title"><span class="num pkg-idx">01</span><span class="serif pkg-name">Standard</span></div>
             <span class="badge">Current Plan</span>
           </div>
-          <div class="hero-top" style="margin-top:6px">
-            <span class="num pkg-price">AED 975 <span class="pkg-price-unit">/ month</span></span>
-            <span class="num" style="font-size:13px;color:var(--text-3)">12 months</span>
+          <div class="pkg-row pkg-row-price">
+            <span class="num pkg-price">AED 975 <span class="pkg-price-unit">/ mo</span></span>
+            <span class="pkg-chev" aria-hidden="true">›</span>
           </div>
-          <ul class="pkg-list">
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Technical issues &amp; IT support</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Monthly automated check for bugs &amp; errors</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Standard adjustments only</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Dedicated agent every Friday, <span class="num">9 AM – 5 PM</span></span></li>
-          </ul>
+          <div class="pkg-line">Essential technical care &amp; Friday support.</div>
         </div>
 
-        <!-- 02 Premium -->
-        <div class="card">
-          <div class="hero-top">
-            <div class="pkg-header" style="gap:8px">
-              <span class="num" style="font-size:13px;color:var(--text-3)">02</span>
-              <span class="serif pkg-name">Premium</span>
-            </div>
-            <span class="num" style="font-size:13px;color:var(--text-3)">12 months</span>
+        <div class="card pkg-card" data-open-sheet="premium" role="button" tabindex="0" aria-label="Open Premium details">
+          <div class="pkg-row">
+            <div class="pkg-title"><span class="num pkg-idx">02</span><span class="serif pkg-name">Premium</span></div>
+            
           </div>
-          <div style="margin-top:6px">
-            <span class="num pkg-price">AED 1,750 <span class="pkg-price-unit">/ month</span></span>
+          <div class="pkg-row pkg-row-price">
+            <span class="num pkg-price">AED 1,750 <span class="pkg-price-unit">/ mo</span></span>
+            <span class="pkg-chev" aria-hidden="true">›</span>
           </div>
-          <ul class="pkg-list">
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Everything in Standard</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Weekly automated audits &amp; speed optimization</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Content, photo &amp; price edits up to <span class="num">4×</span> per month</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Monthly SEO &amp; Google Business updates</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Priority WhatsApp support (Mon–Fri)</span></li>
-          </ul>
-          <div class="pkg-footer">
-            <span style="font-size:13px;color:var(--text-3)">Active growth &amp; care</span>
-            <a class="btn sm accent-outline" href="https://wa.me/971542779840?text=Hello%20Ali%2C%20I%20would%20like%20to%20upgrade%20to%2002%20Premium%20(AED%201%2C750%2Fmo)." target="_blank" rel="noopener">Request Upgrade</a>
-          </div>
+          <div class="pkg-line">Weekly checks, monthly edits &amp; Google growth.</div>
         </div>
 
-        <!-- 03 Premium Plus -->
-        <div class="card">
-          <div class="hero-top">
-            <div class="pkg-header" style="gap:8px">
-              <span class="num" style="font-size:13px;color:var(--text-3)">03</span>
-              <span class="serif pkg-name">Premium Plus</span>
-            </div>
-            <span class="num" style="font-size:13px;color:var(--text-3)">12 months</span>
+        <div class="card pkg-card" data-open-sheet="premiumplus" role="button" tabindex="0" aria-label="Open Premium Plus details">
+          <div class="pkg-row">
+            <div class="pkg-title"><span class="num pkg-idx">03</span><span class="serif pkg-name">Premium Plus</span></div>
+            
           </div>
-          <div style="margin-top:6px">
-            <span class="num pkg-price">AED 4,000 <span class="pkg-price-unit">/ month</span></span>
+          <div class="pkg-row pkg-row-price">
+            <span class="num pkg-price">AED 4,000 <span class="pkg-price-unit">/ mo</span></span>
+            <span class="pkg-chev" aria-hidden="true">›</span>
           </div>
-          <ul class="pkg-list">
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Everything in Premium</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Daily health &amp; security checks</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Unlimited standard edits &amp; new landing pages</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Full SEO / GEO &amp; AI-crawler optimization</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>WhatsApp &amp; call lead tracking dashboard</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Dedicated <span class="num">7</span>-day priority support</span></li>
-          </ul>
-          <div class="pkg-footer">
-            <span style="font-size:13px;color:var(--text-3)">High-velocity websites</span>
-            <a class="btn sm accent-outline" href="https://wa.me/971542779840?text=Hello%20Ali%2C%20I%20would%20like%20to%20upgrade%20to%2003%20Premium%20Plus%20(AED%204%2C000%2Fmo)." target="_blank" rel="noopener">Request Upgrade</a>
-          </div>
+          <div class="pkg-line">Daily care, unlimited edits &amp; lead tracking.</div>
         </div>
 
-        <!-- 04 Titanium -->
-        <div class="card highlight">
-          <div class="hero-top">
-            <div class="pkg-header" style="gap:8px">
-              <span class="num" style="font-size:13px;color:var(--text-3)">04</span>
-              <span class="serif pkg-name">Titanium</span>
-            </div>
-            <span class="badge">Flagship · A to Z</span>
+        <div class="card highlight pkg-card" data-open-sheet="titanium" role="button" tabindex="0" aria-label="Open Titanium details">
+          <div class="pkg-row">
+            <div class="pkg-title"><span class="num pkg-idx">04</span><span class="serif pkg-name">Titanium</span></div>
+            <span class="badge">Flagship</span>
           </div>
-          <div style="margin-top:6px">
-            <span class="num pkg-price">From AED 10,000 <span class="pkg-price-unit">down · </span>AED 3,000 <span class="pkg-price-unit">/ month</span></span>
+          <div class="pkg-row pkg-row-price">
+            <span class="num pkg-price">From AED 10,000 <span class="pkg-price-unit">+ AED 3,000 / mo</span></span>
+            <span class="pkg-chev" aria-hidden="true">›</span>
           </div>
-          <p class="pkg-desc">Full electronic footprint from A to Z: custom animated web &amp; quotes, SEO/GEO &amp; <span class="num">46</span> AI crawlers, twice-daily audits, social media, WhatsApp/email leads dashboard, weekly lead gen &amp; business KPIs.</p>
-          <div class="pkg-footer">
-            <span style="font-size:13px;color:var(--text-3)">Complete digital engine</span>
-            <button class="btn sm primary" type="button" data-open-sheet="titanium">Read more →</button>
-          </div>
+          <div class="pkg-line">Complete digital presence managed A to Z.</div>
         </div>
 
         <!-- Guarantee & Terms -->
-        <div class="card">
-          <div class="pkg-kicker">90-Day Minimum &amp; Progress Guarantee</div>
-          <p class="pkg-desc" style="margin-top:4px">Minimum subscription is <span class="num">90</span> days to start noticing real change and generating leads — and if <span class="num">90</span> days pass without noticed progress, you receive a full refund of your payments.</p>
-        </div>
-
-        <div class="card">
-          <div class="section-heading" style="font-size:15px">Contract &amp; Ownership Terms</div>
-          <p class="pkg-desc" style="margin-top:6px">One-year signed contract; payments due on the <span class="num">1st</span> of each month. Early cancellation requires payment of <span class="num">1</span> month prior. All passwords and emails are handed back — no access is kept.</p>
+        <div class="card pkg-card terms-card" data-open-sheet="terms" role="button" tabindex="0" aria-label="Read full terms">
+          <div class="pkg-row">
+            <span class="section-heading" style="font-size:15px"><span class="num">90</span>-Day Progress Guarantee · Full Ownership</span>
+            <span class="pkg-chev" aria-hidden="true">›</span>
+          </div>
+          <div class="pkg-line">Full refund if you see no progress in <span class="num">90</span> days. Tap to read full terms ›</div>
         </div>
       </section>
 
@@ -324,7 +305,7 @@
           </div>
 
           <button class="btn primary full" type="button" id="send-edit-btn">Send Request →</button>
-          <div style="text-align:center;margin-top:8px;font-size:13px;color:var(--text-3)">Sent straight to our team on WhatsApp</div>
+          <div style="text-align:center;margin-top:8px;font-size:13px;color:var(--text-3)">Sent to our team on WhatsApp</div>
 
           <div class="card" style="margin-top:16px">
             <div class="hero-top">
@@ -375,63 +356,36 @@
         </div>
       </section>
 
-      <!-- SCREEN 4: PAY & SUMMARY -->
+      <!-- SCREEN 4: BILLING -->
       <section class="screen" id="screen-pay">
-        <div class="serif page-title">Pay &amp; Monthly Summary</div>
-        <div class="page-sub">Your performance this month and zero-fee payment details.</div>
+        <div class="serif page-title">Billing</div>
+        <div class="page-sub">Your monthly invoice and transfer details.</div>
 
-        <!-- Monthly Win Summary -->
-        <div class="card">
-          <div class="hero-top">
-            <span class="section-heading">Monthly Win Summary</span>
-            <span class="badge ok">December <span class="num">2026</span></span>
-          </div>
-          <div style="margin-top:10px">
-            <div class="kv-row"><span class="kv-key">WhatsApp inquiries</span><span class="num kv-val" id="win-wa">21</span></div>
-            <div class="kv-row"><span class="kv-key">Direct phone calls</span><span class="num kv-val" id="win-calls">8</span></div>
-            <div class="kv-row"><span class="kv-key">Total site visits</span><span class="num kv-val" id="win-visits">1,290</span></div>
-            <div class="kv-row"><span class="kv-key">Verified uptime</span><span class="num kv-val" style="color:var(--ok)">99.9%</span></div>
-            <div class="kv-row"><span class="kv-key">Edits completed</span><span class="num kv-val">3 updates live</span></div>
-          </div>
-        </div>
-
-        <!-- Amount Due -->
+        <!-- Current Invoice -->
         <div class="card highlight">
           <div class="hero-top">
-            <div>
-              <div class="section-label">Amount Due · <span class="num">INV-0412</span></div>
-              <div class="section-heading" style="margin-top:3px">Standard Care Plan · Monthly</div>
-            </div>
-            <span class="num" style="font-size:16px;color:var(--accent-strong)">AED 975</span>
+            <span class="section-label">Current Invoice</span>
+            <span class="badge ok" id="invoice-status">Paid</span>
           </div>
-
-          <div style="margin:14px 0;height:1px;background:var(--border)"></div>
-
-          <div class="pkg-kicker">01 // Bank Transfer (Zero Fees)</div>
-          <div style="margin-top:4px">
-            <div class="kv-row"><span class="kv-key">Bank</span><span class="kv-val">Sharjah Islamic Bank</span></div>
-            <div class="kv-row"><span class="kv-key">Account Name</span><span class="kv-val">ALI FAHED M B</span></div>
-            <div class="kv-row"><span class="kv-key">Account Number</span><span class="num kv-val">•••••••66001</span></div>
-            <div class="kv-row"><span class="kv-key">IBAN</span><span class="num kv-val" id="iban-value">AE96 •••• •••• •••• 66001</span></div>
-            <div class="kv-row"><span class="kv-key">SWIFT</span><span class="num kv-val">NBSHAEASXXX</span></div>
-            <div class="kv-row"><span class="kv-key">Currency</span><span class="kv-val">AED</span></div>
+          <div class="hero-top" style="margin-top:8px">
+            <div class="section-heading" id="invoice-plan">Standard Care Plan · Monthly</div>
+            <span class="num" style="font-size:16px;color:var(--text);font-weight:500" id="invoice-amount">AED 975</span>
           </div>
-
-          <div class="btn-row" style="margin-top:16px">
-            <button class="btn primary" type="button" id="copy-iban-btn">Copy IBAN</button>
-            <button class="btn" type="button" id="copy-all-bank-btn">Copy All Details</button>
-          </div>
+          <div class="kv-row" style="margin-top:8px"><span class="kv-key">Due date</span><span class="kv-val"><span class="num">1st</span> of each month</span></div>
         </div>
 
-        <!-- Online Payment Link -->
+        <!-- Bank Transfer Details -->
         <div class="card">
-          <div class="pkg-kicker">02 // Online Payment (Card / Apple Pay)</div>
-          <p class="pkg-desc" style="margin-top:4px">Prefer to pay by card or Apple Pay? Tap below to receive a secure payment link on WhatsApp.</p>
-          <a class="btn accent-outline full" style="margin-top:14px" href="https://wa.me/971542779840?text=Hello%20Ali%2C%20please%20send%20me%20the%20online%20payment%20link%20for%20INV-0412%20(AED%20975)." target="_blank" rel="noopener">Request Payment Link on WhatsApp →</a>
-          <div class="btn-row" style="margin-top:10px">
-            <a class="btn sm" href="https://wa.me/971542779840?text=Hello%20Ali%2C%20here%20is%20my%20payment%20receipt%20for%20INV-0412." target="_blank" rel="noopener">Send Receipt (WhatsApp)</a>
-            <a class="btn sm" href="mailto:ali@webs.ae?subject=Payment%20Receipt%20INV-0412">Send Receipt (Email)</a>
+          <div class="section-heading" style="margin-bottom:6px">Bank Transfer Details</div>
+          <div class="kv-row"><span class="kv-key">Bank</span><span class="kv-val">Sharjah Islamic Bank</span></div>
+          <div class="kv-row"><span class="kv-key">Account Name</span><span class="kv-val">ALI FAHED M B</span></div>
+          <div class="kv-row"><span class="kv-key">Account Number</span><span class="num kv-val">•••••••66001</span></div>
+          <div class="kv-row"><span class="kv-key">IBAN</span><span class="num kv-val" id="iban-value">AE96 •••• •••• •••• 66001</span></div>
+          <div class="kv-row"><span class="kv-key">SWIFT</span><span class="num kv-val">NBSHAEASXXX</span></div>
+          <div class="btn-row" style="margin-top:16px">
+            <button class="btn primary" type="button" id="copy-iban-btn">Copy IBAN</button>
           </div>
+          <a class="btn accent-outline full" style="margin-top:10px" href="https://wa.me/971542779840?text=Hello%20Ali%2C%20please%20send%20me%20the%20online%20payment%20link%20for%20INV-0412." target="_blank" rel="noopener">Request Payment Link on WhatsApp →</a>
         </div>
       </section>
 
@@ -483,6 +437,24 @@
             </div>
           </div>
 
+          <div class="card highlight" data-ceo-item="gb">
+            <div class="hero-top">
+              <div style="display:flex;align-items:center;gap:10px">
+                <img src="./assets/gb-logo.png" alt="Golden Balloon" style="height:32px;width:auto">
+                <div>
+                  <div class="section-heading">Golden Balloon</div>
+                  <div style="font-size:13px;color:var(--text-3)">goldenballoon.ae</div>
+                </div>
+              </div>
+              <span class="badge" id="ceo-badge-gb">CEO Managed · Flagship</span>
+            </div>
+            <p class="pkg-desc">goldenballoon.ae flagship site · managed directly by you, updated continuously.</p>
+            <div class="btn-row" style="margin-top:14px">
+              <button class="btn sm" type="button" data-preview-site="Golden Balloon (goldenballoon.ae)">Preview</button>
+              <button class="btn primary sm" type="button" data-publish-site="gb">GO · Publish</button>
+            </div>
+          </div>
+
           <div class="card">
             <div class="status-line">
               <span class="dot"></span>
@@ -495,7 +467,7 @@
         <div class="hero-top" style="margin-bottom:12px">
           <div>
             <div class="serif page-title" style="margin-bottom:2px">Ownership Vault</div>
-            <div class="page-sub" style="margin-bottom:0">Every domain, email &amp; backup belongs to you.</div>
+            <div class="page-sub" style="margin-bottom:0">Everything here belongs to you.</div>
           </div>
           <span class="badge ok"><span class="num">100%</span> Client Owned</span>
         </div>
@@ -539,21 +511,21 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
       <span>Home</span>
     </button>
-    <button class="tab-btn" type="button" data-tab="packages">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h6"/></svg>
-      <span>Packages</span>
-    </button>
     <button class="tab-btn" type="button" data-tab="edits">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
       <span>Edits</span>
     </button>
     <button class="tab-btn" type="button" data-tab="pay">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-      <span>Pay</span>
+      <span>Billing</span>
     </button>
     <button class="tab-btn" type="button" data-tab="vault">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
       <span id="vault-tab-label">Vault</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="packages">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h6"/></svg>
+      <span>Packages</span>
     </button>
   </nav>
 
@@ -569,28 +541,42 @@
       <div class="section-label">Choose Color Palette</div>
       <div class="theme-grid">
         <button class="theme-opt active" type="button" data-set-theme="obsidian">
-          <span class="theme-chip" style="background:linear-gradient(135deg,#050507 50%,#E2E8F0 50%)"></span>
-          <div><div style="font-size:13.5px;font-weight:600">Obsidian &amp; Silver</div><div style="font-size:11.5px;color:var(--text-3)">Pure black · crisp</div></div>
+          <span class="theme-chip" style="background:linear-gradient(135deg,#F6F7F9 50%,#111827 50%)"></span>
+          <div><div style="font-size:13.5px;font-weight:600">Alabaster &amp; Obsidian</div><div style="font-size:11.5px;color:var(--text-3)">Black Diamond · crisp light</div></div>
         </button>
         <button class="theme-opt" type="button" data-set-theme="navy">
-          <span class="theme-chip" style="background:linear-gradient(135deg,#0B1324 50%,#93C5FD 50%)"></span>
-          <div><div style="font-size:13.5px;font-weight:600">Midnight Navy</div><div style="font-size:11.5px;color:var(--text-3)">Deep navy · ice</div></div>
+          <span class="theme-chip" style="background:linear-gradient(135deg,#F4F7FB 50%,#1E3A5F 50%)"></span>
+          <div><div style="font-size:13.5px;font-weight:600">Porcelain Navy</div><div style="font-size:11.5px;color:var(--text-3)">Cool white · navy</div></div>
         </button>
         <button class="theme-opt" type="button" data-set-theme="ivory">
-          <span class="theme-chip" style="background:linear-gradient(135deg,#F8F8F6 50%,#111827 50%)"></span>
-          <div><div style="font-size:13.5px;font-weight:600">Clean Ivory Light</div><div style="font-size:11.5px;color:var(--text-3)">Daylight luxury</div></div>
+          <span class="theme-chip" style="background:linear-gradient(135deg,#F8F8F6 50%,#9A7B2F 50%)"></span>
+          <div><div style="font-size:13.5px;font-weight:600">Executive Ivory</div><div style="font-size:11.5px;color:var(--text-3)">CEO · warm white &amp; gold</div></div>
         </button>
         <button class="theme-opt" type="button" data-set-theme="crimson">
-          <span class="theme-chip" style="background:linear-gradient(135deg,#8B1E2B 50%,#F0D58C 50%)"></span>
-          <div><div style="font-size:13.5px;font-weight:600">Awtar Crimson</div><div style="font-size:11.5px;color:var(--text-3)">Wine · bright gold</div></div>
+          <span class="theme-chip" style="background:linear-gradient(135deg,#FAF8F5 50%,#8B1E2B 50%)"></span>
+          <div><div style="font-size:13.5px;font-weight:600">Awtar Ivory &amp; Maroon</div><div style="font-size:11.5px;color:var(--text-3)">Warm ivory · maroon &amp; gold</div></div>
+        </button>
+        <button class="theme-opt" type="button" data-set-theme="navy-gold">
+          <span class="theme-chip" style="background:linear-gradient(135deg,#F6F8F7 50%,#0E3B2E 50%)"></span>
+          <div><div style="font-size:13.5px;font-weight:600">Sage &amp; Navy Green</div><div style="font-size:11.5px;color:var(--text-3)">Golden Balloon · ivory sage</div></div>
         </button>
       </div>
 
       <div class="section-label" style="margin-top:20px">Switch Client / Role</div>
       <div class="pill-row" style="margin-top:10px">
         <button class="choice-pill active" type="button" data-set-client="bd">Hassan · Black Diamond</button>
+        <button class="choice-pill" type="button" data-set-client="gb">Ali · Golden Balloon</button>
         <button class="choice-pill" type="button" data-set-client="awtar">Ameer · Awtar</button>
         <button class="choice-pill" type="button" data-set-client="ceo">Ali · CEO Mode</button>
+      </div>
+
+      <div id="ceo-support-preview" style="display:none;margin-top:20px;padding-top:14px;border-top:1px solid var(--border)">
+        <div class="section-label">CEO Preview · Direct Support Lock</div>
+        <div class="pill-row" style="margin-top:10px">
+          <button class="choice-pill active" type="button" data-support-preview="on">Subscribed client</button>
+          <button class="choice-pill" type="button" data-support-preview="off">Not subscribed</button>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-3);margin-top:8px">Preview only — shows how non-subscribers see Direct Support on Home.</div>
       </div>
 
       <div style="margin-top:20px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
@@ -600,102 +586,185 @@
     </div>
   </div>
 
-  <!-- Read More Drawer: Start-Up Package -->
+  <!-- Detail Drawer: 7-Day Free Trial -->
+  <div class="sheet-backdrop" id="sheet-trial">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="pkg-kicker" style="margin-bottom:2px">Free · No Commitment</div>
+          <div class="serif" style="font-size:21px">7-Day Free Trial</div>
+        </div>
+        <button class="btn sm" type="button" data-close-sheet>Close</button>
+      </div>
+      <div class="num sheet-price">AED 0 / 7 days</div>
+      <ul class="detail-list">
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Full technical check of your website</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Speed &amp; uptime audit</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span class="num">1</span> free quick edit</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Direct WhatsApp support</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>No card required</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Cancel or continue anytime</span></li>
+      </ul>
+      <a class="btn primary full" href="https://wa.me/971542779840?text=Hello%20Ali%2C%20I%20would%20like%20to%20start%20the%207-Day%20Free%20Trial." target="_blank" rel="noopener">Start 7-Day Free Trial</a>
+    </div>
+  </div>
+
+  <!-- Detail Drawer: Start-Up -->
   <div class="sheet-backdrop" id="sheet-startup">
     <div class="sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
         <div>
-          <div class="pkg-kicker" style="margin-bottom:2px">One-Time Build · Full Ownership</div>
-          <div class="serif" style="font-size:21px">Start-Up Package</div>
+          <div class="pkg-kicker" style="margin-bottom:2px">One-Time Build</div>
+          <div class="serif" style="font-size:21px">Start-Up</div>
         </div>
         <button class="btn sm" type="button" data-close-sheet>Close</button>
       </div>
-      <div class="num" style="font-size:16px;color:var(--accent-strong);margin-bottom:14px">AED 5,000 one-time</div>
-      <div class="card-inner" style="margin-bottom:12px">
-        <div class="timeline-item"><div><div class="timeline-title">Google Presence</div><div class="timeline-sub">Google account setup, Google images, location &amp; working hours.</div></div></div>
-        <div class="timeline-item"><div><div class="timeline-title">Social Media &amp; Snapchat</div><div class="timeline-sub">Linked WhatsApp, Facebook, LinkedIn, Instagram &amp; Snapchat location filter.</div></div></div>
-        <div class="timeline-item"><div><div class="timeline-title">Custom Website Build</div><div class="timeline-sub">Refined website layout tailored to your industry &amp; services.</div></div></div>
-        <div class="timeline-item"><div><div class="timeline-title">Email, Domain &amp; Private Server</div><div class="timeline-sub">Business email, domain name &amp; private server for database storage.</div></div></div>
-        <div class="timeline-item"><div><div class="timeline-title">Full Credentials Handover</div><div class="timeline-sub">Complete sheet of usernames &amp; passwords given to the owner.</div></div></div>
-      </div>
-      <div class="section-label" style="margin:14px 0 8px">Payment Schedule</div>
-      <div class="card-inner" style="margin-bottom:12px">
-        <div class="kv-row"><span class="kv-key"><span class="num">01</span> · Upfront</span><span class="num kv-val">AED 2,000</span></div>
-        <div class="kv-row"><span class="kv-key"><span class="num">02</span> · At 90% ready</span><span class="num kv-val">AED 2,000</span></div>
-        <div class="kv-row"><span class="kv-key"><span class="num">03</span> · Once live</span><span class="num kv-val">AED 1,000</span></div>
-      </div>
-      <p class="pkg-desc">One-time build — no ongoing assistance, updates, or daily/weekly checks. Ideal if you've just opened and want to set your standards right from day one, then upgrade to a monthly Care Plan whenever needed.</p>
+      <div class="num sheet-price">AED 5,000 one-time</div>
+      <ul class="detail-list">
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Google presence set up</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Social media &amp; Snapchat filter</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Custom website build</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Business email, domain &amp; private server</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Full credentials handover</span></li>
+      </ul>
+      <p class="pkg-line" style="margin-bottom:16px">Paid in <span class="num">3</span> milestones: <span class="num">AED 2,000</span> · <span class="num">AED 2,000</span> · <span class="num">AED 1,000</span>.</p>
+      <a class="btn primary full" href="https://wa.me/971542779840?text=Hello%20Ali%2C%20I%20would%20like%20to%20request%20the%20Start-Up%20Package%20(AED%205%2C000)." target="_blank" rel="noopener">Request This Plan</a>
     </div>
   </div>
 
-  <!-- Read More Drawer: Titanium -->
+  <!-- Detail Drawer: Standard -->
+  <div class="sheet-backdrop" id="sheet-standard">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="pkg-kicker" style="margin-bottom:2px">01 · Monthly Care · 12 Months</div>
+          <div class="serif" style="font-size:21px">Standard</div>
+        </div>
+        <button class="btn sm" type="button" data-close-sheet>Close</button>
+      </div>
+      <div class="num sheet-price">AED 975 / mo</div>
+      <ul class="detail-list">
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Technical issues &amp; IT support</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Monthly automated bug &amp; error check</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Standard adjustments</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Dedicated agent every Friday, <span class="num">9 AM – 5 PM</span></span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span class="num">90</span>-day progress guarantee</span></li>
+      </ul>
+      <a class="btn primary full" href="https://wa.me/971542779840?text=Hello%20Ali%2C%20I%20would%20like%20to%20request%2001%20Standard%20(AED%20975%2Fmo)." target="_blank" rel="noopener">Request This Plan</a>
+    </div>
+  </div>
+
+  <!-- Detail Drawer: Premium -->
+  <div class="sheet-backdrop" id="sheet-premium">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="pkg-kicker" style="margin-bottom:2px">02 · Monthly Care · 12 Months</div>
+          <div class="serif" style="font-size:21px">Premium</div>
+        </div>
+        <button class="btn sm" type="button" data-close-sheet>Close</button>
+      </div>
+      <div class="num sheet-price">AED 1,750 / mo</div>
+      <ul class="detail-list">
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Everything in Standard</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Weekly audits &amp; speed optimization</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Edits up to <span class="num">4×</span> per month</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Monthly SEO &amp; Google Business updates</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Priority WhatsApp support, Mon–Fri</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span class="num">90</span>-day progress guarantee</span></li>
+      </ul>
+      <a class="btn primary full" href="https://wa.me/971542779840?text=Hello%20Ali%2C%20I%20would%20like%20to%20upgrade%20to%2002%20Premium%20(AED%201%2C750%2Fmo)." target="_blank" rel="noopener">Request Upgrade</a>
+    </div>
+  </div>
+
+  <!-- Detail Drawer: Premium Plus -->
+  <div class="sheet-backdrop" id="sheet-premiumplus">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="pkg-kicker" style="margin-bottom:2px">03 · Monthly Care · 12 Months</div>
+          <div class="serif" style="font-size:21px">Premium Plus</div>
+        </div>
+        <button class="btn sm" type="button" data-close-sheet>Close</button>
+      </div>
+      <div class="num sheet-price">AED 4,000 / mo</div>
+      <ul class="detail-list">
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Everything in Premium</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Daily health &amp; security checks</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Unlimited standard edits &amp; new pages</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Full SEO, GEO &amp; AI search optimization</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>WhatsApp &amp; call lead tracking</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Priority support, <span class="num">7</span> days a week</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span class="num">90</span>-day progress guarantee</span></li>
+      </ul>
+      <a class="btn primary full" href="https://wa.me/971542779840?text=Hello%20Ali%2C%20I%20would%20like%20to%20upgrade%20to%2003%20Premium%20Plus%20(AED%204%2C000%2Fmo)." target="_blank" rel="noopener">Request Upgrade</a>
+    </div>
+  </div>
+
+  <!-- Detail Drawer: Titanium -->
   <div class="sheet-backdrop" id="sheet-titanium">
     <div class="sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
         <div>
-          <div class="pkg-kicker" style="margin-bottom:2px">Flagship Tier · Full Digital Footprint</div>
-          <div class="serif" style="font-size:21px">04 Titanium — A to Z</div>
+          <div class="pkg-kicker" style="margin-bottom:2px">04 · Flagship</div>
+          <div class="serif" style="font-size:21px">Titanium</div>
         </div>
         <button class="btn sm" type="button" data-close-sheet>Close</button>
       </div>
-      <div class="num" style="font-size:15px;color:var(--accent-strong);margin-bottom:14px">From AED 10,000 down · AED 3,000 / month</div>
+      <div class="num sheet-price">From AED 10,000 + AED 3,000 / mo</div>
+      <ul class="detail-list">
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Custom animated website &amp; quotes</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>SEO, GEO &amp; AI search readiness</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Twice-daily automated checks</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Social media management</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>WhatsApp &amp; email leads dashboard</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Weekly lead generation &amp; business KPIs</span></li>
+      </ul>
+      <a class="btn primary full" href="https://wa.me/971542779840?text=Hello%20Ali%2C%20I%20would%20like%20to%20request%20a%20Titanium%20consultation." target="_blank" rel="noopener">Request This Plan</a>
+    </div>
+  </div>
 
-      <div class="card-inner" style="margin-bottom:10px">
-        <div class="pkg-kicker">01 Architecture &amp; Animated Experience</div>
-        <ul class="pkg-list" style="margin-top:6px">
-          <li><span>Custom static HTML5 / CSS3 / JS build on an edge CDN — fast loading, no CMS or plugin bloat</span></li>
-          <li><span>Animated pages &amp; auto-rotating <span class="num">360°</span> product media, with lightweight mobile versions</span></li>
-          <li><span>Animated quote creation — structured quote-request builder with WhatsApp &amp; call routing</span></li>
-          <li><span>Integrated payment link for online client payments &amp; refreshed gallery images</span></li>
-        </ul>
+  <!-- Detail Drawer: Our Promise -->
+  <div class="sheet-backdrop" id="sheet-terms">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="pkg-kicker" style="margin-bottom:2px">Terms &amp; Guarantee</div>
+          <div class="serif" style="font-size:21px">Our Promise</div>
+        </div>
+        <button class="btn sm" type="button" data-close-sheet>Close</button>
       </div>
+      <ul class="detail-list">
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span class="num">90</span>-day minimum to see real progress</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Full refund if <span class="num">90</span> days pass with no noticed progress</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span class="num">1</span>-year contract, due on the <span class="num">1st</span> of each month</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span class="num">1</span> month notice for early cancellation</span></li>
+        <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>All passwords &amp; emails handed back to you</span></li>
+      </ul>
+      <a class="btn primary full" href="https://wa.me/971542779840?text=Hello%20Ali%2C%20I%20have%20a%20question%20about%20the%20package%20terms." target="_blank" rel="noopener">Ask a Question</a>
+    </div>
+  </div>
 
-      <div class="card-inner" style="margin-bottom:10px">
-        <div class="pkg-kicker">02 Security &amp; Form Hardening</div>
-        <ul class="pkg-list" style="margin-top:6px">
-          <li><span>Full HTTPS with HSTS, Content-Security &amp; browser security headers</span></li>
-          <li><span>Spam-hardened quote forms: honeypot, submit-time check &amp; server-side validation</span></li>
-          <li><span>Client-side asset protection &amp; consent management</span></li>
-        </ul>
+  <!-- Direct Support: subscribers-only notice -->
+  <div class="sheet-backdrop" id="sheet-support-locked">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="pkg-kicker" style="margin-bottom:2px">Subscribers Only</div>
+          <div class="serif" style="font-size:21px">Direct Support</div>
+        </div>
+        <button class="btn sm" type="button" data-close-sheet>Close</button>
       </div>
-
-      <div class="card-inner" style="margin-bottom:10px">
-        <div class="pkg-kicker">03 Technical SEO &amp; SERP Ranking</div>
-        <ul class="pkg-list" style="margin-top:6px">
-          <li><span>XML &amp; Image sitemaps, canonicals, Open Graph, Schema.org JSON-LD @graph</span></li>
-          <li><span>Google Search Console API, real-time IndexNow &amp; weekly UAE SERP keyword reports</span></li>
-        </ul>
-      </div>
-
-      <div class="card-inner" style="margin-bottom:10px">
-        <div class="pkg-kicker">04 GEO &amp; AI Crawler Readiness</div>
-        <ul class="pkg-list" style="margin-top:6px">
-          <li><span>Structured <span class="mono">/llms.txt</span> &amp; <span class="mono">/llms-full.txt</span> fact sheets for accurate AI citations</span></li>
-          <li><span><span class="mono">/robots.txt</span> configured for <span class="num">46</span> search &amp; AI crawlers (ChatGPT, Claude, Perplexity, Google, Apple, Meta)</span></li>
-          <li><span>AI search listings, Google Business Profile, Bing Places &amp; UAE directories</span></li>
-        </ul>
-      </div>
-
-      <div class="card-inner" style="margin-bottom:10px">
-        <div class="pkg-kicker">05 Twice-Daily Automated Checks</div>
-        <ul class="pkg-list" style="margin-top:6px">
-          <li><span>Twice-daily headless browser audits: uptime, images, mobile &amp; desktop layout, SSL</span></li>
-          <li><span>Search Console indexing watch, Google Business review monitoring &amp; daily AI visibility watch</span></li>
-        </ul>
-      </div>
-
-      <div class="card-inner" style="margin-bottom:14px">
-        <div class="pkg-kicker">06 Brand, Social &amp; Leads Engine</div>
-        <ul class="pkg-list" style="margin-top:6px">
-          <li><span>Social media management &amp; unified brand image across all platforms</span></li>
-          <li><span>Unified WhatsApp &amp; Email dashboard for texts and new leads</span></li>
-          <li><span>Weekly industry lead generation, upcoming events alerts &amp; business KPIs</span></li>
-        </ul>
-      </div>
-
-      <a class="btn primary full" href="https://wa.me/971542779840?text=Hello%20Ali%2C%20I%20would%20like%20to%20request%20a%20Titanium%20consultation." target="_blank" rel="noopener">Request Titanium Consultation →</a>
+      <p class="pkg-line" style="font-size:14.5px;margin:4px 0 18px">Direct Support is exclusive to active monthly Care Plan subscribers.</p>
+      <button class="btn primary full" type="button" id="support-view-plans">View Care Plans</button>
     </div>
   </div>
 

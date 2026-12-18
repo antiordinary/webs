@@ -1,4 +1,4 @@
-const CACHE = 'webs-pwa-v1';
+const CACHE = 'webs-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -9,7 +9,8 @@ const ASSETS = [
   './icon-512.png',
   './apple-touch-icon.png',
   './assets/black-diamond-logo.svg',
-  './assets/awtar-emblem.png'
+  './assets/awtar-emblem.png',
+  './assets/gb-logo.png'
 ];
 
 self.addEventListener('install', (event) => {

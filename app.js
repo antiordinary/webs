@@ -1,10 +1,22 @@
 (() => {
   const THEME_COLORS = {
-    obsidian: '#050507',
-    navy: '#0B1324',
+    obsidian: '#F6F7F9',
+    navy: '#F4F7FB',
     ivory: '#F8F8F6',
-    crimson: '#0D0A0B'
+    crimson: '#FAF8F5',
+    'navy-gold': '#F6F8F7'
   };
+
+  const CLIENT_THEME = { bd: 'obsidian', awtar: 'crimson', gb: 'navy-gold', ceo: 'ivory' };
+
+  // Locked single-client portals (?portal=...)
+  const PORTALS = {
+    awtar: { client: 'awtar', theme: 'crimson' },
+    blackdiamond: { client: 'bd', theme: 'obsidian' },
+    goldenballoon: { client: 'gb', theme: 'navy-gold' }
+  };
+  const portalParam = (new URLSearchParams(window.location.search).get('portal') || '').toLowerCase();
+  const LOCKED = PORTALS[portalParam] || null;
 
   const CLIENTS = {
     bd: {
@@ -15,6 +27,7 @@
       pass: 'Unlocked after private client login',
       logo: './assets/black-diamond-logo.svg',
       invertOnLight: true,
+      subscribed: true,
       leads: '29',
       visits: '1,290',
       uptime: '99.9%',
@@ -36,6 +49,7 @@
       pass: 'Unlocked after private client login',
       logo: './assets/awtar-emblem.png',
       invertOnLight: false,
+      subscribed: true,
       leads: '38',
       visits: '1,840',
       uptime: '99.9%',
@@ -49,6 +63,33 @@
         { title: 'Monthly bug & error scan', sub: '0 broken links · 0 console errors', date: '10 Dec' }
       ]
     },
+    gb: {
+      greeting: 'Hello Ali',
+      status: 'All systems running smoothly',
+      name: 'Golden Balloon',
+      domain: 'goldenballoon.ae',
+      email: 'info@goldenballoon.ae',
+      pass: 'Unlocked after private client login',
+      logo: './assets/gb-logo.png',
+      invertOnLight: false,
+      subscribed: true,
+      leads: '42',
+      visits: '1,840',
+      uptime: '99.98%',
+      growth: '+21.3%',
+      wa: '31',
+      calls: '11',
+      previewTitle: 'Homepage refresh & portfolio update',
+      careName: 'CEO Managed · Flagship',
+      careDesc: 'Managed directly by you.',
+      invoicePlan: 'CEO Managed · Flagship',
+      invoiceAmount: '—',
+      updates: [
+        { title: 'Portfolio gallery refreshed', sub: 'New project photos optimized for mobile', date: 'Today' },
+        { title: 'Google Business synced', sub: 'Latest projects & hours published', date: '15 Dec' },
+        { title: 'Monthly bug & error scan', sub: '0 broken links · 0 console errors', date: '10 Dec' }
+      ]
+    },
     ceo: {
       greeting: 'Hello Ali',
       status: '2 previews ready to publish',
@@ -57,6 +98,7 @@
       pass: 'Unlocked after private client login',
       logo: './assets/black-diamond-logo.svg',
       invertOnLight: true,
+      subscribed: true,
       leads: '67',
       visits: '3,130',
       uptime: '99.9%',
@@ -74,10 +116,42 @@
 
   let currentTheme = localStorage.getItem('webs_theme') || 'obsidian';
   let currentClient = localStorage.getItem('webs_client') || 'bd';
+  if (!CLIENTS[currentClient]) currentClient = 'bd';
+  if (LOCKED) {
+    currentClient = LOCKED.client;
+    currentTheme = LOCKED.theme;
+  }
   let passVisible = false;
+  let ceoSupportPreviewLocked = false;
+  const SUPPORT_WA = 'https://wa.me/971542779840?text=Hello%20Ali%2C%20I%20need%20support%20for%20my%20website.';
+  const LOCK_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  let CHAT_ICON = '';
+
+  function supportUnlocked() {
+    if (currentClient === 'ceo' && ceoSupportPreviewLocked) return false;
+    return CLIENTS[currentClient].subscribed !== false;
+  }
+
+  function renderSupport() {
+    const a = $('home-wa-support');
+    const open = supportUnlocked();
+    a.classList.toggle('locked', !open);
+    a.querySelector('svg').outerHTML = open ? CHAT_ICON : LOCK_ICON;
+    $('support-sub').textContent = open ? 'Subscribers · Active Plan' : 'Care Plan Required';
+    if (open) {
+      a.setAttribute('href', SUPPORT_WA);
+      a.setAttribute('target', '_blank');
+    } else {
+      a.setAttribute('href', '#');
+      a.removeAttribute('target');
+    }
+    const prev = $('ceo-support-preview');
+    if (prev) prev.style.display = (!LOCKED && currentClient === 'ceo') ? 'block' : 'none';
+  }
   let loaderTimer = null;
 
   const $ = (id) => document.getElementById(id);
+  CHAT_ICON = $('home-wa-support').querySelector('svg').outerHTML;
 
   function showToast(msg) {
     const t = $('toast');
@@ -92,7 +166,7 @@
     currentTheme = theme;
     document.documentElement.setAttribute('data-theme', theme);
     $('meta-theme-color').setAttribute('content', THEME_COLORS[theme]);
-    localStorage.setItem('webs_theme', theme);
+    if (!LOCKED) localStorage.setItem('webs_theme', theme);
     document.querySelectorAll('[data-set-theme]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.setTheme === theme);
     });
@@ -101,7 +175,7 @@
   function applyClient(key) {
     if (!CLIENTS[key]) key = 'bd';
     currentClient = key;
-    localStorage.setItem('webs_client', key);
+    if (!LOCKED) localStorage.setItem('webs_client', key);
     const c = CLIENTS[key];
 
     $('greeting').textContent = c.greeting;
@@ -111,6 +185,14 @@
     const logo = $('client-logo');
     logo.src = c.logo;
     logo.classList.toggle('invert-light', c.invertOnLight);
+    logo.classList.toggle('gb-logo', key === 'gb');
+    logo.alt = c.name || 'Client logo';
+    $('care-plan-name').innerHTML = c.careName || '01 Standard · <span class="num">AED 975</span>/mo';
+    if ($('invoice-plan')) {
+      $('invoice-plan').textContent = c.invoicePlan || 'Standard Care Plan · Monthly';
+      $('invoice-amount').textContent = c.invoiceAmount || 'AED 975';
+    }
+    $('care-plan-desc').innerHTML = c.careDesc || 'Next invoice due <span class="num">1 Jan 2027</span> · Friday support, <span class="num">9 AM – 5 PM</span>.';
 
     $('home-domain').textContent = c.domain;
     $('home-growth').textContent = c.growth;
@@ -128,9 +210,10 @@
     $('vault-pass').textContent = '••••••••••••';
     $('toggle-pass-btn').textContent = 'Reveal Password';
 
-    $('ceo-home-banner').style.display = key === 'ceo' ? 'block' : 'none';
-    $('ceo-queue-section').style.display = key === 'ceo' ? 'block' : 'none';
+    if ($('ceo-home-banner')) $('ceo-home-banner').style.display = key === 'ceo' ? 'block' : 'none';
+    if ($('ceo-queue-section')) $('ceo-queue-section').style.display = key === 'ceo' ? 'block' : 'none';
     $('vault-tab-label').textContent = key === 'ceo' ? 'CEO GO' : 'Vault';
+    renderSupport();
 
     $('home-updates').innerHTML = c.updates.map((u) =>
       '<div class="timeline-item">' +
@@ -200,9 +283,39 @@
   });
 
   // Switcher & Drawers
-  $('open-switcher').addEventListener('click', () => openSheet('switcher-sheet'));
-  document.querySelectorAll('[data-open-sheet]').forEach((btn) => {
-    btn.addEventListener('click', () => openSheet('sheet-' + btn.dataset.openSheet));
+  if (LOCKED) {
+    // Client portal: no switcher pill, no switcher sheet, no CEO queue.
+    const pill = $('open-switcher');
+    if (pill) { pill.style.display = 'none'; pill.disabled = true; pill.remove(); }
+    const sheet = $('switcher-sheet');
+    if (sheet) sheet.remove();
+    const q = $('ceo-queue-section');
+    if (q) q.remove();
+    const banner = $('ceo-home-banner');
+    if (banner) banner.remove();
+    if (LOCKED.client !== 'gb') {
+      // Golden Balloon must not appear anywhere for Awtar / Black Diamond.
+      document.querySelectorAll('[data-ceo-item="gb"], [data-set-client="gb"]').forEach((el) => el.remove());
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const hits = [];
+      while (walker.nextNode()) {
+        if (/golden\s*balloon|goldenballoon/i.test(walker.currentNode.nodeValue)) hits.push(walker.currentNode);
+      }
+      hits.forEach((n) => { const el = n.parentElement; if (el) el.remove(); });
+      document.querySelectorAll('img[src*="gb-logo"], img[alt*="Golden Balloon"]').forEach((el) => el.remove());
+    }
+    document.documentElement.setAttribute('data-portal', portalParam);
+  } else {
+    $('open-switcher').addEventListener('click', () => openSheet('switcher-sheet'));
+  }
+
+  document.querySelectorAll('[data-open-sheet]').forEach((el) => {
+    el.addEventListener('click', () => openSheet('sheet-' + el.dataset.openSheet));
+    if (el.classList.contains('pkg-card')) {
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet('sheet-' + el.dataset.openSheet); }
+      });
+    }
   });
   document.querySelectorAll('[data-close-sheet]').forEach((btn) => {
     btn.addEventListener('click', closeAllSheets);
@@ -215,6 +328,7 @@
 
   document.querySelectorAll('[data-set-theme]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      if (LOCKED) return;
       applyTheme(btn.dataset.setTheme);
       showToast('Theme updated');
     });
@@ -222,12 +336,15 @@
 
   document.querySelectorAll('[data-set-client]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      if (LOCKED) return;
       applyClient(btn.dataset.setClient);
+      const t = CLIENT_THEME[btn.dataset.setClient];
+      if (t) applyTheme(t);
       showToast('Switched view');
     });
   });
 
-  $('replay-intro-btn').addEventListener('click', () => {
+  if ($('replay-intro-btn')) $('replay-intro-btn').addEventListener('click', () => {
     closeAllSheets();
     runLoader();
   });
@@ -300,7 +417,7 @@
     copyText('AE96 •••• •••• •••• 66001', 'IBAN copied ✓');
   });
 
-  $('copy-all-bank-btn').addEventListener('click', () => {
+  if ($('copy-all-bank-btn')) $('copy-all-bank-btn').addEventListener('click', () => {
     const all = [
       'Bank: Sharjah Islamic Bank',
       'Account Name: ALI FAHED M B',
@@ -346,11 +463,50 @@
         badge.classList.add('ok');
       }
       pendingCeo = Math.max(0, pendingCeo - 1);
-      $('ceo-pending-count').textContent = String(pendingCeo);
+      if ($('ceo-pending-count')) $('ceo-pending-count').textContent = String(pendingCeo);
       if (currentClient === 'ceo') {
         $('status-text').textContent = pendingCeo === 0 ? 'All sites published & live' : pendingCeo + ' preview ready to publish';
       }
       showToast('Published live ✓');
+    });
+  });
+
+  // Disable double-tap, pinch and gesture zoom (native-app feel) without blocking taps or scrolling
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach((evt) => {
+    document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
+  });
+  document.addEventListener('dblclick', (e) => e.preventDefault(), { passive: false });
+  let lastTouchEnd = 0;
+  document.addEventListener('touchend', (e) => {
+    const now = Date.now();
+    if (now - lastTouchEnd <= 300 && e.cancelable) {
+      const t = e.target;
+      const editable = t && t.closest && t.closest('input, textarea, select, [contenteditable="true"]');
+      if (!editable) e.preventDefault();
+    }
+    lastTouchEnd = now;
+  }, { passive: false });
+  document.addEventListener('touchmove', (e) => {
+    if (e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault();
+  }, { passive: false });
+
+  $('home-wa-support').addEventListener('click', (e) => {
+    if (!supportUnlocked()) {
+      e.preventDefault();
+      openSheet('sheet-support-locked');
+    }
+  });
+  $('support-view-plans').addEventListener('click', () => {
+    closeAllSheets();
+    switchTab('packages');
+  });
+  document.querySelectorAll('[data-support-preview]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (LOCKED) return;
+      ceoSupportPreviewLocked = btn.dataset.supportPreview === 'off';
+      document.querySelectorAll('[data-support-preview]').forEach((b) => b.classList.toggle('active', b === btn));
+      renderSupport();
+      showToast(ceoSupportPreviewLocked ? 'Preview: not subscribed' : 'Preview: subscribed client');
     });
   });
 
