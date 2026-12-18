@@ -462,13 +462,13 @@
       done = true;
       loaderClearTimers();
       loader.classList.add('fade-out');
-      loaderTimers.push(setTimeout(() => loader.classList.add('hidden'), 480));
+      loaderTimers.push(setTimeout(() => loader.classList.add('hidden'), 640));
     }
 
     // Click / tap anywhere skips with the same smooth cross-fade
     loader.onclick = fadeOut;
     // Hold cleanly ~1.35s so globe + emerald pulse + Webs + tagline settle, then cross-fade smoothly
-    loaderTimers.push(setTimeout(fadeOut, 1350));
+    loaderTimers.push(setTimeout(fadeOut, 2400));
   }
 
   // Live time-of-day greeting (user's local clock)
@@ -743,7 +743,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=22').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=23').catch(() => {});
     });
   }
 
@@ -1451,7 +1451,7 @@ function avatarSvg(id) {
     });
     const loader = $('loader');
     let started = false;
-    const start = () => { if (started) return; started = true; if (document.body.getAttribute('data-screen') === 'home') play(); };
+    const start = () => { if (started) return; started = true; finish(); placeDot(); };
     if (loader && !loader.classList.contains('hidden')) {
       const mo = new MutationObserver(() => { if (loader.classList.contains('hidden')) { mo.disconnect(); start(); } });
       mo.observe(loader, { attributes: true, attributeFilter: ['class'] });
