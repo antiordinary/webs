@@ -8,13 +8,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Webs">
-  <link rel="manifest" href="./manifest.json?v=26">
-  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=26">
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png?v=26">
+  <link rel="manifest" href="./manifest.json?v=27">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=27">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png?v=27">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=26">
+  <link rel="stylesheet" href="./styles.css?v=27">
   <script>
     /* Apply saved Light / Dark mode before first paint (no flash) */
     try {
@@ -242,7 +242,7 @@
         </button>
         <button class="switcher-pill" id="open-switcher" type="button" aria-label="Switch client view">
           <span class="swatch-dot"></span>
-          <span>View</span>
+          <span id="switcher-pill-label">View</span>
         </button>
       </div>
     </header>
@@ -311,7 +311,7 @@
               <div class="action-sub">Text, photos or prices</div>
             </div>
           </button>
-          <a class="action-card" id="home-wa-support" href="https://wa.me/971552335511?text=Hello%20Ali%2C%20I%20need%20support%20for%20my%20website." target="_blank" rel="noopener">
+          <a class="action-card" id="home-wa-support" href="https://wa.me/971552335511?text=Hello%20Webs%20Customer%20Service%2C%20I%20need%20support%20for%20my%20website." target="_blank" rel="noopener">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"/></svg>
             <div>
               <div class="action-title">Direct Support</div>
@@ -480,7 +480,7 @@
           </div>
           <div class="trial-lock-actions">
             <button class="btn primary pay-btn-lg" type="button" data-go-tab="packages">View Monthly Plans</button>
-            <a class="btn accent-outline pay-btn-lg" href="https://wa.me/971552335511?text=Hello%20Ali%2C%20I%20would%20like%20to%20activate%20a%20Monthly%20Care%20Plan%20for%20my%20website." target="_blank" rel="noopener">Activate Care on WhatsApp →</a>
+            <a class="btn accent-outline pay-btn-lg" href="https://wa.me/971552335511?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20activate%20a%20Monthly%20Care%20Plan%20for%20my%20website." target="_blank" rel="noopener">Activate Care on WhatsApp →</a>
           </div>
         </div>
 
@@ -600,7 +600,7 @@
           </div>
           <div class="pay-bank-actions">
             <button class="btn primary full pay-btn-lg" type="button" id="copy-iban-btn">Copy IBAN</button>
-            <a class="btn accent-outline full pay-btn-lg" id="pay-link-btn" href="https://wa.me/971552335511?text=Hello%20Ali%2C%20please%20send%20me%20the%20online%20payment%20link%20for%20my%20Webs%20invoice." target="_blank" rel="noopener">Request a Payment Link →</a>
+            <a class="btn accent-outline full pay-btn-lg" id="pay-link-btn" href="https://wa.me/971552335511?text=Hello%20Webs%20Customer%20Service%2C%20please%20send%20me%20the%20online%20payment%20link%20for%20my%20Webs%20invoice." target="_blank" rel="noopener">Request a Payment Link →</a>
           </div>
         </div>
 
@@ -757,7 +757,7 @@
         <div class="webs-footer-right">
           <button class="webs-footer-link" type="button" data-open-sheet="webs-team">Webs Team</button>
           <span class="webs-footer-sep" aria-hidden="true">·</span>
-          <a class="webs-footer-link" href="https://wa.me/971552335511?text=Hello%20Ali%2C%20I%20would%20like%20to%20connect%20with%20the%20Webs%20team." target="_blank" rel="noopener">Contact</a>
+          <a class="webs-footer-link" href="https://wa.me/971552335511?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20connect%20with%20the%20Webs%20team." target="_blank" rel="noopener">Contact</a>
           <span class="webs-footer-sep" aria-hidden="true">·</span>
           <button class="webs-footer-link" type="button" data-open-sheet="terms">Terms &amp; Conditions</button>
         </div>
@@ -794,11 +794,11 @@
     <div class="sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
-        <div class="serif" style="font-size:20px">Client View</div>
+        <div class="serif" id="switcher-title" style="font-size:20px">Client View</div>
         <button class="btn sm" type="button" data-close-sheet>Done</button>
       </div>
 
-      <div class="section-label">Switch Client / Role</div>
+      <div class="section-label" id="switcher-section-label">Switch Client / Role</div>
       <div class="pill-row" style="margin-top:10px">
         <button class="choice-pill active" type="button" data-set-client="bd">Hassan · Black Diamond</button>
         <button class="choice-pill" type="button" data-set-client="gb">Ali · Golden Balloon</button>
@@ -869,7 +869,7 @@
           </div>
         </div>
       </div>
-      <a class="btn primary full" href="https://wa.me/971552335511?text=Hello%20Ali%2C%20I%20would%20like%20to%20start%20the%207-Day%20Free%20Trial." target="_blank" rel="noopener">Start Free Up · 7-Day Free Trial</a>
+      <a class="btn primary full" href="https://wa.me/971552335511?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20start%20the%207-Day%20Free%20Trial." target="_blank" rel="noopener">Start Free Up · 7-Day Free Trial</a>
     </div>
   </div>
 
@@ -893,7 +893,7 @@
         <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Full credentials handover</span></li>
       </ul>
       <p class="pkg-line" style="margin-bottom:16px">Paid in <span class="num">3</span> milestones: <span class="num">AED 2,000</span> · <span class="num">AED 2,000</span> · <span class="num">AED 1,000</span>.</p>
-      <a class="btn primary full" href="https://wa.me/971552335511?text=Hello%20Ali%2C%20I%20would%20like%20to%20request%20the%20Start-Up%20Package%20(AED%205%2C000)." target="_blank" rel="noopener">Request This Plan</a>
+      <a class="btn primary full" href="https://wa.me/971552335511?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20request%20the%20Start-Up%20Package%20(AED%205%2C000)." target="_blank" rel="noopener">Request This Plan</a>
       <button class="btn accent-outline full agr-open-btn" type="button" data-open-agreement data-agr-pkg="startup">Sign &amp; Save Agreement PDF</button>
     </div>
   </div>
@@ -917,7 +917,7 @@
         <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>All IT needs handled</span></li>
         <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Hosting, SSL, DNS &amp; email managed</span></li>
       </ul>
-      <a class="btn primary full" href="https://wa.me/971552335511?text=Hello%20Ali%2C%20I%20would%20like%20to%20ask%20about%20the%20Add%20Up%20package%20for%20my%20existing%20website." target="_blank" rel="noopener">Ask About Add Up</a>
+      <a class="btn primary full" href="https://wa.me/971552335511?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20ask%20about%20the%20Add%20Up%20package%20for%20my%20existing%20website." target="_blank" rel="noopener">Ask About Add Up</a>
       <button class="btn accent-outline full agr-open-btn" type="button" data-open-agreement data-agr-pkg="addup">Sign &amp; Save Agreement PDF</button>
     </div>
   </div>
@@ -940,7 +940,7 @@
         <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Standard adjustments</span></li>
         <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Dedicated agent every Friday, <span class="num">9 AM – 5 PM</span></span></li>
       </ul>
-      <a class="btn primary full" href="https://wa.me/971552335511?text=Hello%20Ali%2C%20I%20would%20like%20to%20request%2001%20Standard%20(AED%20975%2Fmo)." target="_blank" rel="noopener">Request This Plan</a>
+      <a class="btn primary full" href="https://wa.me/971552335511?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20request%2001%20Standard%20(AED%20975%2Fmo)." target="_blank" rel="noopener">Request This Plan</a>
       <button class="btn accent-outline full agr-open-btn" type="button" data-open-agreement data-agr-pkg="standard">Sign &amp; Save Agreement PDF</button>
     </div>
   </div>
@@ -964,7 +964,7 @@
         <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Monthly SEO &amp; Google Business updates</span></li>
         <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Priority WhatsApp support, Mon–Fri</span></li>
       </ul>
-      <a class="btn primary full" href="https://wa.me/971552335511?text=Hello%20Ali%2C%20I%20would%20like%20to%20upgrade%20to%2002%20Premium%20(AED%201%2C750%2Fmo)." target="_blank" rel="noopener">Request Upgrade</a>
+      <a class="btn primary full" href="https://wa.me/971552335511?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20upgrade%20to%2002%20Premium%20(AED%201%2C750%2Fmo)." target="_blank" rel="noopener">Request Upgrade</a>
       <button class="btn accent-outline full agr-open-btn" type="button" data-open-agreement data-agr-pkg="premium">Sign &amp; Save Agreement PDF</button>
     </div>
   </div>
@@ -994,7 +994,7 @@
         <div class="guarantee-title"><span class="num">90</span>-Day Progress Guarantee</div>
           <div class="pkg-line"><span class="num">90</span>-day minimum to see real progress. Full refund if <span class="num">90</span> days pass with no noticed progress.</div>
         </div>
-      <a class="btn primary full" href="https://wa.me/971552335511?text=Hello%20Ali%2C%20I%20would%20like%20to%20upgrade%20to%2003%20Premium%20Plus%20(AED%204%2C000%2Fmo)." target="_blank" rel="noopener">Request Upgrade</a>
+      <a class="btn primary full" href="https://wa.me/971552335511?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20upgrade%20to%2003%20Premium%20Plus%20(AED%204%2C000%2Fmo)." target="_blank" rel="noopener">Request Upgrade</a>
       <button class="btn accent-outline full agr-open-btn" type="button" data-open-agreement data-agr-pkg="premiumplus">Sign &amp; Save Agreement PDF</button>
     </div>
   </div>
@@ -1024,7 +1024,7 @@
         <div class="guarantee-title"><span class="num">90</span>-Day Progress Guarantee</div>
           <div class="pkg-line"><span class="num">90</span>-day minimum to see real progress. Full refund if <span class="num">90</span> days pass with no noticed progress.</div>
         </div>
-      <a class="btn primary full" href="https://wa.me/971552335511?text=Hello%20Ali%2C%20I%20would%20like%20to%20request%20a%20Titanium%20consultation." target="_blank" rel="noopener">Request This Plan</a>
+      <a class="btn primary full" href="https://wa.me/971552335511?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20request%20a%20Titanium%20consultation." target="_blank" rel="noopener">Request This Plan</a>
       <button class="btn accent-outline full agr-open-btn" type="button" data-open-agreement data-agr-pkg="titanium">Sign &amp; Save Agreement PDF</button>
     </div>
   </div>
@@ -1045,7 +1045,7 @@
         <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span class="num">1</span> month notice for early cancellation</span></li>
         <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>All passwords &amp; emails handed back to you</span></li>
       </ul>
-      <a class="btn primary full" href="https://wa.me/971552335511?text=Hello%20Ali%2C%20I%20have%20a%20question%20about%20the%20package%20terms." target="_blank" rel="noopener">Ask a Question</a>
+      <a class="btn primary full" href="https://wa.me/971552335511?text=Hello%20Webs%20Customer%20Service%2C%20I%20have%20a%20question%20about%20the%20package%20terms." target="_blank" rel="noopener">Ask a Question</a>
     </div>
   </div>
 
@@ -1071,7 +1071,7 @@
       <div class="sheet-handle"></div>
       <div class="sheet-head">
         <div>
-          <div class="pkg-kicker" style="margin-bottom:2px">Your Profile</div>
+          <div class="pkg-kicker" id="acct-kicker" style="margin-bottom:2px">Your Profile</div>
           <div class="serif" id="account-title" style="font-size:22px">Account</div>
         </div>
         <button class="acct-close" type="button" data-close-sheet aria-label="Close Account">&times;</button>
@@ -1082,6 +1082,7 @@
         <div class="acct-preview-text">
           <div class="serif acct-preview-name" id="acct-preview-name"></div>
           <div class="acct-preview-age" id="acct-preview-age"></div>
+          <div class="acct-role-label" id="acct-role-label" hidden>Support View</div>
         </div>
       </div>
 
@@ -1297,16 +1298,18 @@
       <p style="font-size:13.5px;line-height:1.65;color:var(--text-2);margin:6px 0 16px">
         Webs builds, hosts, secures, and maintains private digital infrastructure for UAE businesses — with full client ownership, transparent billing, and direct WhatsApp access to your dedicated engineering team.
       </p>
-      <div class="kv-row"><span class="kv-key">Direct Line</span><span class="num kv-val">+971 55 233 5511</span></div>
+      <div class="kv-row"><span class="kv-key">Customer Service</span><span class="kv-val" data-support-label>Webs Customer Service</span></div>
+      <div class="kv-row"><span class="kv-key">Email</span><span class="kv-val" data-support-email>aliifahed03@gmail.com</span></div>
+      <div class="kv-row"><span class="kv-key">Direct Line</span><span class="num kv-val" data-support-phone>+971 55 233 5511</span></div>
       <div class="kv-row"><span class="kv-key">Jurisdiction</span><span class="kv-val">United Arab Emirates</span></div>
       <div class="kv-row"><span class="kv-key">Ownership</span><span class="num kv-val">100% Client Owned</span></div>
-      <a class="btn primary full pay-btn-lg" style="margin-top:16px" href="https://wa.me/971552335511?text=Hello%20Ali%2C%20I%20would%20like%20to%20speak%20with%20the%20Webs%20team." target="_blank" rel="noopener">Message Webs Team →</a>
+      <a class="btn primary full pay-btn-lg" style="margin-top:16px" href="https://wa.me/971552335511?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20speak%20with%20the%20Webs%20team." target="_blank" rel="noopener">Message Webs Team →</a>
     </div>
   </div>
 
   <!-- Printable A4 contract (print only) -->
   <div id="agr-print" aria-hidden="true"></div>
 
-  <script src="./app.js?v=26"></script>
+  <script src="./app.js?v=27"></script>
 </body>
 </html>
