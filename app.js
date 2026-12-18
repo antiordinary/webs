@@ -271,7 +271,7 @@
     socialEditing = null;
     renderAccountButtons();
     renderSocial();
-    if ($('side-client-name')) $('side-client-name').textContent = (c.name || ({ bd: 'Black Diamond', awtar: 'Awtar Music Institute', ceo: 'CEO Mode' }[key] || '')) + ' · ' + c.domain;
+    if ($('topnav-client')) $('topnav-client').textContent = (c.name || ({ bd: 'Black Diamond', awtar: 'Awtar Music Institute', ceo: 'CEO Mode' }[key] || '')) + ' · ' + c.domain;
     $('status-text').textContent = c.status;
     $('status-dot').classList.toggle('warn', key === 'ceo');
 
@@ -308,7 +308,7 @@
     if ($('ceo-home-banner')) $('ceo-home-banner').style.display = key === 'ceo' ? 'block' : 'none';
     if ($('ceo-queue-section')) $('ceo-queue-section').style.display = key === 'ceo' ? '' : 'none';
     $('vault-tab-label').textContent = key === 'ceo' ? 'CEO GO' : 'Vault';
-    document.querySelectorAll('.side-vault-label').forEach((el) => { el.textContent = key === 'ceo' ? 'CEO GO' : 'Vault'; });
+    document.querySelectorAll('.topnav-vault-label').forEach((el) => { el.textContent = key === 'ceo' ? 'CEO GO' : 'Vault'; });
     renderSupport();
 
     $('home-updates').innerHTML = c.updates.map((u) =>
@@ -423,7 +423,7 @@
 
   function updateSiteLinks() {
     const url = LIVE_SITES[currentClient] || LIVE_SITES.awtar;
-    ['client-logo-link', 'side-logo-link'].forEach((id) => {
+    ['client-logo-link'].forEach((id) => {
       const a = $(id);
       if (a) a.href = url;
     });
@@ -664,35 +664,29 @@
     });
   }
 
-  // Desktop sidebar (>= 900px): mirror the bottom tab bar; move Light/Dark toggle + CEO View switcher into the sidebar.
-  (function setupDesktopSidebar() {
-    const sideNav = $('side-nav');
+  // Desktop top navigation (>= 900px): mirror the bottom tab bar into the sleek top bar; move the header controls into it.
+  (function setupTopNav() {
+    const tabs = $('topnav-tabs');
     const tabbar = document.querySelector('.tabbar');
-    if (sideNav && tabbar) {
+    if (tabs && tabbar) {
       tabbar.querySelectorAll('.tab-btn').forEach((btn) => {
         const clone = btn.cloneNode(true);
-        clone.classList.add('side-link');
+        clone.classList.add('topnav-link');
         const lbl = clone.querySelector('#vault-tab-label');
-        if (lbl) { lbl.removeAttribute('id'); lbl.classList.add('side-vault-label'); }
-        sideNav.appendChild(clone);
+        if (lbl) { lbl.removeAttribute('id'); lbl.classList.add('topnav-vault-label'); }
+        tabs.appendChild(clone);
       });
-      sideNav.querySelectorAll('.tab-btn').forEach((btn) => {
+      tabs.querySelectorAll('.tab-btn').forEach((btn) => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
     }
     const mq = window.matchMedia('(min-width: 900px)');
     const place = () => {
-      const toggle = $('mode-toggle');
-      const pill = $('open-switcher');
       const right = document.querySelector('.topbar-right');
-      const slot = $('side-controls');
-      if (mq.matches) {
-        if (toggle && slot) slot.appendChild(toggle);
-        if (pill && slot) slot.appendChild(pill);
-      } else if (right) {
-        if (toggle) right.insertBefore(toggle, pill && pill.parentElement === right ? pill : null);
-        if (pill) right.appendChild(pill);
-      }
+      const slot = $('topnav-controls');
+      if (!right || !slot) return;
+      if (mq.matches) { if (right.parentElement !== slot) slot.appendChild(right); }
+      else { const tb = document.querySelector('.topbar'); if (right.parentElement !== tb && tb) tb.appendChild(right); }
     };
     place();
     if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
@@ -968,20 +962,6 @@ function avatarSvg(id) {
     reader.readAsDataURL(file);
   }
 
-  // Sidebar Account item (PC, right below Packages) — added before sidebar clones so it is not mirrored
-  (function addSidebarAccount() {
-    const sideNav = $('side-nav');
-    if (!sideNav || $('account-btn-side')) return;
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.id = 'account-btn-side';
-    b.className = 'side-link side-account';
-    b.setAttribute('data-account-open', '');
-    b.innerHTML = '<span class="side-account-avatar"><span class="acct-avatar" data-account-avatar></span></span>' +
-      '<span class="side-account-text"><span>Account</span><span class="side-account-name" id="side-account-name"></span></span>';
-    sideNav.appendChild(b);
-  })();
-
   document.querySelectorAll('[data-account-open]').forEach((b) => b.addEventListener('click', openAccount));
   $('acct-save').addEventListener('click', saveAccount);
   $('acct-name').addEventListener('input', renderAccountPreview);
@@ -1221,6 +1201,272 @@ function avatarSvg(id) {
   }
   $('confirm-done').addEventListener('click', hideConfirm);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('confirm-overlay').hidden) hideConfirm(); });
+
+
+  // ===================== webs-v20: Webs wordmark in top nav -> Home (never an external site) =====================
+  if ($('topnav-home')) $('topnav-home').addEventListener('click', () => switchTab('home'));
+
+  // ===================== webs-v20: Home screen animation (CEO-approved preview motion) =====================
+  (function homeAnimation() {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+    const seg = (t, s, e) => clamp((t - s) / (e - s));
+    const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+    const easeInOut = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const home = $('screen-home');
+    if (!home) return;
+    let raf = 0;
+    const counters = ['m-leads', 'm-visits', 'm-uptime', 'home-growth'].map((id) => $(id)).filter(Boolean);
+    const targets = new Map();
+    function parseNum(txt) {
+      const m = String(txt).match(/^([^\d-]*)(-?[\d,]*\.?\d+)(.*)$/);
+      if (!m) return null;
+      const raw = m[2].replace(/,/g, '');
+      const dec = raw.indexOf('.') >= 0 ? raw.split('.')[1].length : 0;
+      return { pre: m[1], val: parseFloat(raw), post: m[3], dec: dec, comma: m[2].indexOf(',') >= 0 };
+    }
+    function fmtNum(p, k) {
+      const v = p.val * k;
+      let s = p.dec ? v.toFixed(p.dec) : String(Math.round(v));
+      if (p.comma) s = Number(s).toLocaleString('en-US', { minimumFractionDigits: p.dec, maximumFractionDigits: p.dec });
+      return p.pre + s + p.post;
+    }
+    function items() {
+      const list = [];
+      const greet = document.querySelector('.topbar-left');
+      if (greet) list.push([greet, 0.0]);
+      const blocks = [home.querySelector('.home-hero'), ...home.querySelectorAll('.action-card'),
+        home.querySelector('.home-updates-head'), home.querySelector('.home-updates'),
+        home.querySelector('.home-win'), home.querySelector('.home-care')].filter(Boolean);
+      blocks.forEach((el, i) => list.push([el, 0.28 + i * 0.075]));
+      const ceo = $('ceo-home-banner');
+      if (ceo) list.push([ceo, 0.2]);
+      return list;
+    }
+    function clearStyles(list) {
+      list.forEach(([el]) => { el.style.opacity = ''; el.style.transform = ''; });
+    }
+    function placeDot() {
+      const w = $('chart-wrap'), d = $('chart-dot');
+      if (!w || !d) return;
+      const s = w.querySelector('svg');
+      d.style.left = s.clientWidth + 'px';
+      d.style.top = (12 / 88 * s.clientHeight) + 'px';
+    }
+    function finish() {
+      cancelAnimationFrame(raf);
+      clearStyles(items());
+      counters.forEach((el) => { if (targets.has(el)) el.textContent = targets.get(el).text; });
+      const line = $('chart-line'), area = $('chart-area'), rect = $('area-rect'), dot = $('chart-dot');
+      if (line) { line.style.strokeDasharray = ''; line.style.strokeDashoffset = ''; }
+      if (area) area.style.opacity = '';
+      if (rect) rect.setAttribute('width', '320');
+      if (dot) { dot.style.opacity = ''; dot.style.transform = ''; placeDot(); }
+    }
+    function play() {
+      cancelAnimationFrame(raf);
+      if (reduce) { finish(); return; }
+      counters.forEach((el) => {
+        const cur = targets.get(el);
+        const txt = (cur && el.dataset.animating === '1') ? cur.text : el.textContent;
+        const p = parseNum(txt);
+        if (p) targets.set(el, { text: txt, p: p });
+        el.dataset.animating = '1';
+      });
+      const list = items();
+      const line = $('chart-line'), area = $('chart-area'), rect = $('area-rect'), dot = $('chart-dot');
+      const t0 = performance.now();
+      const DUR = 2.6;
+      function frame(now) {
+        const t = (now - t0) / 1000;
+        list.forEach(([el, s]) => {
+          const p = easeOut(seg(t, s, s + 0.6));
+          el.style.opacity = String(p);
+          el.style.transform = 'translateY(' + ((1 - p) * (s === 0 ? 8 : 10)) + 'px)';
+        });
+        counters.forEach((el, i) => {
+          const tg = targets.get(el);
+          if (tg) el.textContent = fmtNum(tg.p, easeOut(seg(t, 0.42 + i * 0.07, 1.27 + i * 0.07)));
+        });
+        const dp = easeInOut(seg(t, 0.85, 2.2));
+        if (line) { line.style.strokeDasharray = '1'; line.style.strokeDashoffset = String(1 - dp); }
+        if (rect) rect.setAttribute('width', String(320 * dp));
+        if (area) area.style.opacity = String(easeOut(seg(t, 1.1, 2.4)));
+        if (dot) {
+          placeDot();
+          const dIn = easeOut(seg(t, 2.1, 2.5));
+          dot.style.opacity = String(dIn);
+          dot.style.transform = 'scale(' + (0.6 + 0.4 * dIn) + ')';
+        }
+        if (t < DUR) raf = requestAnimationFrame(frame);
+        else { counters.forEach((el) => { el.dataset.animating = ''; }); finish(); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    window.addEventListener('resize', placeDot);
+    // Play when Home opens (tab switch) and on first load once the globe loader has faded.
+    document.querySelectorAll('[data-tab="home"], [data-go-tab="home"], #topnav-home').forEach((b) => {
+      b.addEventListener('click', () => setTimeout(play, 0));
+    });
+    const loader = $('loader');
+    let started = false;
+    const start = () => { if (started) return; started = true; if (document.body.getAttribute('data-screen') === 'home') play(); };
+    if (loader && !loader.classList.contains('hidden')) {
+      const mo = new MutationObserver(() => { if (loader.classList.contains('hidden')) { mo.disconnect(); start(); } });
+      mo.observe(loader, { attributes: true, attributeFilter: ['class'] });
+      setTimeout(start, 9000);
+    } else start();
+    window.websPlayHomeAnimation = play;
+  })();
+
+  // ===================== webs-v20: Free Up · Preview & IP Protection gate =====================
+  (function ipGate() {
+    const TERMS_VERSION = 'Webs-IP-v1';
+    const gate = $('ip-gate'), preview = $('ip-preview'), receipt = $('ip-receipt');
+    if (!gate || !$('ip-launch-btn')) return;
+    const CLIENT_LABEL = { bd: 'Black Diamond', awtar: 'Awtar Music Institute', gb: 'Golden Balloon', ceo: 'CEO Mode' };
+    const key = () => 'webs_ip_agreements_' + currentClient;
+    const load = () => { try { return JSON.parse(localStorage.getItem(key()) || '[]') || []; } catch (e) { return []; } };
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    let lastRecord = null;
+    function fmtTime(iso) {
+      const d = new Date(iso);
+      if (isNaN(d)) return iso;
+      return d.toLocaleString('en-GB', { timeZone: 'Asia/Dubai', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' (Dubai)';
+    }
+    function refreshProof() {
+      const list = load();
+      const box = $('ip-proof');
+      if (!box) return;
+      if (!list.length) { box.hidden = true; return; }
+      const r = list[list.length - 1];
+      box.hidden = false;
+      $('ip-proof-name').textContent = r.name;
+      $('ip-proof-time').textContent = fmtTime(r.timestampISO);
+    }
+    function valid() {
+      return $('ip-name').value.trim().length >= 2 && $('ip-company').value.trim().length >= 2 && $('ip-agree').checked;
+    }
+    function syncBtn() { $('ip-accept-btn').disabled = !valid(); }
+    function openGate() {
+      closeAllSheets();
+      const list = load();
+      $('ip-error').hidden = true;
+      if (list.length) {
+        const r = list[list.length - 1];
+        if (!$('ip-name').value) $('ip-name').value = r.name || '';
+        if (!$('ip-company').value) $('ip-company').value = r.company || '';
+      }
+      syncBtn();
+      gate.hidden = false;
+      setTimeout(() => $('ip-name').focus(), 60);
+    }
+    function closeGate() { gate.hidden = true; }
+    function receiptRows(r) {
+      return [
+        ['Full name', r.name], ['Company', r.company], ['Client portal', CLIENT_LABEL[r.client] || r.client],
+        ['Accepted at', fmtTime(r.timestampISO)], ['Timestamp (ISO)', r.timestampISO],
+        ['Terms version', r.termsVersion], ['Device', r.userAgent]
+      ];
+    }
+    function showReceipt(r) {
+      if (!r) return;
+      lastRecord = r;
+      $('ip-receipt-rows').innerHTML = receiptRows(r).map(([k, v]) => '<div><dt>' + esc(k) + '</dt><dd' + (k.indexOf('Timestamp') >= 0 || k.indexOf('Accepted') >= 0 ? ' class="num"' : '') + '>' + esc(v) + '</dd></div>').join('');
+      receipt.hidden = false;
+    }
+    function receiptText(r) {
+      return ['WEBS — ACCEPTANCE PROOF RECEIPT', 'Webs Preview & IP Protection Agreement', ''].concat(
+        receiptRows(r).map(([k, v]) => (k + ': ' + v)),
+        ['', 'Accepted terms:',
+          '- All preview designs, layouts, copy, structure and code remain the exclusive intellectual property of Webs until paid in full.',
+          '- Copying, screenshotting for AI recreation, cloning or rebuilding any part of the preview without payment is prohibited.',
+          '- Unauthorised use is subject to UAE Copyright Law and DMCA enforcement, including Google Search copyright delisting and web-host suspension/takedown.',
+          '- Trial preview links auto-expire after 7 days and carry a "Webs PREVIEW · UNLICENSED" watermark.']
+      ).join('\n');
+    }
+    function download(r) {
+      if (!r) return;
+      const blob = new Blob([receiptText(r)], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Webs_IP_Acceptance_' + String(r.client) + '_' + String(r.timestampISO).replace(/[:.]/g, '-') + '.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+    function buildWatermark() {
+      const wm = $('ip-watermark');
+      if (wm.childElementCount) return;
+      let html = '';
+      for (let i = 0; i < 90; i++) html += '<span>Webs PREVIEW · UNLICENSED</span>';
+      wm.innerHTML = html;
+    }
+    function openPreview(r) {
+      const c = CLIENTS[currentClient] || {};
+      const name = CLIENT_LABEL[currentClient] || c.name || 'Your Business';
+      const exp = new Date(new Date(r.timestampISO).getTime() + 7 * 86400000);
+      $('ip-preview-site').innerHTML =
+        '<div class="pv-frame">' +
+          '<div class="pv-nav"><span class="pv-brand">' + esc(name) + '</span><span class="pv-links"><span>Home</span><span>About</span><span>Services</span><span>Contact</span></span></div>' +
+          '<div class="pv-hero"><div class="pv-kicker">Website preview concept</div><div class="pv-title">A refined home for ' + esc(name) + '</div>' +
+          '<p class="pv-sub">A clean, elegant layout prepared by Webs — structure, copy and design shown here are part of your Free Up trial preview.</p><span class="pv-cta">Get in touch</span></div>' +
+          '<div class="pv-cards"><div class="pv-card"><h4>Our Services</h4><p>Clear presentation of what you offer, designed to convert visitors.</p></div>' +
+          '<div class="pv-card"><h4>Why Choose Us</h4><p>Trust signals, reviews and a polished brand story.</p></div>' +
+          '<div class="pv-card"><h4>Contact</h4><p>One-tap WhatsApp, call and location for every visitor.</p></div></div>' +
+          '<div class="pv-foot">' + esc(c.domain || '') + ' · Preview by Webs</div>' +
+        '</div>' +
+        '<div class="pv-expire num">Trial preview expires ' + esc(fmtTime(exp.toISOString())) + '</div>';
+      buildWatermark();
+      lastRecord = r;
+      preview.hidden = false;
+    }
+    function closePreview() { preview.hidden = true; }
+
+    $('ip-launch-btn').addEventListener('click', openGate);
+    $('ip-gate-close').addEventListener('click', closeGate);
+    gate.addEventListener('click', (e) => { if (e.target === gate) closeGate(); });
+    ['ip-name', 'ip-company'].forEach((id) => $(id).addEventListener('input', syncBtn));
+    $('ip-agree').addEventListener('change', syncBtn);
+    $('ip-accept-btn').addEventListener('click', () => {
+      if (!valid()) { $('ip-error').textContent = 'Please enter your full name and company, and accept the terms.'; $('ip-error').hidden = false; return; }
+      const rec = {
+        name: $('ip-name').value.trim(),
+        company: $('ip-company').value.trim(),
+        client: currentClient,
+        timestampISO: new Date().toISOString(),
+        userAgent: navigator.userAgent,
+        termsVersion: TERMS_VERSION
+      };
+      const list = load();
+      list.push(rec);
+      try { localStorage.setItem(key(), JSON.stringify(list)); } catch (e) {}
+      lastRecord = rec;
+      closeGate();
+      refreshProof();
+      openPreview(rec);
+    });
+    $('ip-proof-view').addEventListener('click', () => { const l = load(); showReceipt(l[l.length - 1]); });
+    $('ip-proof-download').addEventListener('click', () => { const l = load(); download(l[l.length - 1]); });
+    $('ip-preview-proof').addEventListener('click', () => showReceipt(lastRecord || load().slice(-1)[0]));
+    $('ip-preview-close').addEventListener('click', closePreview);
+    $('ip-receipt-close').addEventListener('click', () => { receipt.hidden = true; });
+    $('ip-receipt-download').addEventListener('click', () => download(lastRecord));
+    $('ip-receipt-print').addEventListener('click', () => window.print());
+    receipt.addEventListener('click', (e) => { if (e.target === receipt) receipt.hidden = true; });
+    // Preview protection: no context menu / copying inside the preview
+    const stage = $('ip-preview-stage');
+    ['contextmenu', 'copy', 'cut', 'dragstart', 'selectstart'].forEach((ev) => stage.addEventListener(ev, (e) => e.preventDefault()));
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (!receipt.hidden) receipt.hidden = true;
+      else if (!preview.hidden) closePreview();
+      else if (!gate.hidden) closeGate();
+    });
+    // Refresh proof when the client view changes
+    document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-open-sheet="trial"], [data-client]')) setTimeout(refreshProof, 0); });
+    refreshProof();
+    window.websRefreshIpProof = refreshProof;
+  })();
 
   // Init
   document.body.setAttribute('data-screen', 'home');

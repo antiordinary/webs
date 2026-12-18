@@ -8,13 +8,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Webs">
-  <link rel="manifest" href="./manifest.json?v=19">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=19">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=19">
+  <link rel="manifest" href="./manifest.json?v=20">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=20">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=19">
+  <link rel="stylesheet" href="./styles.css?v=20">
   <script>
     /* Apply saved Light / Dark mode before first paint (no flash) */
     try {
@@ -52,24 +52,18 @@
     <div class="loader-welcome" id="loader-welcome" aria-live="polite"><span class="loader-welcome-text" id="loader-welcome-text"></span><span class="loader-caret" aria-hidden="true">|</span></div>
   </div>
 
-  <!-- Desktop Sidebar (>= 900px only; hidden on phones) -->
-  <aside class="sidebar" id="sidebar" aria-label="Webs navigation">
-    <div class="side-brand">
-      <a id="side-logo-link" class="client-site-link" href="https://blackdiamond.ae/" target="_blank" rel="noopener" title="Open live website" aria-label="Open live website"><img class="side-app-icon" src="./icon-192.png?v=19" alt=""></a>
-      <div class="side-brand-text">
-        <div class="side-brand-name">Webs</div>
-        <div class="side-brand-sub" id="side-client-name">Client Portal</div>
+  <!-- Desktop Top Navigation Bar (>= 900px only; phones keep the 2-row header + bottom tab bar) -->
+  <header class="topnav" id="topnav" aria-label="Webs top navigation">
+    <div class="topnav-inner">
+      <div class="topnav-brand">
+        <button class="topnav-home" id="topnav-home" type="button" title="Go to Home" aria-label="Webs — go to Home"><img class="topnav-icon" src="./icon-192.png?v=20" alt=""><span class="topnav-word">Webs</span></button>
+        <span class="topnav-sep" aria-hidden="true"></span>
+        <span class="topnav-client" id="topnav-client">Client Portal</span>
       </div>
+      <nav class="topnav-tabs" id="topnav-tabs" aria-label="Main navigation"></nav>
+      <div class="topnav-controls" id="topnav-controls"></div>
     </div>
-    <nav class="side-nav" id="side-nav" aria-label="Main navigation"></nav>
-    <div class="side-foot">
-      <div class="side-controls" id="side-controls"></div>
-      <div class="signature side-signature">
-        <span class="dot"></span>
-        <span><span class="signature-brand">Webs</span> · // built by <span class="num">01000001 01001100 01001001</span></span>
-      </div>
-    </div>
-  </aside>
+  </header>
 
   <!-- Main App Shell -->
   <div class="app-shell">
@@ -77,7 +71,7 @@
       <div class="topbar-left">
         <div class="serif greeting" id="greeting">Welcome back, Hassan</div>
         <div class="status-line">
-          <span class="dot" id="status-dot"></span>
+          <span class="dot live-status-dot" id="status-dot"><span class="live-status-halo" aria-hidden="true"></span></span>
           <span id="status-text">All systems running smoothly</span>
         </div>
       </div>
@@ -130,17 +124,19 @@
             <span class="section-label">Traffic · <span class="num">12</span> weeks</span>
             <span class="num" style="font-size:14px;color:var(--ok)" id="home-growth">+14.2%</span>
           </div>
-          <div class="chart-wrap">
-            <svg width="100%" height="88" viewBox="0 0 320 88" preserveAspectRatio="none" aria-hidden="true">
+          <div class="chart-wrap" id="chart-wrap">
+<svg width="100%" height="88" viewBox="0 0 320 88" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="var(--chart-stroke)" stop-opacity="0.28"/>
+                  <stop offset="0%" stop-color="var(--chart-stroke)" stop-opacity="0.26"/>
                   <stop offset="100%" stop-color="var(--chart-stroke)" stop-opacity="0"/>
                 </linearGradient>
+                <clipPath id="areaClip" clipPathUnits="userSpaceOnUse"><rect id="area-rect" x="0" y="0" width="320" height="88"/></clipPath>
               </defs>
-              <path d="M0 68 C 22 64, 34 70, 52 62 S 84 56, 102 58 S 132 50, 150 48 S 180 52, 198 42 S 228 38, 246 32 S 276 26, 294 20 S 310 16, 320 12 L320 88 L0 88 Z" fill="url(#sparkGrad)"/>
-              <path d="M0 68 C 22 64, 34 70, 52 62 S 84 56, 102 58 S 132 50, 150 48 S 180 52, 198 42 S 228 38, 246 32 S 276 26, 294 20 S 310 16, 320 12" fill="none" stroke="var(--chart-stroke)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+              <path id="chart-area" clip-path="url(#areaClip)" d="M0 68 C 22 64, 34 70, 52 62 S 84 56, 102 58 S 132 50, 150 48 S 180 52, 198 42 S 228 38, 246 32 S 276 26, 294 20 S 310 16, 320 12 L320 88 L0 88 Z" fill="url(#sparkGrad)"/>
+              <path id="chart-line" pathLength="1" d="M0 68 C 22 64, 34 70, 52 62 S 84 56, 102 58 S 132 50, 150 48 S 180 52, 198 42 S 228 38, 246 32 S 276 26, 294 20 S 310 16, 320 12" fill="none" stroke="var(--chart-stroke)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
             </svg>
+            <div class="chart-dot" id="chart-dot" aria-hidden="true"><span class="chart-dot-halo"></span><span class="chart-dot-core"></span></div>
           </div>
           <div class="metrics-grid">
             <div class="metric-cell">
@@ -637,6 +633,21 @@
         <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>No card required</span></li>
         <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Cancel or continue anytime</span></li>
       </ul>
+      <div class="ip-panel" id="ip-panel">
+        <div class="ip-panel-head">
+          <span class="pkg-kicker">Preview protection</span>
+          <span class="ip-ver num">Webs-IP-v1</span>
+        </div>
+        <p class="ip-panel-text">Every Free Up preview is opened only after accepting the <strong>Webs Preview &amp; IP Protection Agreement</strong>. Preview designs, copy and code stay the exclusive property of Webs until paid in full.</p>
+        <button class="btn primary full" type="button" id="ip-launch-btn">Launch Free Up Preview</button>
+        <div class="ip-proof" id="ip-proof" hidden>
+          <div class="ip-proof-line"><span class="ip-proof-dot" aria-hidden="true"></span><span>Agreement accepted by <strong id="ip-proof-name"></strong> · <span class="num" id="ip-proof-time"></span></span></div>
+          <div class="ip-proof-actions">
+            <button class="btn sm" type="button" id="ip-proof-view">View Acceptance Proof</button>
+            <button class="btn sm" type="button" id="ip-proof-download">Download Proof (.txt)</button>
+          </div>
+        </div>
+      </div>
       <a class="btn primary full" href="https://wa.me/971542779840?text=Hello%20Ali%2C%20I%20would%20like%20to%20start%20the%207-Day%20Free%20Trial." target="_blank" rel="noopener">Start Free Up · 7-Day Free Trial</a>
     </div>
   </div>
@@ -905,6 +916,69 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=19"></script>
+
+  <!-- webs-v20: Free Up · Webs Preview & IP Protection Agreement gate -->
+  <div class="ip-backdrop" id="ip-gate" hidden role="dialog" aria-modal="true" aria-labelledby="ip-gate-title">
+    <div class="ip-modal">
+      <div class="sheet-head">
+        <div>
+          <div class="pkg-kicker" style="margin-bottom:2px">Free Up · 7-day trial preview</div>
+          <div class="serif" id="ip-gate-title" style="font-size:21px">Webs Preview &amp; IP Protection Agreement</div>
+        </div>
+        <button class="btn sm" type="button" id="ip-gate-close">Close</button>
+      </div>
+      <div class="ip-terms">
+        <p><span class="ip-n num">1</span><span><strong>Ownership.</strong> All preview designs, layouts, copy, structure and code shown in this trial remain the exclusive intellectual property of Webs until paid in full.</span></p>
+        <p><span class="ip-n num">2</span><span><strong>No copying.</strong> Copying, screenshotting for AI recreation, cloning or rebuilding any part of the preview elsewhere without payment is prohibited.</span></p>
+        <p><span class="ip-n num">3</span><span><strong>Enforcement.</strong> Unauthorised use is subject to UAE Copyright Law and DMCA enforcement, including Google Search copyright delisting and web-host suspension or takedown.</span></p>
+        <p><span class="ip-n num">4</span><span><strong>Trial limits.</strong> Trial preview links expire automatically after <span class="num">7</span> days and carry a <span class="num">Webs PREVIEW · UNLICENSED</span> watermark until activation.</span></p>
+        <p><span class="ip-n num">5</span><span><strong>Proof.</strong> Your acceptance is recorded with your name, company, date and time as proof of agreement.</span></p>
+      </div>
+      <div class="ip-fields">
+        <label class="ip-field"><span class="acct-label">Full Name</span><input class="acct-input" id="ip-name" type="text" autocomplete="name" placeholder="Your full name"></label>
+        <label class="ip-field"><span class="acct-label">Company Name</span><input class="acct-input" id="ip-company" type="text" autocomplete="organization" placeholder="Your company name"></label>
+      </div>
+      <label class="ip-check"><input type="checkbox" id="ip-agree"><span>I have read and accept the Webs Preview &amp; IP Protection Terms</span></label>
+      <div class="ip-error" id="ip-error" hidden></div>
+      <button class="btn primary full" type="button" id="ip-accept-btn" disabled>Accept &amp; Open Preview</button>
+      <div class="ip-foot num">Terms version Webs-IP-v1 · Recorded securely on this device</div>
+    </div>
+  </div>
+
+  <!-- webs-v20: Acceptance Proof Receipt -->
+  <div class="ip-backdrop" id="ip-receipt" hidden role="dialog" aria-modal="true" aria-labelledby="ip-receipt-title">
+    <div class="ip-modal ip-receipt-card" id="ip-receipt-card">
+      <div class="ip-receipt-brand"><img src="./icon-192.png?v=20" alt=""><span class="serif">Webs</span></div>
+      <div class="pkg-kicker" style="text-align:center">Acceptance Proof Receipt</div>
+      <div class="serif" id="ip-receipt-title" style="font-size:21px;text-align:center;margin-top:4px">Preview &amp; IP Protection Agreement</div>
+      <dl class="ip-receipt-rows" id="ip-receipt-rows"></dl>
+      <p class="ip-receipt-note">This record confirms that the named person accepted the Webs Preview &amp; IP Protection Terms (Webs-IP-v1) before opening the Free Up trial preview.</p>
+      <div class="ip-receipt-actions">
+        <button class="btn sm" type="button" id="ip-receipt-download">Download (.txt)</button>
+        <button class="btn sm" type="button" id="ip-receipt-print">Print</button>
+        <button class="btn sm primary" type="button" id="ip-receipt-close">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- webs-v20: Free Up Preview Demo View (watermarked) -->
+  <div class="ip-preview" id="ip-preview" hidden role="dialog" aria-modal="true" aria-label="Free Up trial preview">
+    <div class="ip-preview-bar">
+      <div class="ip-preview-bar-left">
+        <span class="serif" style="font-size:19px">Webs</span>
+        <span class="ip-preview-pill">7-day trial preview · Watermark removed upon activation</span>
+      </div>
+      <div class="ip-preview-bar-right">
+        <button class="btn sm" type="button" id="ip-preview-proof">Acceptance Proof</button>
+        <button class="btn sm" type="button" id="ip-preview-close">Close Preview</button>
+      </div>
+    </div>
+    <div class="ip-preview-stage" id="ip-preview-stage">
+      <div class="ip-preview-site" id="ip-preview-site"></div>
+      <div class="ip-watermark" id="ip-watermark" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <script src="./app.js?v=20"></script>
 </body>
 </html>
