@@ -1,13 +1,13 @@
-const CACHE_NAME = 'webs-v23';
+const CACHE_NAME = 'webs-v24';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=23',
-  './app.js?v=23',
-  './manifest.json?v=23',
-  './assets/icon-180.png?v=23',
-  './assets/icon-192.png?v=23',
-  './assets/icon-512.png?v=23',
+  './styles.css?v=24',
+  './app.js?v=24',
+  './manifest.json?v=24',
+  './assets/icon-180.png?v=24',
+  './assets/icon-192.png?v=24',
+  './assets/icon-512.png?v=24',
   './assets/black-diamond-logo.svg',
   './assets/black-diamond-logo-dark.svg',
   './assets/awtar-emblem.png',

@@ -2829,3 +2829,104 @@ html[data-mode="dark"] #screen-packages .pkg-card.tone-titanium .badge {
   background: rgba(226, 232, 240, 0.05) !important;
   border-color: rgba(226, 232, 240, 0.18) !important;
 }
+
+
+/* ===================== webs-v24: ONE unified action-button size everywhere ===================== */
+/* Every action button: 48px tall, 12px radius, 14px / 500, centred label. Stacked/card/modal actions are full width. */
+.btn.full,
+.pay-btn-lg,
+.agr-open-btn,
+.acct-actions .btn,
+.social-form-actions .btn,
+.trial-lock-actions .btn,
+#edit-panel-request .btn-row > .btn,
+#ceo-queue-section .btn-row > .btn,
+.confirm-done {
+  min-height: 48px !important;
+  height: auto;
+  padding: 13px 20px !important;
+  border-radius: 12px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center !important;
+  text-align: center;
+  line-height: 1.2;
+}
+.btn.full,
+.agr-open-btn:not(.pay-agr-bar .agr-open-btn),
+#edit-panel-request .btn-row > .btn {
+  width: 100% !important;
+  max-width: none !important;
+}
+/* Edits · Add photo: full width of the card, same as Send Request */
+#edit-panel-request .btn-row:has(#photo-input) { grid-template-columns: minmax(0, 1fr) !important; }
+#edit-panel-request .btn-row > label.btn { cursor: pointer; }
+/* Account Cancel / Save: equal halves, same 48px */
+.acct-actions { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
+/* Vault add/edit form Cancel / Save: equal halves */
+.social-form-actions { grid-template-columns: 1fr 1fr !important; gap: 10px; }
+
+
+/* webs-v24: top-left Webs globe logo — crisp, centred, black in Light / white in Dark, emerald dot */
+@media (min-width: 900px) {
+  .topnav-brand { align-items: center; height: 100%; }
+  .topnav-home { display: inline-flex; align-items: center; justify-content: center; padding: 0 !important; margin-left: 0 !important; height: 48px; }
+  .topnav-icon.topnav-globe {
+    width: 26px; height: 26px; display: block; border-radius: 0;
+    background: transparent !important; box-shadow: none !important;
+    color: #0E1113; opacity: 1 !important;
+    shape-rendering: geometricPrecision;
+  }
+  html[data-mode="dark"] .topnav-icon.topnav-globe { color: #FFFFFF; }
+  /* Align logo with the main page container's left edge */
+  .topnav-inner {
+    padding-left: max(28px, calc((100% - 1060px) / 2 + 40px)) !important;
+    padding-right: max(28px, calc((100% - 1060px) / 2 + 40px)) !important;
+  }
+}
+@media (min-width: 900px) and (max-width: 1280px) {
+  .topnav-inner {
+    padding-left: max(20px, calc((100% - 1060px) / 2 + 40px)) !important;
+    padding-right: max(20px, calc((100% - 1060px) / 2 + 40px)) !important;
+  }
+}
+
+
+/* webs-v24: Edits — Send Request matches the form card width, so it equals Add photo exactly */
+#edit-panel-request > #send-edit-btn { width: calc(100% - 38px) !important; max-width: calc(720px - 38px) !important; margin-left: auto !important; margin-right: auto !important; }
+@media (min-width: 900px) {
+  #edit-panel-request > #send-edit-btn { width: calc(100% - 46px) !important; max-width: calc(720px - 46px) !important; }
+}
+
+@media (min-width: 900px) and (max-width: 1280px) {
+  .topnav-inner {
+    padding-left: max(40px, calc((100% - 1060px) / 2 + 40px)) !important;
+    padding-right: max(40px, calc((100% - 1060px) / 2 + 40px)) !important;
+  }
+}
+
+
+/* webs-v24: logos in the corners — Webs globe far top-left, client logo far top-right */
+@media (min-width: 900px) {
+  .topnav-inner { padding-left: 24px !important; padding-right: 24px !important; }
+  .topnav-controls .mode-toggle { order: 1 !important; }
+  .topnav-controls #refresh-app-btn { order: 2 !important; }
+  .topnav-controls #updates-btn { order: 3 !important; }
+  .topnav-controls .account-btn-mobile { order: 4 !important; }
+  .topnav-controls #open-switcher { order: 5 !important; }
+  .topnav-controls #client-logo-link { order: 6 !important; margin-left: 6px !important; margin-right: 0 !important; }
+}
+/* Edits: keep Send Request aligned with Add photo (centred under the form card) */
+
+/* webs-v24: floating globe, no badge/background/border in any state */
+.topnav-home, .topnav-home:hover, .topnav-home:active { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.topnav-icon, .topnav-icon.topnav-globe { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+
+/* webs-v24: Edits single centred column on desktop + Send Request centred exactly under Add photo */
+@media (min-width: 900px) {
+  #screen-edits.active { display: block !important; }
+  #screen-edits > #edit-panel-request { display: block !important; }
+}
+#edit-panel-request > #send-edit-btn { display: flex !important; margin-left: auto !important; margin-right: auto !important; justify-self: center; }

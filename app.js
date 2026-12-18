@@ -54,7 +54,7 @@
       ]
     },
     awtar: {
-      greeting: 'Hello Ameer',
+      greeting: 'Hello Amir',
       status: 'All systems running smoothly',
       domain: 'awtarmusic.com',
       editPages: [
@@ -472,7 +472,7 @@
   }
 
   // Live time-of-day greeting (user's local clock)
-  const GREET_NAMES = { bd: 'Hassan', awtar: 'Ameer', gb: 'Ali', ceo: 'Ali' };
+  const GREET_NAMES = { bd: 'Hassan', awtar: 'Amir', gb: 'Ali', ceo: 'Ali' };
 
   function timeGreeting(date) {
     const h = (date || new Date()).getHours();
@@ -486,7 +486,7 @@
     const el = $('greeting');
     if (!el) return;
     const name = displayName();
-    const text = timeGreeting() + ', ' + name;
+    const text = 'Welcome back, ' + name;
     if (el.textContent !== text) el.textContent = text;
   }
 
@@ -743,7 +743,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=23').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=24').catch(() => {});
     });
   }
 
