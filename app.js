@@ -260,7 +260,8 @@
     if (!LOCKED) localStorage.setItem('webs_client', key);
     const c = CLIENTS[key];
 
-    $('greeting').textContent = c.greeting;
+    updateGreeting();
+    updateSiteLinks();
     if ($('side-client-name')) $('side-client-name').textContent = (c.name || ({ bd: 'Black Diamond', awtar: 'Awtar Music Institute', ceo: 'CEO Mode' }[key] || '')) + ' · ' + c.domain;
     $('status-text').textContent = c.status;
     $('status-dot').classList.toggle('warn', key === 'ceo');
@@ -332,32 +333,132 @@
     document.querySelectorAll('.sheet-backdrop').forEach((s) => s.classList.remove('open'));
   }
 
-  // Unified 3.5s Loading Screen
+  // Unified Loading Screen: live typing (~2.6s) -> "Welcome" hold 2s -> smooth fade
+  let loaderTimers = [];
+  const loaderCard = document.querySelector('#loader .code-card');
+  const loaderSource = loaderCard ? loaderCard.cloneNode(true) : null;
+
+  function loaderClearTimers() {
+    loaderTimers.forEach((t) => { clearTimeout(t); clearInterval(t); });
+    loaderTimers = [];
+  }
+
+  function loaderFlatten(root) {
+    const chars = [];
+    (function walk(node, cls) {
+      node.childNodes.forEach((n) => {
+        if (n.nodeType === 3) {
+          Array.from(n.nodeValue).forEach((ch) => chars.push({ ch, cls }));
+        } else if (n.nodeType === 1) {
+          walk(n, n.className || cls);
+        }
+      });
+    })(root, '');
+    return chars;
+  }
+
+  function loaderRender(chars, n, caret) {
+    loaderCard.textContent = '';
+    let i = 0;
+    while (i < n) {
+      const cls = chars[i].cls;
+      let s = '';
+      while (i < n && chars[i].cls === cls) { s += chars[i].ch; i++; }
+      if (cls) {
+        const sp = document.createElement('span');
+        sp.className = cls;
+        sp.textContent = s;
+        loaderCard.appendChild(sp);
+      } else {
+        loaderCard.appendChild(document.createTextNode(s));
+      }
+    }
+    if (caret) loaderCard.appendChild(caret);
+  }
+
   function runLoader() {
     const loader = $('loader');
     const fill = $('loader-fill');
-    const pct = $('loader-pct');
-    clearInterval(loaderTimer);
-    loader.classList.remove('hidden', 'fade-out');
-    const start = performance.now();
-    const duration = 3500;
+    const welcome = $('loader-welcome');
+    loaderClearTimers();
+    loader.classList.remove('hidden', 'fade-out', 'typing-done');
+    welcome.classList.remove('show');
+    fill.style.width = '0%';
 
-    function finish() {
-      clearInterval(loaderTimer);
-      fill.style.width = '100%';
-      pct.textContent = '100%';
+    const chars = loaderFlatten(loaderSource);
+    const caret = document.createElement('span');
+    caret.className = 'loader-caret';
+    caret.setAttribute('aria-hidden', 'true');
+    const typeDuration = 2600;
+    const start = performance.now();
+    let done = false;
+
+    function fadeOut() {
+      if (done) return;
+      done = true;
+      loaderClearTimers();
       loader.classList.add('fade-out');
-      setTimeout(() => loader.classList.add('hidden'), 460);
+      loaderTimers.push(setTimeout(() => loader.classList.add('hidden'), 580));
     }
 
-    loader.onclick = finish;
-    loaderTimer = setInterval(() => {
-      const p = Math.min(1, (performance.now() - start) / duration);
-      const val = Math.round(p * 100);
-      fill.style.width = val + '%';
-      pct.textContent = val + '%';
-      if (p >= 1) finish();
-    }, 50);
+    // Click / tap anywhere skips immediately
+    loader.onclick = fadeOut;
+
+    loaderRender(chars, 0, caret);
+    const typer = setInterval(() => {
+      const p = Math.min(1, (performance.now() - start) / typeDuration);
+      const n = Math.round(p * chars.length);
+      loaderRender(chars, n, caret);
+      fill.style.width = Math.round(p * 100) + '%';
+      if (p >= 1) {
+        clearInterval(typer);
+        loader.classList.add('typing-done');
+        welcome.classList.add('show');
+        loaderTimers.push(setTimeout(fadeOut, 2000));
+      }
+    }, 24);
+    loaderTimers.push(typer);
+  }
+
+  // Live time-of-day greeting (user's local clock)
+  const GREET_NAMES = { bd: 'Hassan', awtar: 'Ameer', gb: 'Ali', ceo: 'Ali' };
+
+  function timeGreeting(date) {
+    const h = (date || new Date()).getHours();
+    if (h >= 5 && h < 12) return 'Good morning';
+    if (h >= 12 && h < 17) return 'Good afternoon';
+    if (h >= 17 && h < 22) return 'Good evening';
+    return 'Welcome back';
+  }
+
+  function updateGreeting() {
+    const el = $('greeting');
+    if (!el) return;
+    const name = GREET_NAMES[currentClient] || 'there';
+    const text = timeGreeting() + ', ' + name;
+    if (el.textContent !== text) el.textContent = text;
+  }
+
+  setInterval(updateGreeting, 60000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') updateGreeting();
+  });
+  window.addEventListener('focus', updateGreeting);
+
+  // Client logo opens the client's live website
+  const LIVE_SITES = {
+    awtar: 'https://awtarmusic.ae/',
+    bd: 'https://blackdiamond.ae/',
+    gb: 'https://goldenballoon.ae/',
+    ceo: 'https://blackdiamond.ae/'
+  };
+
+  function updateSiteLinks() {
+    const url = LIVE_SITES[currentClient] || LIVE_SITES.awtar;
+    ['client-logo-link', 'side-logo-link'].forEach((id) => {
+      const a = $(id);
+      if (a) a.href = url;
+    });
   }
 
   // Wire Navigation
