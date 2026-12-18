@@ -3460,6 +3460,17 @@ html[data-mode="dark"] .auth-submit {
 .loader.play .loader-pulse-ring { animation-delay: 2.1s; animation-duration: 1.5s; }
 .loader.play .loader-halo { animation: loader-halo-pulse 3.6s ease-in-out 2.4s infinite; }
 
+/* webs-v28: 1.0s post-auth loader. Full globe + wordmark inside the hold, then the same 0.6s cross-fade.
+   Boot splash keeps the 3.6s timings above. */
+.loader.play.loader-brief .lg-outer { animation-duration: 0.32s; animation-delay: 0.02s; }
+.loader.play.loader-brief .lg-meridian { animation-duration: 0.28s; animation-delay: 0.16s; }
+.loader.play.loader-brief .lg-equator { animation-duration: 0.22s; animation-delay: 0.28s; }
+.loader.play.loader-brief .loader-dot { animation-duration: 0.20s; animation-delay: 0.36s; }
+.loader.play.loader-brief .loader-word { animation-delay: 0.34s; animation-duration: 0.26s; }
+.loader.play.loader-brief .loader-tagline { animation-delay: 0.46s; animation-duration: 0.24s; }
+.loader.play.loader-brief .loader-pulse-ring { animation-delay: 0.42s; animation-duration: 0.48s; }
+.loader.play.loader-brief .loader-halo { animation: loader-halo-pulse 1s ease-in-out 0.42s infinite; }
+
 /* webs-v27: Support staff chrome — never CEO View */
 .acct-role-label {
   margin-top: 6px;
