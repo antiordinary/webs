@@ -1,4 +1,38 @@
 (() => {
+  // webs-v27: client-facing support routing. Change the number or email here only.
+  const WEBS_SUPPORT_CONFIG = {
+    whatsappNumber: '971552335511',
+    whatsappDisplay: '+971 55 233 5511',
+    email: 'support@webs.ae',
+    label: 'Webs Customer Service'
+  };
+
+  function supportWaUrl(message) {
+    const text = message || ('Hello ' + WEBS_SUPPORT_CONFIG.label + ', I need support for my website.');
+    return 'https://wa.me/' + WEBS_SUPPORT_CONFIG.whatsappNumber + '?text=' + encodeURIComponent(text);
+  }
+
+  function applySupportLinks() {
+    const cfg = WEBS_SUPPORT_CONFIG;
+    document.querySelectorAll('a[href*="wa.me/"]').forEach((a) => {
+      const raw = a.getAttribute('href') || '';
+      let msg = '';
+      const q = raw.split('?')[1] || '';
+      q.split('&').forEach((part) => {
+        const eq = part.indexOf('=');
+        if (eq < 0) return;
+        if (part.slice(0, eq) !== 'text') return;
+        try { msg = decodeURIComponent(part.slice(eq + 1).replace(/\+/g, ' ')); } catch (e) { msg = ''; }
+      });
+      if (/\bAli\b/.test(msg)) msg = msg.replace(/\bAli\b/g, cfg.label);
+      if (!msg) msg = 'Hello ' + cfg.label + ', I need support for my website.';
+      a.href = supportWaUrl(msg);
+    });
+    document.querySelectorAll('[data-support-phone]').forEach((el) => { el.textContent = cfg.whatsappDisplay; });
+    document.querySelectorAll('[data-support-email]').forEach((el) => { el.textContent = cfg.email; });
+    document.querySelectorAll('[data-support-label]').forEach((el) => { el.textContent = cfg.label; });
+  }
+
   const THEME_COLORS = {
     obsidian: '#F6F5F2',
     navy: '#F6F5F2',
@@ -20,6 +54,9 @@
   let activeSession = null;
   function isClientLocked() {
     return Boolean(LOCKED || (activeSession && activeSession.locked));
+  }
+  function isStaffSession() {
+    return !!(activeSession && activeSession.role === 'staff');
   }
 
   const CLIENTS = {
@@ -199,7 +236,7 @@
     const ts = getTrialState(c);
     return !!(ts && ts.expired);
   }
-  const SUPPORT_WA = 'https://wa.me/971552335511?text=Hello%20Ali%2C%20I%20need%20support%20for%20my%20website.';
+  const SUPPORT_WA = supportWaUrl('Hello ' + WEBS_SUPPORT_CONFIG.label + ', I need support for my website.');
   const LOCK_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   let CHAT_ICON = '';
 
@@ -249,10 +286,11 @@
       a.removeAttribute('target');
     }
     const locked = isClientLocked();
+    const staff = isStaffSession();
     const prev = $('ceo-support-preview');
-    if (prev) prev.style.display = (!locked && currentClient === 'ceo') ? 'block' : 'none';
+    if (prev) prev.style.display = (!locked && !staff && currentClient === 'ceo') ? 'block' : 'none';
     const tPrev = $('ceo-trial-preview');
-    if (tPrev) tPrev.style.display = (!locked && (currentClient === 'ceo' || currentClient === 'awtar')) ? 'block' : 'none';
+    if (tPrev) tPrev.style.display = (!locked && !staff && (currentClient === 'ceo' || currentClient === 'awtar')) ? 'block' : 'none';
   }
 
   const $ = (id) => document.getElementById(id);
@@ -552,7 +590,7 @@
 
   function loadLiveMetrics() {
     if (!window.fetch) return;
-    fetch('./data/live-metrics.json?v=26', { cache: 'no-store' })
+    fetch('./data/live-metrics.json?v=27', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
       .then((d) => {
         if (d && d.clients && d.updatedAt) {
@@ -587,6 +625,7 @@
   }
 
   function applyClient(key) {
+    if (isStaffSession() && key === 'ceo') key = 'awtar';
     if (!CLIENTS[key]) key = 'awtar';
     currentClient = key;
     if (!LOCKED) localStorage.setItem('webs_client', key);
@@ -830,6 +869,7 @@
   document.querySelectorAll('[data-set-client]').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (isClientLocked()) return;
+      if (isStaffSession() && btn.dataset.setClient === 'ceo') return;
       applyClient(btn.dataset.setClient);
       const t = CLIENT_THEME[btn.dataset.setClient];
       if (t) applyTheme(t);
@@ -881,7 +921,7 @@
     const photo = $('photo-input').files && $('photo-input').files.length > 0;
     let text = 'Webs — Edit Request\nClient: ' + clientName + '\nPage: ' + page + '\nLink: ' + p.url + '\nRequest: ' + note;
     if (photo) text += markupSaved ? '\n(Photo with my mark-up ready to attach in WhatsApp)' : '\n(Photo ready to attach in WhatsApp)';
-    const waUrl = 'https://wa.me/971552335511?text=' + encodeURIComponent(text);
+    const waUrl = supportWaUrl(text);
     $('send-edit-btn').dataset.waUrl = waUrl;
     $('req-status-badge').textContent = 'Sent · Working on it';
     if ($('edit-sent-summary')) $('edit-sent-summary').textContent = 'Request: ' + page + ' · ' + prettyUrl(p.url);
@@ -1006,7 +1046,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=24').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=27').catch(() => {});
     });
   }
 
@@ -1186,7 +1226,14 @@ function avatarSvg(id) {
 
   const ACCT_DEFAULT_ICON = '<svg class="acct-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20.2c1.2-3.6 3.9-5.4 7.2-5.4s6 1.8 7.2 5.4"/></svg>';
 
-  function profileKey(client) { return 'webs_profile_' + (client || currentClient); }
+  function profileKey(client) {
+    if (isStaffSession()) return 'webs_profile_staff';
+    return 'webs_profile_' + (client || currentClient);
+  }
+  function defaultAccountName() {
+    if (isStaffSession()) return (activeSession && activeSession.displayName) || 'Webs Support';
+    return GREET_NAMES[currentClient] || '';
+  }
   function loadProfile(client) {
     try {
       const raw = localStorage.getItem(profileKey(client));
@@ -1195,6 +1242,10 @@ function avatarSvg(id) {
     } catch (e) { return { name: '', age: '', avatar: null }; }
   }
   function displayName() {
+    if (isStaffSession()) {
+      const p = loadProfile();
+      return (p.name && p.name.trim()) || defaultAccountName();
+    }
     const p = loadProfile();
     return (p.name && p.name.trim()) || GREET_NAMES[currentClient] || 'there';
   }
@@ -1218,7 +1269,7 @@ function avatarSvg(id) {
     if (!acctDraft) return;
     $('acct-preview-avatar').innerHTML = avatarMarkup(acctDraft.avatar);
     const typed = $('acct-name').value.trim();
-    $('acct-preview-name').textContent = typed || GREET_NAMES[currentClient] || 'Your name';
+    $('acct-preview-name').textContent = typed || defaultAccountName() || 'Your name';
     const age = $('acct-age').value.trim();
     $('acct-preview-age').innerHTML = age ? 'Age <span class="num">' + esc(age) + '</span>' : 'Age not added yet';
     const sel = acctDraft.avatar && acctDraft.avatar.type === 'character' ? acctDraft.avatar.id : '';
@@ -1259,7 +1310,7 @@ function avatarSvg(id) {
     buildAvatarPickers();
     const p = loadProfile();
     acctDraft = { avatar: p.avatar };
-    $('acct-name').value = (p.name && p.name.trim()) || GREET_NAMES[currentClient] || '';
+    $('acct-name').value = (p.name && p.name.trim()) || defaultAccountName() || '';
     $('acct-age').value = p.age || '';
     $('acct-photo-input').value = '';
     renderAccountPreview();
@@ -1275,7 +1326,7 @@ function avatarSvg(id) {
       if (!isFinite(n) || n < 10 || n > 100) { showToast('Please enter an age between 10 and 100'); $('acct-age').focus(); return; }
       age = String(n);
     }
-    const def = GREET_NAMES[currentClient] || '';
+    const def = defaultAccountName() || '';
     const data = { name: name === def ? '' : name, age: age, avatar: acctDraft.avatar };
     try { localStorage.setItem(profileKey(), JSON.stringify(data)); } catch (e) { showToast('Could not save — storage is full'); return; }
     updateGreeting();
@@ -2056,7 +2107,7 @@ function avatarSvg(id) {
         domain: rec.domain || 'Not provided',
         package: rec.packageLabel
       };
-      return fetch('https://formsubmit.co/ajax/aliifahed03@gmail.com', {
+      return fetch('https://formsubmit.co/ajax/' + encodeURIComponent(WEBS_SUPPORT_CONFIG.email), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload)
@@ -2223,7 +2274,7 @@ function avatarSvg(id) {
       showToast('Agreement ' + rec.id + ' signed & downloading PDF ✓');
       downloadRealPdf(rec);
       const waSummary = 'Webs Signed Agreement\nID: ' + rec.id + '\nClient: ' + rec.name + ' (' + rec.company + ')\nLicence: ' + (rec.licence || '—') + '\nPackage: ' + rec.packageLabel + '\nSigned: ' + rec.signedAt;
-      if ($('agr-wa-copy')) $('agr-wa-copy').href = 'https://wa.me/971552335511?text=' + encodeURIComponent(waSummary);
+      if ($('agr-wa-copy')) $('agr-wa-copy').href = supportWaUrl(waSummary);
       if ($('agr-delivery') && $('agr-delivery-text')) {
         $('agr-delivery').hidden = false;
         $('agr-delivery-text').textContent = 'PDF downloaded & sending official copy to Webs CEO...';
@@ -2332,6 +2383,7 @@ function avatarSvg(id) {
 
   const BUILTIN_ACCOUNTS = [
     { ids: ['ceo@webs.ae', 'ali@webs.ae', 'ali'], passwords: ['webs2026', 'ceo2026'], role: 'ceo', client: 'awtar', locked: false, theme: 'crimson', displayName: 'Ali', email: 'ceo@webs.ae' },
+    { ids: ['support@webs.ae', 'ops@webs.ae', 'staff'], passwords: ['ops2026'], role: 'staff', client: 'awtar', locked: false, theme: 'crimson', displayName: 'Webs Support', email: 'support@webs.ae' },
     { ids: ['amir@awtarmusic.ae', 'awtar'], passwords: ['awtar2026'], role: 'client', client: 'awtar', locked: true, theme: 'crimson', displayName: 'Amir', email: 'amir@awtarmusic.ae' },
     { ids: ['client@blackdiamond.ae', 'blackdiamond'], passwords: ['diamond2026'], role: 'client', client: 'bd', locked: true, theme: 'obsidian', displayName: 'Hassan', email: 'client@blackdiamond.ae' },
     { ids: ['info@goldenballoon.ae', 'goldenballoon'], passwords: ['gb2026'], role: 'client', client: 'gb', locked: true, theme: 'navy-gold', displayName: 'Ali', email: 'info@goldenballoon.ae' }
@@ -2420,6 +2472,36 @@ function avatarSvg(id) {
     document.body.classList.remove('auth-active');
   }
 
+  function applyRoleChrome() {
+    const staff = isStaffSession();
+    document.body.classList.toggle('staff-session', staff);
+    const title = $('switcher-title');
+    if (title) title.textContent = staff ? 'Support View' : 'Client View';
+    const pill = $('switcher-pill-label');
+    if (pill) pill.textContent = staff ? 'Support View' : 'View';
+    const pillBtn = $('open-switcher');
+    if (pillBtn) pillBtn.setAttribute('aria-label', staff ? 'Support View — switch client portal' : 'Switch client view');
+    const kicker = $('acct-kicker');
+    if (kicker) kicker.textContent = staff ? 'Support View' : 'Your Profile';
+    const roleLine = $('acct-role-label');
+    if (roleLine) {
+      roleLine.hidden = !staff;
+      roleLine.textContent = 'Support View';
+    }
+    const section = $('switcher-section-label');
+    if (section) section.textContent = staff ? 'Client Portals' : 'Switch Client / Role';
+    const staffLabels = { bd: 'Black Diamond', awtar: 'Awtar', gb: 'Golden Balloon' };
+    document.querySelectorAll('[data-set-client]').forEach((btn) => {
+      if (!btn.dataset.defaultLabel) btn.dataset.defaultLabel = btn.textContent.trim();
+      const key = btn.dataset.setClient;
+      if (key === 'ceo') {
+        btn.hidden = staff;
+        return;
+      }
+      btn.textContent = (staff && staffLabels[key]) ? staffLabels[key] : btn.dataset.defaultLabel;
+    });
+  }
+
   function enterPortalForSession(session) {
     activeSession = session;
     hideAuthScreen();
@@ -2427,9 +2509,13 @@ function avatarSvg(id) {
     let targetClient = session.client || 'awtar';
     if (session.role === 'custom' && session.customAccount) {
       targetClient = registerCustomClient(session.customAccount);
-    } else if (session.role === 'ceo') {
+    } else if (session.role === 'ceo' || session.role === 'staff') {
       const saved = localStorage.getItem('webs_client');
-      if (saved && CLIENTS[saved] && !CLIENTS[saved].isOnboarding) targetClient = saved;
+      if (session.role === 'staff') {
+        if (saved === 'bd' || saved === 'awtar' || saved === 'gb') targetClient = saved;
+      } else if (saved && CLIENTS[saved] && !CLIENTS[saved].isOnboarding) {
+        targetClient = saved;
+      }
     }
 
     const locked = Boolean(session.locked);
@@ -2442,8 +2528,12 @@ function avatarSvg(id) {
 
     switchTab('home');
     applyClient(targetClient);
-    applyTheme(session.theme || CLIENT_THEME[targetClient] || 'obsidian');
+    const theme = session.role === 'staff'
+      ? (CLIENT_THEME[targetClient] || 'obsidian')
+      : (session.theme || CLIENT_THEME[targetClient] || 'obsidian');
+    applyTheme(theme);
     applyMode(currentMode);
+    applyRoleChrome();
   }
 
   function setAuthTab(tab) {
@@ -2497,7 +2587,7 @@ function avatarSvg(id) {
       const builtin = BUILTIN_ACCOUNTS.find((a) => a.ids.includes(id) && a.passwords.includes(pass));
       if (builtin) {
         err.hidden = true;
-        const sess = { role: builtin.role, client: builtin.client, locked: builtin.locked, theme: builtin.theme, email: builtin.email };
+        const sess = { role: builtin.role, client: builtin.client, locked: builtin.locked, theme: builtin.theme, email: builtin.email, displayName: builtin.displayName || '' };
         saveSession(sess, remember);
         enterPortalForSession(sess);
         showToast('Signed in');
@@ -2569,11 +2659,11 @@ function avatarSvg(id) {
       existing.push(acc);
       saveCustomAccounts(existing);
 
-      // Route warm lead email to aliifahed03@gmail.com via FormSubmit (non-blocking 3s timeout)
+      // Route the new-account lead to the centralized support inbox (non-blocking 3s timeout)
       try {
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
         const timer = ctrl ? setTimeout(() => ctrl.abort(), 3000) : null;
-        await fetch('https://formsubmit.co/ajax/aliifahed03@gmail.com', {
+        await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(WEBS_SUPPORT_CONFIG.email), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           signal: ctrl ? ctrl.signal : undefined,
@@ -2613,6 +2703,7 @@ function avatarSvg(id) {
       }
       if ($('signin-pass')) $('signin-pass').value = '';
       showAuthScreen('signin');
+      applyRoleChrome();
       showToast('Signed out');
     });
   }
@@ -2637,5 +2728,6 @@ function avatarSvg(id) {
       showAuthScreen('signin');
     }
   }
+  applySupportLinks();
   runLoader();
 })();

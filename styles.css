@@ -3459,3 +3459,20 @@ html[data-mode="dark"] .auth-submit {
 .loader.play .loader-tagline { animation-delay: 2.1s; animation-duration: 0.82s; }
 .loader.play .loader-pulse-ring { animation-delay: 2.1s; animation-duration: 1.5s; }
 .loader.play .loader-halo { animation: loader-halo-pulse 3.6s ease-in-out 2.4s infinite; }
+
+/* webs-v27: Support staff chrome — never CEO View */
+.acct-role-label {
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--text-3);
+}
+body.staff-session [data-set-client="ceo"],
+body.staff-session #ceo-queue-section,
+body.staff-session #ceo-home-banner,
+body.staff-session #ceo-support-preview,
+body.staff-session #ceo-trial-preview {
+  display: none !important;
+}
