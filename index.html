@@ -8,13 +8,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Webs">
-  <link rel="manifest" href="./manifest.json?v=28">
-  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=28">
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png?v=28">
+  <link rel="manifest" href="./manifest.json?v=29">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=29">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png?v=29">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=28">
+  <link rel="stylesheet" href="./styles.css?v=29">
   <script>
     /* Apply saved Light / Dark mode before first paint (no flash) */
     try {
@@ -110,16 +110,17 @@
         </div>
 
         <!-- Tab 1: Sign In -->
-        <form class="auth-form" id="auth-form-signin" novalidate>
+        <form class="auth-form" id="auth-form-signin" method="post" action="#" autocomplete="on" novalidate>
+          <button class="btn full" type="button" id="faceid-signin" hidden>Sign in with Face ID</button>
           <label class="auth-field">
             <span class="auth-label">Email or Username</span>
-            <input class="auth-input" id="signin-id" type="text" autocomplete="username" placeholder="name@yourbrand.ae" required>
+            <input class="auth-input" id="signin-id" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="name@company.com" required>
           </label>
 
           <label class="auth-field">
             <span class="auth-label">Password</span>
             <div class="auth-pass-wrap">
-              <input class="auth-input" id="signin-pass" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+              <input class="auth-input" id="signin-pass" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
               <button class="auth-eye" type="button" data-toggle-pass="signin-pass" aria-label="Show password">
                 <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
                 <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.4 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94"/><path d="M9.9 5.24A10.9 10.9 0 0 1 12 5c6.4 0 10 7 10 7a21.8 21.8 0 0 1-3.16 4.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
@@ -129,12 +130,13 @@
 
           <label class="auth-check">
             <input type="checkbox" id="signin-remember" checked>
-            <span>Keep me signed in</span>
+            <span>Stay signed in</span>
           </label>
 
           <div class="auth-error" id="signin-error" role="alert" hidden></div>
 
           <button class="btn primary full auth-submit" type="submit" id="signin-submit">Sign In</button>
+          <button class="auth-forgot" type="button" id="forgot-pass">Forgot password?</button>
         </form>
 
         <!-- Tab 2: Create Account -->
@@ -151,17 +153,17 @@
 
           <label class="auth-field">
             <span class="auth-label">Website URL <span class="auth-opt">(optional)</span></span>
-            <input class="auth-input" id="signup-website" type="text" inputmode="url" placeholder="e.g. yourbrand.ae (or leave blank if starting from scratch)">
+            <input class="auth-input" id="signup-website" type="text" inputmode="url" placeholder="e.g. yourbrand.com (or leave blank if starting from scratch)">
           </label>
 
           <label class="auth-field">
             <span class="auth-label">Email</span>
-            <input class="auth-input" id="signup-email" type="email" autocomplete="email" placeholder="name@yourbrand.ae" required>
+            <input class="auth-input" id="signup-email" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="name@company.com" required>
           </label>
 
           <label class="auth-field">
             <span class="auth-label">WhatsApp Number</span>
-            <input class="auth-input num" id="signup-whatsapp" type="tel" autocomplete="tel" placeholder="+971 5x xxx xxxx" required>
+            <input class="auth-input num" id="signup-whatsapp" type="tel" autocomplete="tel" placeholder="Include country code" required>
           </label>
 
           <label class="auth-field">
@@ -193,7 +195,13 @@
         </form>
       </div>
 
-      <footer class="auth-footer">Webs™ · UAE</footer>
+      <footer class="auth-footer">
+        <span class="auth-domain">bywebs.co</span>
+        <span class="auth-footer-sep" aria-hidden="true">·</span>
+        <button class="auth-legal-link" type="button" data-legal="privacy">Privacy</button>
+        <span class="auth-footer-sep" aria-hidden="true">·</span>
+        <button class="auth-legal-link" type="button" data-legal="terms">Terms</button>
+      </footer>
     </div>
   </section>
 
@@ -212,13 +220,20 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="topbar-left">
-        <div class="serif greeting" id="greeting">Welcome back, Hassan</div>
+        <div class="greeting-row">
+          <div class="serif greeting" id="greeting">Welcome back, Hassan</div>
+          <span class="team-pill" id="team-pill" hidden>Team Member</span>
+        </div>
         <div class="status-line">
           <span class="dot live-status-dot" id="status-dot"><span class="live-status-halo" aria-hidden="true"></span></span>
           <span id="status-text">All systems running smoothly</span>
         </div>
       </div>
       <div class="topbar-right">
+        <span class="webs-mark" id="webs-mark" hidden>
+          <svg class="webs-mark-globe" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3.9" stroke-linecap="round"><circle cx="32" cy="32" r="22"/><ellipse cx="32" cy="32" rx="9" ry="22"/><line x1="10" y1="32" x2="54" y2="32"/></g><circle cx="41" cy="32" r="4.6" fill="#10B981"/></svg>
+          <span class="serif">Webs</span>
+        </span>
         <a id="client-logo-link" class="client-site-link" href="https://blackdiamond.ae/" target="_blank" rel="noopener" title="Open live website" aria-label="Open live website"><img id="client-logo" class="client-logo" src="./assets/black-diamond-logo.svg" alt="Client logo"></a>
         <div class="mode-toggle" id="mode-toggle" role="group" aria-label="Light or dark mode">
           <button class="mode-opt active" type="button" data-set-mode="light" aria-pressed="true" aria-label="Light mode">
@@ -593,7 +608,7 @@
           <div>
             <div class="section-heading" style="margin-bottom:8px">Bank Transfer Details</div>
             <div class="kv-row"><span class="kv-key">Bank</span><span class="kv-val">Sharjah Islamic Bank</span></div>
-            <div class="kv-row"><span class="kv-key">Account Name</span><span class="kv-val">ALI FAHED M B</span></div>
+            <div class="kv-row" id="bank-holder-row"><span class="kv-key">Account Name</span><span class="kv-val">ALI FAHED M B</span></div>
             <div class="kv-row"><span class="kv-key">Account Number</span><span class="num kv-val">•••••••66001</span></div>
             <div class="kv-row"><span class="kv-key">IBAN</span><span class="num kv-val" id="iban-value">AE96 •••• •••• •••• 66001</span></div>
             <div class="kv-row"><span class="kv-key">SWIFT</span><span class="num kv-val">NBSHAEASXXX</span></div>
@@ -641,7 +656,6 @@
           <div class="card highlight" data-ceo-item="awtar">
             <div class="hero-top">
               <div style="display:flex;align-items:center;gap:10px">
-                <img src="./assets/awtar-emblem.png" alt="Awtar" style="height:30px;width:auto">
                 <div>
                   <div class="section-heading">Awtar Music Institute</div>
                   <div style="font-size:13px;color:var(--text-3)">awtarmusic.ae</div>
@@ -659,7 +673,6 @@
           <div class="card highlight" data-ceo-item="bd">
             <div class="hero-top">
               <div style="display:flex;align-items:center;gap:10px">
-                <img src="./assets/black-diamond-logo.svg" alt="Black Diamond" style="width:32px;height:auto">
                 <div>
                   <div class="section-heading">Black Diamond</div>
                   <div style="font-size:13px;color:var(--text-3)">blackdiamond.ae</div>
@@ -677,7 +690,6 @@
           <div class="card highlight" data-ceo-item="gb">
             <div class="hero-top">
               <div style="display:flex;align-items:center;gap:10px">
-                <img src="./assets/gb-logo.png" alt="Golden Balloon" style="height:32px;width:auto">
                 <div>
                   <div class="section-heading">Golden Balloon</div>
                   <div style="font-size:13px;color:var(--text-3)">goldenballoon.ae</div>
@@ -1083,6 +1095,7 @@
           <div class="serif acct-preview-name" id="acct-preview-name"></div>
           <div class="acct-preview-age" id="acct-preview-age"></div>
           <div class="acct-role-label" id="acct-role-label" hidden>Webs Customer Service</div>
+          <div class="acct-email-label" id="acct-email-label" hidden>farah@bywebs.co</div>
         </div>
       </div>
 
@@ -1117,12 +1130,79 @@
         <div class="acct-avatars" id="acct-girls" role="radiogroup" aria-label="Girls characters"></div>
       </div>
 
+      <div class="acct-section" id="team-access" hidden>
+        <div class="acct-label">Team Access</div>
+        <p class="team-lead" id="team-access-lead">Add an employee to manage your website</p>
+        <form class="team-form" id="team-request-form" method="post" action="#" autocomplete="off">
+          <label class="acct-field">
+            <span class="acct-label">Employee Name</span>
+            <input class="acct-input" id="team-name" type="text" maxlength="40" autocomplete="off" placeholder="Sara">
+          </label>
+          <label class="acct-field">
+            <span class="acct-label">Role / Title <span class="auth-opt">(optional)</span></span>
+            <input class="acct-input" id="team-role" type="text" maxlength="40" autocomplete="off" placeholder="Website Manager">
+          </label>
+          <label class="acct-field">
+            <span class="acct-label">Requested Username</span>
+            <input class="acct-input" id="team-user" type="text" maxlength="80" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="sara@company.com">
+          </label>
+          <label class="acct-field">
+            <span class="acct-label">Requested Password</span>
+            <input class="acct-input" id="team-pass" type="text" maxlength="64" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="A readable password">
+          </label>
+          <button class="btn full" type="button" id="team-generate">Generate Password</button>
+          <div class="team-access-toggle" role="group" aria-label="Access level">
+            <button class="team-access-opt active" type="button" data-team-access="website" aria-pressed="true">Website Only (Home, Edits, Vault)</button>
+            <button class="team-access-opt" type="button" data-team-access="full" aria-pressed="false">Full Access (includes Billing &amp; Packages)</button>
+          </div>
+          <p class="team-form-error" id="team-form-error" hidden></p>
+          <button class="btn primary full" type="submit" id="team-submit">Request Employee Account</button>
+        </form>
+        <div class="team-list" id="team-list"></div>
+      </div>
+
+      <div class="acct-section" id="security-section">
+        <div class="acct-label">Security &amp; Recovery</div>
+        <form class="security-form" id="recovery-form" method="post" action="#" autocomplete="on">
+          <label class="acct-field">
+            <span class="acct-label">Trusted Recovery Email</span>
+            <input class="acct-input" id="recovery-email" name="email" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="name@domain.com">
+          </label>
+          <button class="btn primary full" type="submit" id="recovery-save">Save Recovery Email</button>
+          <div class="security-saved" id="recovery-saved" hidden></div>
+        </form>
+        <button class="btn full" type="button" id="password-toggle" aria-expanded="false" aria-controls="password-form">Change Password</button>
+        <form class="security-form" id="password-form" method="post" action="#" autocomplete="on" hidden>
+          <label class="acct-field">
+            <span class="acct-label">Current Password</span>
+            <input class="acct-input" id="pw-current" name="current-password" type="password" autocomplete="current-password">
+          </label>
+          <label class="acct-field">
+            <span class="acct-label">New Password</span>
+            <input class="acct-input" id="pw-new" name="new-password" type="password" autocomplete="new-password" minlength="6">
+          </label>
+          <label class="acct-field">
+            <span class="acct-label">Confirm New Password</span>
+            <input class="acct-input" id="pw-confirm" name="confirm-password" type="password" autocomplete="new-password" minlength="6">
+          </label>
+          <p class="team-form-error" id="pw-error" hidden></p>
+          <button class="btn primary full" type="submit" id="pw-save">Update Password</button>
+        </form>
+        <button class="btn full" type="button" id="faceid-enable" hidden>Enable Face ID Sign-In</button>
+        <div class="security-saved" id="faceid-status" hidden>Face ID Sign-In is on</div>
+      </div>
+
       <div class="acct-actions">
         <button class="btn" type="button" data-close-sheet>Cancel</button>
         <button class="btn primary" type="button" id="acct-save">Save</button>
       </div>
       <div class="acct-signout-wrap">
         <button class="btn full auth-signout-btn" type="button" id="acct-signout">Sign Out</button>
+      </div>
+      <div class="acct-legal">
+        <button class="auth-legal-link" type="button" data-legal="privacy">Privacy</button>
+        <span class="auth-footer-sep" aria-hidden="true">·</span>
+        <button class="auth-legal-link" type="button" data-legal="terms">Terms</button>
       </div>
     </div>
   </div>
@@ -1144,6 +1224,92 @@
     </div>
   </div>
 
+  <!-- webs-v29: Password recovery. Honest request to Webs Customer Service — not an instant automated email. -->
+  <div class="recover-backdrop" id="recover-modal" hidden>
+    <div class="recover-card" role="dialog" aria-modal="true" aria-labelledby="recover-title">
+      <div class="sheet-head">
+        <div>
+          <div class="pkg-kicker" style="margin-bottom:2px">bywebs.co</div>
+          <div class="serif" id="recover-title" style="font-size:22px">Password Recovery</div>
+        </div>
+        <button class="acct-close" type="button" id="recover-close" aria-label="Close password recovery">&times;</button>
+      </div>
+      <div id="recover-pane-form">
+        <p class="recover-lead">Enter the username you sign in with and the trusted recovery email saved on the account. Webs Customer Service verifies it before any reset is sent.</p>
+        <form id="recover-form" method="post" action="#" autocomplete="on">
+          <label class="acct-field">
+            <span class="acct-label">Username</span>
+            <input class="acct-input" id="recover-user" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="username">
+          </label>
+          <label class="acct-field">
+            <span class="acct-label">Trusted Recovery Email</span>
+            <input class="acct-input" id="recover-email-input" name="email" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="name@domain.com">
+          </label>
+          <p class="team-form-error" id="recover-error" hidden></p>
+          <button class="btn primary full" type="submit" id="recover-submit">Send Reset Request</button>
+        </form>
+      </div>
+      <div id="recover-pane-done" hidden>
+        <p class="recover-lead" id="recover-done-text"></p>
+      </div>
+      <a class="btn full" id="recover-wa" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20need%20help%20resetting%20my%20Webs%20password." target="_blank" rel="noopener">Message Webs on WhatsApp</a>
+      <button class="btn full" type="button" id="recover-back">Back to Sign In</button>
+    </div>
+  </div>
+
+  <!-- webs-v29: Privacy Policy and Terms of Service -->
+  <div class="legal-backdrop" id="legal-modal" hidden>
+    <div class="legal-card" role="dialog" aria-modal="true" aria-labelledby="legal-title">
+      <div class="sheet-head">
+        <div>
+          <div class="pkg-kicker" style="margin-bottom:2px">bywebs.co</div>
+          <div class="serif" id="legal-title" style="font-size:22px">Privacy Policy</div>
+        </div>
+        <button class="acct-close" type="button" id="legal-x" aria-label="Close">&times;</button>
+      </div>
+      <div class="legal-scroll">
+        <article class="legal-body" id="legal-privacy">
+          <h3>Who we are</h3>
+          <p>Webs operates this private client portal at bywebs.co. For privacy questions, write to info@bywebs.co.</p>
+          <h3>What this portal stores</h3>
+          <p>On this device, the portal can save your sign-in session, display name, profile photo, trusted recovery email, and employee-account requests you submit. A password you change here is stored on this device so the new password works the next time you sign in.</p>
+          <p>If you turn on device sign-in, the biometric check stays on your device. Webs does not receive your fingerprint or face data.</p>
+          <h3>What we send to customer service</h3>
+          <p>When you create an account, save a recovery email, request an employee login, change a password, or ask for a password reset, the portal sends that request to Webs Customer Service so a person can verify it and reply. We do not sell personal information.</p>
+          <h3>How long it stays</h3>
+          <p>Information kept on this device remains until you remove it, sign out of a saved session, or clear this browser’s storage. Requests sent to customer service are kept for as long as we need them to run your account and support your website.</p>
+          <h3>Your choices</h3>
+          <p>You can sign out at any time, and you can update your recovery email and password from Account. To review or delete information we hold for your business, email info@bywebs.co.</p>
+        </article>
+        <article class="legal-body" id="legal-terms" hidden>
+          <h3>The service</h3>
+          <p>These terms cover use of the Webs client portal at bywebs.co. Webs provides website care through the portal — edits, files, billing, and packages — according to the plan shown on the account. The business named on the account owns its website content. Webs operates the portal and the managed service described in that plan.</p>
+          <h3>Accounts</h3>
+          <p>Sign-in details are for the people the account owner authorizes. An employee login is not active when it is requested. Webs Customer Service confirms the request with the account owner before that login is turned on. You are responsible for keeping passwords private and for removing access you no longer want.</p>
+          <h3>Acceptable use</h3>
+          <p>Do not share access with anyone who is not authorized, try to open another client’s portal, or misuse the service. We may suspend access that puts a website or another account at risk.</p>
+          <h3>Plans and payment</h3>
+          <p>Fees, inclusions, and billing dates are the ones shown in your portal. Bank transfer details in Billing are for paying Webs. A payment counts when the funds have cleared.</p>
+          <h3>Changes</h3>
+          <p>We may update these terms as the service changes. The version in the portal is the one that applies. Continued use of the portal after an update means you accept the current terms.</p>
+          <h3>Contact</h3>
+          <p>Webs · bywebs.co · info@bywebs.co</p>
+        </article>
+      </div>
+      <button class="btn full" type="button" id="legal-close">Close</button>
+    </div>
+  </div>
+
+  <!-- webs-v29: quiet Face ID offer after a password sign-in, only when the device can do it -->
+  <div class="faceid-prompt" id="faceid-prompt" hidden>
+    <div class="faceid-prompt-card" role="dialog" aria-labelledby="faceid-prompt-title">
+      <div class="serif" id="faceid-prompt-title" style="font-size:22px">Sign in faster next time</div>
+      <p class="recover-lead">Enable Face ID on this device. One tap opens Webs after you sign out.</p>
+      <button class="btn primary full" type="button" id="faceid-prompt-enable">Enable Face ID Sign-In</button>
+      <button class="btn full" type="button" id="faceid-prompt-dismiss">Not now</button>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1161,7 +1327,7 @@
       <div class="ip-terms">
         <p><span class="ip-n num">1</span><span><strong>Ownership.</strong> All preview designs, layouts, copy, structure and code shown in this trial remain the exclusive intellectual property of Webs until paid in full.</span></p>
         <p><span class="ip-n num">2</span><span><strong>No copying.</strong> Copying, screenshotting for AI recreation, cloning or rebuilding any part of the preview elsewhere without payment is prohibited.</span></p>
-        <p><span class="ip-n num">3</span><span><strong>Enforcement.</strong> Unauthorised use is subject to UAE Copyright Law and DMCA enforcement, including Google Search copyright delisting and web-host suspension or takedown.</span></p>
+        <p><span class="ip-n num">3</span><span><strong>Enforcement.</strong> Unauthorised use is subject to applicable copyright law and DMCA enforcement, including Google Search copyright delisting and web-host suspension or takedown.</span></p>
         <p><span class="ip-n num">4</span><span><strong>Trial limits.</strong> Trial preview links expire automatically after <span class="num">7</span> days and carry a <span class="num">Webs PREVIEW · UNLICENSED</span> watermark until activation.</span></p>
         <p><span class="ip-n num">5</span><span><strong>Proof.</strong> Your acceptance is recorded with your name, company, date and time as proof of agreement.</span></p>
       </div>
@@ -1228,7 +1394,7 @@
         </div>
         <div class="agr-upload-copy">
           <div class="agr-upload-title">Upload Trade Licence (PDF or Photo) to Auto-Fill</div>
-          <div class="agr-upload-sub" id="agr-upload-status">Reads UAE Trade Licences (DED, SEDD, ADDED, Free Zones) directly in your browser.</div>
+          <div class="agr-upload-sub" id="agr-upload-status">Reads trade licences directly in your browser.</div>
         </div>
         <span class="btn sm">Choose File</span>
       </label>
@@ -1237,7 +1403,7 @@
         <label class="acct-field"><span class="acct-label">Company Name</span><input class="acct-input" id="agr-company" type="text" autocomplete="organization" placeholder="Your company name"></label>
         <label class="acct-field"><span class="acct-label">Trade Licence / Emirates ID</span><input class="acct-input" id="agr-licence" type="text" autocomplete="off" placeholder="Licence or Emirates ID number"></label>
         <label class="acct-field"><span class="acct-label">Email</span><input class="acct-input" id="agr-email" type="email" autocomplete="email" placeholder="name@company.com"></label>
-        <label class="acct-field"><span class="acct-label">WhatsApp</span><input class="acct-input num" id="agr-whatsapp" type="tel" autocomplete="tel" placeholder="+971 5X XXX XXXX"></label>
+        <label class="acct-field"><span class="acct-label">WhatsApp</span><input class="acct-input num" id="agr-whatsapp" type="tel" autocomplete="tel" placeholder="Include country code"></label>
         <label class="acct-field"><span class="acct-label">Domain</span><input class="acct-input" id="agr-domain" type="text" autocomplete="url" placeholder="yourdomain.ae"></label>
         <label class="acct-field agr-span"><span class="acct-label">Package</span>
           <select class="acct-input" id="agr-package">
@@ -1264,7 +1430,7 @@
         <div class="section-label" style="margin-bottom:8px">Signed Agreements</div>
         <div id="agr-history"></div>
       </div>
-      <div class="ip-foot">Executed electronically under UAE Federal Decree-Law No. 46 of 2021 · Saved securely on this device</div>
+      <div class="ip-foot">Executed electronically · Saved securely on this device</div>
     </div>
   </div>
 
@@ -1290,18 +1456,17 @@
       <div class="sheet-handle"></div>
       <div class="sheet-head">
         <div>
-          <div class="pkg-kicker" style="margin-bottom:2px">Webs™ · UAE</div>
+          <div class="pkg-kicker" style="margin-bottom:2px">bywebs.co</div>
           <div class="serif" style="font-size:21px">Your empire. Our wire.</div>
         </div>
         <button class="btn sm" type="button" data-close-sheet>Close</button>
       </div>
       <p style="font-size:13.5px;line-height:1.65;color:var(--text-2);margin:6px 0 16px">
-        Webs builds, hosts, secures, and maintains private digital infrastructure for UAE businesses — with full client ownership, transparent billing, and direct WhatsApp access to your dedicated engineering team.
+        Webs builds, hosts, secures, and maintains private digital infrastructure for businesses — with full client ownership, transparent billing, and direct WhatsApp access to your dedicated team.
       </p>
       <div class="kv-row"><span class="kv-key">Customer Service</span><span class="kv-val" data-support-label>Webs Customer Service</span></div>
-      <div class="kv-row"><span class="kv-key">Email</span><span class="kv-val" data-support-email>aliifahed03@gmail.com</span></div>
+      <div class="kv-row" id="support-email-row"><span class="kv-key">Email</span><span class="kv-val" data-support-email>info@bywebs.co</span></div>
       <div class="kv-row"><span class="kv-key">Direct Line</span><span class="num kv-val" data-support-phone>+971 50 885 0506</span></div>
-      <div class="kv-row"><span class="kv-key">Jurisdiction</span><span class="kv-val">United Arab Emirates</span></div>
       <div class="kv-row"><span class="kv-key">Ownership</span><span class="num kv-val">100% Client Owned</span></div>
       <a class="btn primary full pay-btn-lg" style="margin-top:16px" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20speak%20with%20the%20Webs%20team." target="_blank" rel="noopener">Message Webs Team →</a>
     </div>
@@ -1310,6 +1475,6 @@
   <!-- Printable A4 contract (print only) -->
   <div id="agr-print" aria-hidden="true"></div>
 
-  <script src="./app.js?v=28"></script>
+  <script src="./app.js?v=29"></script>
 </body>
 </html>

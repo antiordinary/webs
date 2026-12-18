@@ -1,9 +1,12 @@
 (() => {
-  // webs-v28: client-facing support routing. Change the number or email here only.
+  // webs-v29: client-facing support routing. Change the number or email here only.
   const WEBS_SUPPORT_CONFIG = {
     whatsappNumber: '971508850506',
     whatsappDisplay: '+971 50 885 0506',
+    // Private FormSubmit inbox. Never render this address; the visible address is displayEmail.
     email: 'aliifahed03@gmail.com',
+    displayEmail: 'info@bywebs.co',
+    staffEmail: 'farah@bywebs.co',
     label: 'Webs Customer Service'
   };
 
@@ -29,8 +32,33 @@
       a.href = supportWaUrl(msg);
     });
     document.querySelectorAll('[data-support-phone]').forEach((el) => { el.textContent = cfg.whatsappDisplay; });
-    document.querySelectorAll('[data-support-email]').forEach((el) => { el.textContent = cfg.email; });
+    document.querySelectorAll('[data-support-email]').forEach((el) => { el.textContent = cfg.displayEmail; });
     document.querySelectorAll('[data-support-label]').forEach((el) => { el.textContent = cfg.label; });
+  }
+
+  function notifySupport(subject, fields) {
+    try {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
+      return fetch('https://formsubmit.co/ajax/' + encodeURIComponent(WEBS_SUPPORT_CONFIG.email), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        signal: ctrl ? ctrl.signal : undefined,
+        body: JSON.stringify(Object.assign({
+          _subject: subject,
+          _template: 'table',
+          _captcha: 'false'
+        }, fields || {}))
+      }).then((r) => {
+        if (timer) clearTimeout(timer);
+        return !!(r && r.ok);
+      }).catch(() => {
+        if (timer) clearTimeout(timer);
+        return false;
+      });
+    } catch (e) {
+      return Promise.resolve(false);
+    }
   }
 
   const THEME_COLORS = {
@@ -57,6 +85,12 @@
   }
   function isStaffSession() {
     return !!(activeSession && activeSession.role === 'staff');
+  }
+  function isEmployeeSession() {
+    return !!(activeSession && activeSession.role === 'employee');
+  }
+  function isTeamLimited() {
+    return isEmployeeSession() && !activeSession.allowBilling;
   }
 
   const CLIENTS = {
@@ -162,7 +196,7 @@
         { label: 'Blog', url: 'https://blackdiamond.ae/#blog' },
         { label: 'Contact Us', url: 'https://blackdiamond.ae/#contact-us' }
       ],
-      email: 'admin@webs.ae',
+      email: 'info@bywebs.co',
       pass: 'Unlocked after private client login',
       logo: './assets/black-diamond-logo.svg',
       invertOnLight: false,
@@ -211,7 +245,7 @@
     standard: [
       'Managed hosting, SSL renewal & daily automated backups',
       'Essential technical care, uptime & security monitoring',
-      'Dedicated Friday support (9 AM – 5 PM UAE)'
+      'Dedicated Friday support (9 AM – 5 PM)'
     ]
   };
 
@@ -590,7 +624,7 @@
 
   function loadLiveMetrics() {
     if (!window.fetch) return;
-    fetch('./data/live-metrics.json?v=28', { cache: 'no-store' })
+    fetch('./data/live-metrics.json?v=29', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
       .then((d) => {
         if (d && d.clients && d.updatedAt) {
@@ -625,7 +659,8 @@
   }
 
   function applyClient(key) {
-    if (isStaffSession() && key === 'ceo') key = 'awtar';
+    if (isEmployeeSession()) key = activeSession.client;
+    else if (isStaffSession() && key === 'ceo') key = 'awtar';
     if (!CLIENTS[key]) key = 'awtar';
     currentClient = key;
     if (!LOCKED) localStorage.setItem('webs_client', key);
@@ -718,9 +753,12 @@
     document.querySelectorAll('[data-set-client]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.setClient === key);
     });
+    applyAccessChrome();
+    if (typeof renderTeamList === 'function') renderTeamList();
   }
 
   function switchTab(tab) {
+    if (isTeamLimited() && (tab === 'pay' || tab === 'packages')) tab = 'home';
     document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
     const target = $('screen-' + tab);
     if (target) target.classList.add('active');
@@ -742,7 +780,7 @@
 
   // Webs globe Loading Screen
   // Boot: calm 3.6s hold (webs-v26) then the 0.6s fade into Sign In.
-  // After a valid Sign In or Create Account: the same globe/wordmark, compressed, held for 1.0s (webs-v28).
+  // After a valid Sign In or Create Account: the same globe/wordmark, compressed, held for 1.0s (webs-v29).
   // Tap anywhere to skip. The reveal is always the same cross-fade, with no fade-in flash.
   let loaderTimers = [];
 
@@ -963,13 +1001,13 @@
 
   if ($('copy-all-bank-btn')) $('copy-all-bank-btn').addEventListener('click', () => {
     const all = [
-      'Bank: Sharjah Islamic Bank',
-      'Account Name: ALI FAHED M B',
+      'Bank: Sharjah Islamic Bank'
+    ].concat(isEmployeeSession() ? [] : ['Account Name: ALI FAHED M B']).concat([
       'Account Number: •••••••66001',
       'IBAN: AE96 •••• •••• •••• 66001',
       'SWIFT: NBSHAEASXXX',
       'Currency: AED'
-    ].join('\n');
+    ]).join('\n');
     copyText(all, 'All bank details copied ✓');
   });
 
@@ -1057,7 +1095,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=28').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=29').catch(() => {});
     });
   }
 
@@ -1239,10 +1277,12 @@ function avatarSvg(id) {
 
   function profileKey(client) {
     if (isStaffSession()) return 'webs_profile_staff';
+    if (isEmployeeSession()) return 'webs_profile_employee_' + ((activeSession.email || 'member').toLowerCase());
     return 'webs_profile_' + (client || currentClient);
   }
   function defaultAccountName() {
     if (isStaffSession()) return (activeSession && activeSession.displayName) || 'Farah';
+    if (isEmployeeSession()) return ((activeSession.displayName || '').trim().split(/\s+/)[0]) || '';
     return GREET_NAMES[currentClient] || '';
   }
   function loadProfile(client) {
@@ -1253,9 +1293,9 @@ function avatarSvg(id) {
     } catch (e) { return { name: '', age: '', avatar: null }; }
   }
   function displayName() {
-    if (isStaffSession()) {
+    if (isStaffSession() || isEmployeeSession()) {
       const p = loadProfile();
-      return (p.name && p.name.trim()) || defaultAccountName();
+      return (p.name && p.name.trim()) || defaultAccountName() || 'there';
     }
     const p = loadProfile();
     return (p.name && p.name.trim()) || GREET_NAMES[currentClient] || 'there';
@@ -1325,6 +1365,9 @@ function avatarSvg(id) {
     $('acct-age').value = p.age || '';
     $('acct-photo-input').value = '';
     renderAccountPreview();
+    if (typeof renderTeamAccess === 'function') renderTeamAccess();
+    if (typeof renderSecurity === 'function') renderSecurity();
+    if (typeof refreshFaceIdUi === 'function') refreshFaceIdUi();
     openSheet('sheet-account');
   }
 
@@ -1381,7 +1424,11 @@ function avatarSvg(id) {
   });
   $('acct-remove-photo').addEventListener('click', () => { if (acctDraft) { acctDraft.avatar = null; renderAccountPreview(); } });
   $('sheet-account').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && e.target && e.target.classList.contains('acct-input')) { e.preventDefault(); saveAccount(); }
+    if (e.key === 'Enter' && e.target && e.target.classList.contains('acct-input')) {
+      if (e.target.closest && e.target.closest('#team-request-form, #recovery-form, #password-form')) return;
+      e.preventDefault();
+      saveAccount();
+    }
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && $('sheet-account').classList.contains('open')) closeAllSheets();
@@ -1404,9 +1451,9 @@ function avatarSvg(id) {
       icon: SV('<path d="M4 4l16 16"/><path d="M20 4 4 20"/>') },
     { id: 'linkedin', name: 'LinkedIn', userLabel: 'Email', placeholder: 'email',
       icon: SV('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10.5V17"/><circle cx="7.5" cy="7.3" r=".7" fill="currentColor"/><path d="M11 17v-6.5M11 13.5c0-1.8 1-3 2.6-3s2.4 1.2 2.4 3V17"/>') },
-    { id: 'whatsapp', name: 'WhatsApp Business', userLabel: 'Phone number', placeholder: '+971 5X XXX XXXX',
+    { id: 'whatsapp', name: 'WhatsApp Business', userLabel: 'Phone number', placeholder: 'Include country code',
       icon: SV('<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c.3 2.8 3.7 6.2 6.5 6.5l1-1.5-2-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-2z"/>') },
-    { id: 'google', name: 'Google Account Manager', userLabel: 'Google email', placeholder: 'name@gmail.com',
+    { id: 'google', name: 'Google Account Manager', userLabel: 'Google email', placeholder: 'name@company.com',
       icon: SV('<path d="M20.5 12.2c0 4.8-3.3 8-8.5 8a8.2 8.2 0 1 1 5.6-14.2"/><path d="M20.5 12.2H12.3"/>') }
   ];
   const CUSTOM_ICON = SV('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>');
@@ -1799,7 +1846,7 @@ function avatarSvg(id) {
     function fmtTime(iso) {
       const d = new Date(iso);
       if (isNaN(d)) return iso;
-      return d.toLocaleString('en-GB', { timeZone: 'Asia/Dubai', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' (Dubai)';
+      return d.toLocaleString('en-GB', { timeZone: 'Asia/Dubai', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' UTC+4';
     }
     function refreshProof() {
       const list = load();
@@ -1848,7 +1895,7 @@ function avatarSvg(id) {
         ['', 'Accepted terms:',
           '- All preview designs, layouts, copy, structure and code remain the exclusive intellectual property of Webs until paid in full.',
           '- Copying, screenshotting for AI recreation, cloning or rebuilding any part of the preview without payment is prohibited.',
-          '- Unauthorised use is subject to UAE Copyright Law and DMCA enforcement, including Google Search copyright delisting and web-host suspension/takedown.',
+          '- Unauthorised use is subject to applicable copyright law and DMCA enforcement, including Google Search copyright delisting and web-host suspension/takedown.',
           '- Trial preview links auto-expire after 7 days and carry a "Webs PREVIEW · UNLICENSED" watermark.']
       ).join('\n');
     }
@@ -1950,10 +1997,10 @@ function avatarSvg(id) {
     };
     const CLAUSES = [
       ['Selected Package & Cleared-Funds Rule', 'This Agreement covers the package selected above. Payments count only once the funds are cleared in the Webs bank account; transfer screenshots alone do not release files, domains or handover. Deposits and completed milestones are non-refundable once design or development work has started.'],
-      ['Intellectual Property & Anti-Theft / Anti-AI-Cloning Lock', 'Every preview, layout, visual, copy and line of code created by Webs remains the 100% exclusive property of Webs under UAE Federal Decree-Law No. 38 of 2021 until paid in full. The Client shall not copy, scrape, screenshot for AI website builders, or hand any Webs preview, layout or material to any third party or other developer. Any breach authorises Webs to file an immediate Google Search DMCA delisting, to request hosting, registrar or Cloudflare suspension and takedown, and to claim liquidated damages of 2× the full package value (minimum AED 10,000) plus legal recovery costs.'],
+      ['Intellectual Property & Anti-Theft / Anti-AI-Cloning Lock', 'Every preview, layout, visual, copy and line of code created by Webs remains the exclusive property of Webs until paid in full. The Client shall not copy, scrape, screenshot for AI website builders, or hand any Webs preview, layout or material to any third party or other developer. Any breach authorises Webs to file an immediate Google Search DMCA delisting, to request hosting, registrar or Cloudflare suspension and takedown, and to claim liquidated damages of 2× the full package value (minimum AED 10,000) plus legal recovery costs.'],
       ['Custody, Handover & Non-Payment Suspension', 'Full admin credentials, source files and unwatermarked deliverables transfer to the Client only upon 100% final payment. For monthly plans, if any invoice remains unpaid 7 days past its due date, Webs may suspend managed hosting, portal access and edits until the balance is settled; client data is kept intact.'],
       ['Scope Protection & Monthly Term', 'Any pages, features, integrations or redesigns outside the selected package require a separate written quote approved before work begins. Monthly packages carry a 90-day minimum commitment and require 30 days\' written notice to cancel.'],
-      ['Tamper-Proof Signature & Governing Law', 'This Agreement is executed electronically under the UAE Electronic Transactions Law (Federal Decree-Law No. 46 of 2021). The drawn signature, signer details, Agreement ID and UAE (UTC+4) timestamp form the proof record of acceptance. This Agreement is governed by the laws of the United Arab Emirates and the Courts of the United Arab Emirates.']
+      ['Tamper-Proof Signature & Governing Law', 'This Agreement is executed electronically. The drawn signature, signer details, Agreement ID and UTC+4 timestamp form the proof record of acceptance. This Agreement is governed by the laws that apply to the parties.']
     ];
     const pad = $('agr-pad');
     let strokes = [], cur = null, draftId = null, draftTime = null, signed = false, attachedLicenceName = '';
@@ -2095,7 +2142,7 @@ function avatarSvg(id) {
           doc.text(rec.name + ' · ' + rec.company, 15, y + 30);
           doc.text('Authorised Signatory · Your empire. Our wire.', 115, y + 30);
           doc.setFontSize(7.5); doc.setTextColor(110);
-          doc.text('Executed electronically under UAE Federal Decree-Law No. 46 of 2021 · ' + rec.id + ' · ' + rec.signedAt, 105, 287, { align: 'center' });
+          doc.text('Executed electronically · ' + rec.id + ' · ' + rec.signedAt, 105, 287, { align: 'center' });
           doc.save('Webs-Agreement-' + rec.id + '.pdf');
           return true;
         }
@@ -2133,7 +2180,7 @@ function avatarSvg(id) {
       let h = t.getUTCHours(); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
       return {
         ymd: '' + t.getUTCFullYear() + p(t.getUTCMonth() + 1) + p(t.getUTCDate()),
-        label: t.getUTCDate() + ' ' + months[t.getUTCMonth()] + ' ' + t.getUTCFullYear() + ', ' + p(h) + ':' + p(t.getUTCMinutes()) + ' ' + ap + ' (UAE, UTC+4)'
+        label: t.getUTCDate() + ' ' + months[t.getUTCMonth()] + ' ' + t.getUTCFullYear() + ', ' + p(h) + ':' + p(t.getUTCMinutes()) + ' ' + ap + ' (UTC+4)'
       };
     }
     function newId() {
@@ -2252,7 +2299,7 @@ function avatarSvg(id) {
           '<h2>Terms &amp; Conditions</h2><ol class="agr-doc-clauses">' + CLAUSES.map((c) => '<li><b>' + c[0] + '.</b> ' + c[1] + '</li>').join('') + '</ol>' +
           '<div class="agr-doc-sign"><div><div class="agr-doc-sign-label">Client Signature</div><img src="' + rec.signature + '" alt="Client signature"><div class="agr-doc-sign-name">' + esc(rec.name) + ' · ' + esc(rec.company) + '</div></div>' +
             '<div><div class="agr-doc-sign-label">For Webs (Provider)</div><div class="agr-doc-sign-provider">Webs</div><div class="agr-doc-sign-name">Authorised signatory</div></div></div>' +
-          '<div class="agr-doc-foot">The Client confirmed: "I agree to all terms above". Executed electronically under UAE Federal Decree-Law No. 46 of 2021 · Agreement ID ' + esc(rec.id) + ' · ' + esc(rec.signedAt) + '</div>' +
+          '<div class="agr-doc-foot">The Client confirmed: "I agree to all terms above". Executed electronically · Agreement ID ' + esc(rec.id) + ' · ' + esc(rec.signedAt) + '</div>' +
         '</div>';
     }
     function printRecord(rec) {
@@ -2393,8 +2440,8 @@ function avatarSvg(id) {
   const AUTH_ACCOUNTS_KEY = 'webs_accounts';
 
   const BUILTIN_ACCOUNTS = [
-    { ids: ['ceo@webs.ae', 'ali@webs.ae', 'ali'], passwords: ['webs2026', 'ceo2026'], role: 'ceo', client: 'awtar', locked: false, theme: 'crimson', displayName: 'Ali', email: 'ceo@webs.ae' },
-    { ids: ['support@webs.ae', 'ops@webs.ae', 'staff', 'farah', 'farah@webs.ae'], passwords: ['ops2026'], role: 'staff', client: 'awtar', locked: false, theme: 'crimson', displayName: 'Farah', email: 'support@webs.ae' },
+    { ids: ['ceo@webs.ae', 'ali@webs.ae', 'ali', 'ceo@bywebs.co', 'info@bywebs.co'], passwords: ['webs2026', 'ceo2026'], role: 'ceo', client: 'awtar', locked: false, theme: 'crimson', displayName: 'Ali', email: 'ceo@webs.ae' },
+    { ids: ['support@webs.ae', 'ops@webs.ae', 'staff', 'farah', 'farah@webs.ae', 'farah@bywebs.co', 'byfarah@bywebs.co', 'support@bywebs.co'], passwords: ['ops2026'], role: 'staff', client: 'awtar', locked: false, theme: 'crimson', displayName: 'Farah', email: 'support@webs.ae' },
     { ids: ['amir@awtarmusic.ae', 'awtar'], passwords: ['awtar2026'], role: 'client', client: 'awtar', locked: true, theme: 'crimson', displayName: 'Amir', email: 'amir@awtarmusic.ae' },
     { ids: ['client@blackdiamond.ae', 'blackdiamond'], passwords: ['diamond2026'], role: 'client', client: 'bd', locked: true, theme: 'obsidian', displayName: 'Hassan', email: 'client@blackdiamond.ae' },
     { ids: ['info@goldenballoon.ae', 'goldenballoon'], passwords: ['gb2026'], role: 'client', client: 'gb', locked: true, theme: 'navy-gold', displayName: 'Golden Balloon', email: 'info@goldenballoon.ae' }
@@ -2411,20 +2458,40 @@ function avatarSvg(id) {
     try { localStorage.setItem(AUTH_ACCOUNTS_KEY, JSON.stringify(list)); } catch (e) {}
   }
 
+  const SESSION_KEY = 'webs_session';
+
   function loadStoredSession() {
     try {
-      const raw = localStorage.getItem(AUTH_SESSION_KEY) || sessionStorage.getItem(AUTH_SESSION_KEY);
-      return raw ? JSON.parse(raw) : null;
+      let raw = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
+      if (!raw) {
+        raw = localStorage.getItem(AUTH_SESSION_KEY) || sessionStorage.getItem(AUTH_SESSION_KEY);
+        if (raw) {
+          try { localStorage.setItem(SESSION_KEY, raw); } catch (e) {}
+        }
+      }
+      if (!raw) return null;
+      const session = JSON.parse(raw);
+      return session && typeof session === 'object' ? session : null;
     } catch (e) { return null; }
   }
 
   function saveSession(session, remember) {
     activeSession = session;
+    const keep = remember !== false;
     try {
-      localStorage.removeItem(AUTH_SESSION_KEY);
+      sessionStorage.removeItem(SESSION_KEY);
       sessionStorage.removeItem(AUTH_SESSION_KEY);
-      if (session) {
-        (remember ? localStorage : sessionStorage).setItem(AUTH_SESSION_KEY, JSON.stringify(session));
+      localStorage.removeItem(AUTH_SESSION_KEY);
+      if (!session) {
+        localStorage.removeItem(SESSION_KEY);
+        return;
+      }
+      const payload = Object.assign({}, session, { rememberMe: keep });
+      const json = JSON.stringify(payload);
+      if (keep) localStorage.setItem(SESSION_KEY, json);
+      else {
+        localStorage.removeItem(SESSION_KEY);
+        sessionStorage.setItem(SESSION_KEY, json);
       }
     } catch (e) {}
   }
@@ -2475,6 +2542,7 @@ function avatarSvg(id) {
     document.body.classList.remove('client-locked');
     setAuthTab(defaultTab || 'signin');
     window.scrollTo({ top: 0, behavior: 'instant' });
+    if (typeof refreshFaceIdUi === 'function') refreshFaceIdUi();
   }
 
   function hideAuthScreen() {
@@ -2496,8 +2564,20 @@ function avatarSvg(id) {
     if (kicker) kicker.textContent = staff ? 'Support View' : 'Your Profile';
     const roleLine = $('acct-role-label');
     if (roleLine) {
-      roleLine.hidden = !staff;
-      roleLine.textContent = WEBS_SUPPORT_CONFIG.label;
+      if (isEmployeeSession()) {
+        roleLine.hidden = false;
+        roleLine.textContent = 'Team Member';
+      } else if (staff) {
+        roleLine.hidden = false;
+        roleLine.textContent = WEBS_SUPPORT_CONFIG.label;
+      } else {
+        roleLine.hidden = true;
+      }
+    }
+    const emailLine = $('acct-email-label');
+    if (emailLine) {
+      emailLine.hidden = !staff;
+      emailLine.textContent = staff ? WEBS_SUPPORT_CONFIG.staffEmail : '';
     }
     const section = $('switcher-section-label');
     if (section) section.textContent = staff ? 'Client Portals' : 'Switch Client / Role';
@@ -2548,10 +2628,13 @@ function avatarSvg(id) {
   }
 
   // Cover the screen first, then build the portal underneath so the dashboard never flashes.
-  function beginPortalTransition(session, toastMsg) {
+  function beginPortalTransition(session, toastMsg, opts) {
     runLoader(1000, {
       brief: true,
-      onDone: function () { if (toastMsg) showToast(toastMsg); }
+      onDone: function () {
+        if (toastMsg) showToast(toastMsg);
+        if (opts && opts.offerFaceId && typeof maybeOfferFaceId === 'function') maybeOfferFaceId();
+      }
     });
     enterPortalForSession(session);
   }
@@ -2590,6 +2673,615 @@ function avatarSvg(id) {
     });
   });
 
+  // Approved employees are added here by Webs after the owner confirms.
+  // A pending request in the portal is not a login.
+  const APPROVED_TEAM = [
+    // { clientId: 'awtar', name: 'Sara', role: 'Website Manager', username: 'sara@awtarmusic.ae', password: 'replace-me', allowBilling: false }
+  ];
+  const PASSWORD_KEY = 'webs_password_overrides';
+  const RECOVERY_KEY = 'webs_recovery_emails';
+  const FACE_KEY = 'webs_faceid';
+  let teamFullAccess = false;
+
+  function loadPasswordOverrides() {
+    try {
+      const v = JSON.parse(localStorage.getItem(PASSWORD_KEY) || '{}');
+      return v && typeof v === 'object' ? v : {};
+    } catch (e) { return {}; }
+  }
+  function overridePassword(keys) {
+    const map = loadPasswordOverrides();
+    for (let i = 0; i < keys.length; i++) {
+      const rec = map[keys[i]];
+      if (rec && typeof rec.password === 'string') return rec.password;
+    }
+    return null;
+  }
+  function setPasswordOverride(keys, password) {
+    const map = loadPasswordOverrides();
+    const rec = { password: password, updatedAt: new Date().toISOString() };
+    keys.forEach((k) => { if (k) map[k] = rec; });
+    try { localStorage.setItem(PASSWORD_KEY, JSON.stringify(map)); return true; } catch (e) { return false; }
+  }
+  function accountPasswordOk(builtin, pass) {
+    const keys = builtin.ids.concat([builtin.email]).map((k) => String(k || '').toLowerCase());
+    const ov = overridePassword(keys);
+    if (ov !== null) return ov === pass;
+    return builtin.passwords.indexOf(pass) !== -1;
+  }
+  function customPasswordOk(acc, pass) {
+    const ov = overridePassword([(acc.email || '').toLowerCase()]);
+    if (ov !== null) return ov === pass;
+    return acc.password === pass;
+  }
+  function employeePasswordOk(emp, pass) {
+    const ov = overridePassword([(emp.username || '').toLowerCase()]);
+    if (ov !== null) return ov === pass;
+    return emp.password === pass;
+  }
+  function keysForActiveSession() {
+    if (!activeSession) return [];
+    const email = (activeSession.email || '').toLowerCase();
+    const builtin = BUILTIN_ACCOUNTS.find((a) => a.ids.indexOf(email) !== -1 || (a.email || '').toLowerCase() === email);
+    if (builtin) return builtin.ids.concat([builtin.email]).map((k) => String(k).toLowerCase());
+    if (activeSession.role === 'client') {
+      const byClient = BUILTIN_ACCOUNTS.find((a) => a.role === 'client' && a.client === activeSession.client);
+      if (byClient) return byClient.ids.concat([byClient.email]).map((k) => String(k).toLowerCase());
+    }
+    if (activeSession.role === 'employee') {
+      const u = (activeSession.employee && activeSession.employee.username) || email;
+      return [String(u || '').toLowerCase()].filter(Boolean);
+    }
+    return email ? [email] : [];
+  }
+  function canonicalAccountId() {
+    const keys = keysForActiveSession();
+    const builtin = BUILTIN_ACCOUNTS.find((a) => keys.indexOf((a.email || '').toLowerCase()) !== -1 || a.ids.some((id) => keys.indexOf(String(id).toLowerCase()) !== -1));
+    if (builtin && builtin.email) return builtin.email.toLowerCase();
+    return keys[0] || '';
+  }
+  function activePasswordOk(pass) {
+    const keys = keysForActiveSession();
+    const ov = overridePassword(keys);
+    if (ov !== null) return ov === pass;
+    const email = (activeSession && activeSession.email || '').toLowerCase();
+    const builtin = BUILTIN_ACCOUNTS.find((a) => a.ids.indexOf(email) !== -1 || a.ids.some((id) => keys.indexOf(String(id).toLowerCase()) !== -1));
+    if (builtin) return builtin.passwords.indexOf(pass) !== -1;
+    if (activeSession && activeSession.role === 'custom') {
+      const acc = activeSession.customAccount || loadCustomAccounts().find((a) => (a.email || '').toLowerCase() === email);
+      return !!(acc && acc.password === pass);
+    }
+    if (activeSession && activeSession.role === 'employee') {
+      const emp = APPROVED_TEAM.find((e) => (e.username || '').toLowerCase() === email);
+      return !!(emp && emp.password === pass);
+    }
+    return false;
+  }
+  function clientLabel(key) {
+    const k = key || currentClient;
+    const c = CLIENTS[k];
+    if (!c) return k || '';
+    return c.name || ({ bd: 'Black Diamond', awtar: 'Awtar Music Institute', gb: 'Golden Balloon', ceo: 'CEO Mode' }[k] || c.domain || k);
+  }
+  function accessDetail(full) {
+    return full ? 'Full Access (includes Billing & Packages)' : 'Website Only (Home, Edits, Vault)';
+  }
+
+  function isWebsBrandOnly() {
+    const role = activeSession && activeSession.role;
+    return role === 'ceo' || role === 'staff' || role === 'employee';
+  }
+
+  function applyAccessChrome() {
+    const employee = isEmployeeSession();
+    const limited = isTeamLimited();
+    const brandOnly = isWebsBrandOnly();
+    document.body.classList.toggle('employee-session', employee);
+    document.body.classList.toggle('team-website-only', limited);
+    document.body.classList.toggle('webs-brand-only', brandOnly);
+    const pill = $('team-pill');
+    if (pill) pill.hidden = !employee;
+    const bank = $('bank-holder-row');
+    if (bank) bank.hidden = employee;
+    const mark = $('webs-mark');
+    if (mark) mark.hidden = !brandOnly;
+    if (limited) {
+      const screen = document.body.getAttribute('data-screen');
+      if (screen === 'pay' || screen === 'packages') switchTab('home');
+    }
+  }
+
+  function teamStorageKey(clientId) { return 'webs_team_requests_' + (clientId || currentClient); }
+  function loadTeamRequests(clientId) {
+    try {
+      const arr = JSON.parse(localStorage.getItem(teamStorageKey(clientId)) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveTeamRequests(clientId, list) {
+    try { localStorage.setItem(teamStorageKey(clientId), JSON.stringify(list)); return true; }
+    catch (e) { showToast('Could not save — storage is full'); return false; }
+  }
+  function usernameTaken(username) {
+    const id = String(username || '').trim().toLowerCase();
+    if (!id) return true;
+    if (BUILTIN_ACCOUNTS.some((a) => a.ids.indexOf(id) !== -1)) return true;
+    if (loadCustomAccounts().some((a) => (a.email || '').toLowerCase() === id)) return true;
+    if (APPROVED_TEAM.some((e) => (e.username || '').toLowerCase() === id)) return true;
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || '';
+        if (k.indexOf('webs_team_requests_') !== 0) continue;
+        const list = JSON.parse(localStorage.getItem(k) || '[]');
+        if (Array.isArray(list) && list.some((r) => r && (r.username || '').toLowerCase() === id)) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  function teamMode() {
+    if (!activeSession || isEmployeeSession()) return 'hidden';
+    if (!currentClient || currentClient === 'ceo' || !CLIENTS[currentClient]) return 'hidden';
+    if (activeSession.role === 'staff') return 'readonly';
+    if (activeSession.role === 'client' || activeSession.role === 'custom' || activeSession.role === 'ceo') return 'manage';
+    return 'hidden';
+  }
+  function resetTeamForm() {
+    teamFullAccess = false;
+    ['team-name', 'team-role', 'team-user', 'team-pass'].forEach((id) => { if ($(id)) $(id).value = ''; });
+    const err = $('team-form-error');
+    if (err) { err.hidden = true; err.textContent = ''; }
+    document.querySelectorAll('[data-team-access]').forEach((b) => {
+      const on = b.dataset.teamAccess === 'website';
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function renderTeamList() {
+    const box = $('team-access');
+    const list = $('team-list');
+    const form = $('team-request-form');
+    if (!box || !list) return;
+    const mode = teamMode();
+    const pending = loadTeamRequests(currentClient);
+    const approved = APPROVED_TEAM.filter((e) => e.clientId === currentClient);
+    if (mode === 'hidden' || (mode === 'readonly' && !pending.length && !approved.length)) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    if (form) form.hidden = mode !== 'manage';
+    const lead = $('team-access-lead');
+    if (lead) lead.textContent = mode === 'manage' ? 'Add an employee to manage your website' : 'People on this website';
+    const cards = pending.map((r) => {
+      const full = !!r.allowBilling;
+      const wa = supportWaUrl('Hello Webs Customer Service, please confirm an employee account for my website.\nClient: ' + clientLabel(r.clientId || currentClient) + '\nEmployee: ' + r.name + '\nUsername: ' + r.username + '\nAccess: ' + (full ? 'Full Access' : 'Website Only'));
+      const actions = mode === 'manage'
+        ? '<a class="btn full" href="' + wa + '" target="_blank" rel="noopener">Confirm via WhatsApp</a><button class="btn full" type="button" data-team-cancel="' + esc(r.id) + '">Cancel Request</button>'
+        : '';
+      return '<article class="team-card"><div class="team-card-name">' + esc(r.name) + '</div><div class="team-card-meta">' + esc(r.role || 'Website Manager') + ' · ' + esc(r.username) + '</div><div class="team-badges"><span class="team-badge">' + (full ? 'Full Access' : 'Website Only') + '</span><span class="team-badge pending">Pending Approval</span></div><p class="team-note">Submitted to Webs Customer Service. We will confirm directly with the account owner before activating this login.</p>' + actions + '</article>';
+    }).concat(approved.map((e) => {
+      return '<article class="team-card"><div class="team-card-name">' + esc(e.name) + '</div><div class="team-card-meta">' + esc(e.role || 'Website Manager') + ' · ' + esc(e.username) + '</div><div class="team-badges"><span class="team-badge">' + (e.allowBilling ? 'Full Access' : 'Website Only') + '</span><span class="team-badge active">Active</span></div></article>';
+    }));
+    list.innerHTML = cards.join('');
+  }
+  function renderTeamAccess() {
+    resetTeamForm();
+    renderTeamList();
+  }
+  function showTeamError(msg) {
+    const err = $('team-form-error');
+    if (!err) return;
+    err.textContent = msg;
+    err.hidden = !msg;
+  }
+
+  function loadRecoveryMap() {
+    try {
+      const v = JSON.parse(localStorage.getItem(RECOVERY_KEY) || '{}');
+      return v && typeof v === 'object' ? v : {};
+    } catch (e) { return {}; }
+  }
+  function renderSecurity() {
+    const id = canonicalAccountId();
+    const saved = id ? (loadRecoveryMap()[id] || '') : '';
+    const input = $('recovery-email');
+    const badge = $('recovery-saved');
+    if (input) input.value = saved || '';
+    if (badge) {
+      badge.hidden = !saved;
+      badge.textContent = saved ? ('Saved: ' + saved) : '';
+    }
+    const pw = $('password-form');
+    if (pw) pw.hidden = true;
+    const toggle = $('password-toggle');
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    const err = $('pw-error');
+    if (err) { err.hidden = true; err.textContent = ''; }
+    ['pw-current', 'pw-new', 'pw-confirm'].forEach((fid) => { if ($(fid)) $(fid).value = ''; });
+  }
+  function showPwError(msg) {
+    const err = $('pw-error');
+    if (!err) return;
+    err.textContent = msg;
+    err.hidden = !msg;
+  }
+
+  function loadFaceRecords() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(FACE_KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveFaceRecords(list) {
+    try { localStorage.setItem(FACE_KEY, JSON.stringify(list)); return true; } catch (e) { return false; }
+  }
+  let faceIdAvailability = null;
+  function platformBiometricAvailable() {
+    if (faceIdAvailability) return faceIdAvailability;
+    faceIdAvailability = (async () => {
+      try {
+        if (!window.PublicKeyCredential || typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable !== 'function') return false;
+        return !!(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable());
+      } catch (e) { return false; }
+    })();
+    return faceIdAvailability;
+  }
+  function randomChallenge() {
+    const bytes = new Uint8Array(32);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+    return bytes;
+  }
+  function bytesToB64url(buf) {
+    const bytes = new Uint8Array(buf);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+  }
+  function b64urlToBytes(str) {
+    const pad = str.length % 4 === 0 ? '' : '===='.slice(str.length % 4);
+    const b64 = String(str || '').replace(/-/g, '+').replace(/_/g, '/') + pad;
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function sessionSnapshot(session) {
+    if (!session) return null;
+    const snap = {
+      role: session.role,
+      client: session.client,
+      locked: !!session.locked,
+      theme: session.theme,
+      email: session.email,
+      displayName: session.displayName || '',
+      allowBilling: !!session.allowBilling,
+      rememberMe: true
+    };
+    if (session.employee) {
+      snap.employee = {
+        name: session.employee.name,
+        role: session.employee.role,
+        username: session.employee.username,
+        allowBilling: !!session.employee.allowBilling
+      };
+    }
+    if (session.role === 'custom' && session.customAccount) {
+      const a = session.customAccount;
+      snap.customAccount = {
+        id: a.id, fullName: a.fullName, businessName: a.businessName, website: a.website,
+        email: a.email, whatsapp: a.whatsapp, packageInterest: a.packageInterest, createdAt: a.createdAt
+      };
+    }
+    return snap;
+  }
+  function faceCancel(err) {
+    const name = err && err.name;
+    return name === 'NotAllowedError' || name === 'AbortError' || name === 'NotSupportedError' || name === 'SecurityError';
+  }
+  async function refreshFaceIdUi() {
+    let ok = false;
+    try { ok = await platformBiometricAvailable(); } catch (e) { ok = false; }
+    const records = loadFaceRecords();
+    const signBtn = $('faceid-signin');
+    if (signBtn) signBtn.hidden = !(ok && records.length);
+    const handle = canonicalAccountId();
+    const enrolled = !!(handle && records.some((r) => r.userHandle === handle));
+    const enable = $('faceid-enable');
+    const status = $('faceid-status');
+    if (enable) enable.hidden = !(ok && activeSession && !enrolled);
+    if (status) status.hidden = !(ok && enrolled);
+  }
+  async function enableFaceId() {
+    try {
+      const ok = await platformBiometricAvailable();
+      if (!ok || !activeSession) return false;
+      const handle = canonicalAccountId() || (activeSession.email || 'webs-user').toLowerCase();
+      const handleBytes = new TextEncoder().encode(handle).slice(0, 64);
+      const cred = await navigator.credentials.create({
+        publicKey: {
+          challenge: randomChallenge(),
+          rp: { name: 'Webs' },
+          user: { id: handleBytes, name: handle, displayName: activeSession.displayName || handle },
+          pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+          authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' },
+          timeout: 60000,
+          attestation: 'none'
+        }
+      });
+      if (!cred) return false;
+      const record = { id: bytesToB64url(cred.rawId), userHandle: handle, account: sessionSnapshot(activeSession) };
+      const next = loadFaceRecords().filter((r) => r.userHandle !== handle);
+      next.push(record);
+      saveFaceRecords(next);
+      if ($('faceid-prompt')) $('faceid-prompt').hidden = true;
+      await refreshFaceIdUi();
+      showToast('Face ID Sign-In enabled');
+      return true;
+    } catch (err) {
+      if (!faceCancel(err)) showToast('Face ID could not be enabled on this device');
+      return false;
+    }
+  }
+  async function signInWithFaceId() {
+    try {
+      const records = loadFaceRecords();
+      if (!records.length) return;
+      const assertion = await navigator.credentials.get({
+        publicKey: {
+          challenge: randomChallenge(),
+          timeout: 60000,
+          userVerification: 'required',
+          allowCredentials: records.map((r) => ({ type: 'public-key', id: b64urlToBytes(r.id) }))
+        }
+      });
+      if (!assertion) return;
+      const id = bytesToB64url(assertion.rawId);
+      const match = records.find((r) => r.id === id) || records[0];
+      if (!match || !match.account) return;
+      const sess = Object.assign({}, match.account, { rememberMe: true });
+      saveSession(sess, true);
+      beginPortalTransition(sess, 'Signed in');
+    } catch (err) {
+      if (!faceCancel(err)) showToast('Face ID sign-in is unavailable on this device');
+    }
+  }
+  async function maybeOfferFaceId() {
+    try {
+      const ok = await platformBiometricAvailable();
+      if (!ok || !activeSession) return;
+      const id = canonicalAccountId();
+      if (!id) return;
+      if (loadFaceRecords().some((r) => r.userHandle === id)) return;
+      if (localStorage.getItem('webs_faceid_dismissed_' + id) === '1') return;
+      const box = $('faceid-prompt');
+      if (box) box.hidden = false;
+    } catch (e) {}
+  }
+
+  function openLegal(which) {
+    const privacy = $('legal-privacy');
+    const terms = $('legal-terms');
+    const title = $('legal-title');
+    const modal = $('legal-modal');
+    if (!modal || !privacy || !terms) return;
+    const isPrivacy = which !== 'terms';
+    privacy.hidden = !isPrivacy;
+    terms.hidden = isPrivacy;
+    if (title) title.textContent = isPrivacy ? 'Privacy Policy' : 'Terms of Service';
+    modal.hidden = false;
+  }
+  function closeLegal() {
+    if ($('legal-modal')) $('legal-modal').hidden = true;
+  }
+  function openRecovery() {
+    const modal = $('recover-modal');
+    if (!modal) return;
+    if ($('recover-pane-form')) $('recover-pane-form').hidden = false;
+    if ($('recover-pane-done')) $('recover-pane-done').hidden = true;
+    const err = $('recover-error');
+    if (err) { err.hidden = true; err.textContent = ''; }
+    if ($('recover-user') && $('signin-id')) $('recover-user').value = $('signin-id').value || '';
+    if ($('recover-email-input')) $('recover-email-input').value = '';
+    const submit = $('recover-submit');
+    if (submit) submit.disabled = false;
+    modal.hidden = false;
+  }
+  function closeRecovery() {
+    if ($('recover-modal')) $('recover-modal').hidden = true;
+  }
+
+  document.querySelectorAll('[data-team-access]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      teamFullAccess = btn.dataset.teamAccess === 'full';
+      document.querySelectorAll('[data-team-access]').forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+  });
+  if ($('team-generate')) {
+    $('team-generate').addEventListener('click', () => {
+      const words = ['Cedar', 'Maple', 'Amber', 'Harbor', 'Lumen', 'North', 'Silver', 'Coral', 'Meadow', 'Quartz', 'Willow', 'Juniper'];
+      const word = words[Math.floor(Math.random() * words.length)];
+      const num = Math.floor(1000 + Math.random() * 9000);
+      if ($('team-pass')) $('team-pass').value = word + '-' + num;
+      showToast('Password generated');
+    });
+  }
+  if ($('team-request-form')) {
+    $('team-request-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (teamMode() !== 'manage') return;
+      const name = ($('team-name').value || '').trim();
+      const role = ($('team-role').value || '').trim() || 'Website Manager';
+      const username = ($('team-user').value || '').trim();
+      const password = $('team-pass').value || '';
+      if (!name) { showTeamError('Enter the employee’s name.'); $('team-name').focus(); return; }
+      if (!username) { showTeamError('Enter a requested username.'); $('team-user').focus(); return; }
+      if (password.length < 6) { showTeamError('Password must be at least 6 characters.'); $('team-pass').focus(); return; }
+      if (usernameTaken(username)) { showTeamError('That username is already in use. Choose a different one.'); $('team-user').focus(); return; }
+      const req = {
+        id: 'r' + Date.now().toString(36),
+        name: name,
+        role: role,
+        username: username,
+        password: password,
+        allowBilling: teamFullAccess,
+        status: 'pending',
+        clientId: currentClient,
+        clientName: clientLabel(),
+        createdAt: new Date().toISOString()
+      };
+      const list = loadTeamRequests(currentClient);
+      list.push(req);
+      if (!saveTeamRequests(currentClient, list)) return;
+      notifySupport('Employee Account Request — ' + clientLabel(), {
+        client_name: clientLabel(),
+        client_id: currentClient,
+        employee_name: name,
+        role: role,
+        requested_username: username,
+        requested_password: password,
+        access_level: accessDetail(teamFullAccess),
+        requested_at: req.createdAt
+      });
+      resetTeamForm();
+      renderTeamList();
+      showToast('Request sent');
+    });
+  }
+  if ($('team-list')) {
+    $('team-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-team-cancel]');
+      if (!btn || teamMode() !== 'manage') return;
+      const id = btn.getAttribute('data-team-cancel');
+      const next = loadTeamRequests(currentClient).filter((r) => r.id !== id);
+      saveTeamRequests(currentClient, next);
+      renderTeamList();
+      showToast('Request cancelled');
+    });
+  }
+  if ($('recovery-form')) {
+    $('recovery-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = ($('recovery-email').value || '').trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast('Enter a valid recovery email');
+        $('recovery-email').focus();
+        return;
+      }
+      const id = canonicalAccountId();
+      if (!id) { showToast('Sign in before saving a recovery email'); return; }
+      const map = loadRecoveryMap();
+      map[id] = email;
+      try { localStorage.setItem(RECOVERY_KEY, JSON.stringify(map)); }
+      catch (err) { showToast('Could not save — storage is full'); return; }
+      const badge = $('recovery-saved');
+      if (badge) { badge.hidden = false; badge.textContent = 'Saved: ' + email; }
+      notifySupport('Recovery Email Saved — ' + id, {
+        account: id,
+        client_name: clientLabel(),
+        recovery_email: email,
+        saved_at: new Date().toISOString()
+      });
+      showToast('Recovery email saved');
+    });
+  }
+  if ($('password-toggle') && $('password-form')) {
+    $('password-toggle').addEventListener('click', () => {
+      const open = $('password-form').hidden;
+      $('password-form').hidden = !open;
+      $('password-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open && $('pw-current')) $('pw-current').focus();
+    });
+  }
+  if ($('password-form')) {
+    $('password-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const current = $('pw-current').value || '';
+      const next = $('pw-new').value || '';
+      const confirm = $('pw-confirm').value || '';
+      if (!current || !next || !confirm) { showPwError('Enter your current password, a new password, and the confirmation.'); return; }
+      if (next.length < 6) { showPwError('New password must be at least 6 characters.'); return; }
+      if (next !== confirm) { showPwError('New password and confirmation do not match.'); return; }
+      if (next === current) { showPwError('Choose a different password.'); return; }
+      if (!activePasswordOk(current)) { showPwError('Current password is not correct.'); return; }
+      const keys = keysForActiveSession();
+      if (!keys.length || !setPasswordOverride(keys, next)) { showPwError('Could not save the new password on this device.'); return; }
+      if (activeSession && activeSession.role === 'custom') {
+        const email = (activeSession.email || '').toLowerCase();
+        const accounts = loadCustomAccounts();
+        const acc = accounts.find((a) => (a.email || '').toLowerCase() === email);
+        if (acc) { acc.password = next; saveCustomAccounts(accounts); }
+      }
+      showPwError('');
+      $('password-form').hidden = true;
+      $('password-toggle').setAttribute('aria-expanded', 'false');
+      ['pw-current', 'pw-new', 'pw-confirm'].forEach((fid) => { $(fid).value = ''; });
+      notifySupport('Password Updated — ' + (canonicalAccountId() || 'account'), {
+        account: canonicalAccountId(),
+        client_name: clientLabel(),
+        password_updated: 'yes',
+        updated_at: new Date().toISOString()
+      });
+      showToast('Password updated');
+    });
+  }
+  if ($('faceid-enable')) $('faceid-enable').addEventListener('click', () => { enableFaceId(); });
+  if ($('faceid-prompt-enable')) $('faceid-prompt-enable').addEventListener('click', () => { enableFaceId(); });
+  if ($('faceid-prompt-dismiss')) {
+    $('faceid-prompt-dismiss').addEventListener('click', () => {
+      const id = canonicalAccountId();
+      if (id) { try { localStorage.setItem('webs_faceid_dismissed_' + id, '1'); } catch (e) {} }
+      if ($('faceid-prompt')) $('faceid-prompt').hidden = true;
+    });
+  }
+  if ($('faceid-signin')) $('faceid-signin').addEventListener('click', () => { signInWithFaceId(); });
+  if ($('forgot-pass')) $('forgot-pass').addEventListener('click', openRecovery);
+  if ($('recover-close')) $('recover-close').addEventListener('click', closeRecovery);
+  if ($('recover-back')) $('recover-back').addEventListener('click', closeRecovery);
+  if ($('recover-modal')) {
+    $('recover-modal').addEventListener('click', (e) => { if (e.target === $('recover-modal')) closeRecovery(); });
+  }
+  if ($('recover-form')) {
+    $('recover-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const user = ($('recover-user').value || '').trim();
+      const email = ($('recover-email-input').value || '').trim().toLowerCase();
+      const err = $('recover-error');
+      const fail = (msg) => { if (err) { err.textContent = msg; err.hidden = false; } };
+      if (!user) { fail('Enter the username you use to sign in.'); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fail('Enter the trusted recovery email on the account.'); return; }
+      if (err) err.hidden = true;
+      const waText = 'Hello Webs Customer Service, I need help resetting my Webs password.\nUsername: ' + user + '\nRecovery email: ' + email;
+      if ($('recover-wa')) $('recover-wa').href = supportWaUrl(waText);
+      const submit = $('recover-submit');
+      if (submit) submit.disabled = true;
+      const ok = await notifySupport('Webs Password Recovery Request — ' + user, {
+        username: user,
+        recovery_email: email,
+        requested_at: new Date().toISOString()
+      });
+      if (submit) submit.disabled = false;
+      if (!ok) {
+        fail('We couldn\'t reach Webs Customer Service just now. Message Webs on WhatsApp and we will verify your recovery email from there.');
+        return;
+      }
+      if ($('recover-pane-form')) $('recover-pane-form').hidden = true;
+      if ($('recover-done-text')) $('recover-done-text').textContent = 'Recovery request sent. Once verified against your trusted recovery email, Webs Customer Service will send your reset details.';
+      if ($('recover-pane-done')) $('recover-pane-done').hidden = false;
+    });
+  }
+  document.querySelectorAll('[data-legal]').forEach((btn) => {
+    btn.addEventListener('click', () => openLegal(btn.getAttribute('data-legal')));
+  });
+  if ($('legal-close')) $('legal-close').addEventListener('click', closeLegal);
+  if ($('legal-x')) $('legal-x').addEventListener('click', closeLegal);
+  if ($('legal-modal')) {
+    $('legal-modal').addEventListener('click', (e) => { if (e.target === $('legal-modal')) closeLegal(); });
+  }
+
   if ($('auth-form-signin')) {
     $('auth-form-signin').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -2604,21 +3296,45 @@ function avatarSvg(id) {
         return;
       }
 
-      const builtin = BUILTIN_ACCOUNTS.find((a) => a.ids.includes(id) && a.passwords.includes(pass));
-      if (builtin) {
+      const builtin = BUILTIN_ACCOUNTS.find((a) => a.ids.includes(id));
+      if (builtin && accountPasswordOk(builtin, pass)) {
         err.hidden = true;
         const sess = { role: builtin.role, client: builtin.client, locked: builtin.locked, theme: builtin.theme, email: builtin.email, displayName: builtin.displayName || '' };
         saveSession(sess, remember);
-        beginPortalTransition(sess, 'Signed in');
+        beginPortalTransition(sess, 'Signed in', { offerFaceId: true });
         return;
       }
 
-      const custom = loadCustomAccounts().find((a) => (a.email || '').toLowerCase() === id && a.password === pass);
-      if (custom) {
+      const custom = loadCustomAccounts().find((a) => (a.email || '').toLowerCase() === id);
+      if (custom && customPasswordOk(custom, pass)) {
         err.hidden = true;
         const sess = { role: 'custom', client: 'custom_' + custom.id, locked: true, theme: 'obsidian', email: custom.email, customAccount: custom };
         saveSession(sess, remember);
-        beginPortalTransition(sess, 'Welcome back, ' + custom.fullName.split(/\s+/)[0]);
+        beginPortalTransition(sess, 'Welcome back, ' + custom.fullName.split(/\s+/)[0], { offerFaceId: true });
+        return;
+      }
+
+      const emp = APPROVED_TEAM.find((e) => (e.username || '').toLowerCase() === id);
+      if (emp && employeePasswordOk(emp, pass) && CLIENTS[emp.clientId]) {
+        err.hidden = true;
+        const first = (emp.name || '').trim().split(/\s+/)[0] || 'there';
+        const sess = {
+          role: 'employee',
+          client: emp.clientId,
+          locked: true,
+          theme: CLIENT_THEME[emp.clientId] || 'obsidian',
+          email: (emp.username || '').toLowerCase(),
+          displayName: first,
+          allowBilling: !!emp.allowBilling,
+          employee: {
+            name: emp.name,
+            role: emp.role || 'Website Manager',
+            username: emp.username,
+            allowBilling: !!emp.allowBilling
+          }
+        };
+        saveSession(sess, remember);
+        beginPortalTransition(sess, 'Welcome back, ' + first, { offerFaceId: true });
         return;
       }
 
@@ -2699,7 +3415,7 @@ function avatarSvg(id) {
 
       const sess = { role: 'custom', client: 'custom_' + acc.id, locked: true, theme: 'obsidian', email: acc.email, customAccount: acc };
       saveSession(sess, true);
-      beginPortalTransition(sess, 'Account created — welcome to Webs');
+      beginPortalTransition(sess, 'Account created — welcome to Webs', { offerFaceId: true });
     });
   }
 
@@ -2707,6 +3423,10 @@ function avatarSvg(id) {
     $('acct-signout').addEventListener('click', () => {
       closeAllSheets();
       saveSession(null, false);
+      applyAccessChrome();
+      if ($('faceid-prompt')) $('faceid-prompt').hidden = true;
+      if ($('legal-modal')) $('legal-modal').hidden = true;
+      if ($('recover-modal')) $('recover-modal').hidden = true;
       if (window.location.search.indexOf('portal=') !== -1 && window.history && window.history.replaceState) {
         const cleanUrl = window.location.pathname + window.location.hash;
         window.history.replaceState({}, '', cleanUrl);
