@@ -212,7 +212,6 @@
     const prev = $('ceo-support-preview');
     if (prev) prev.style.display = (!LOCKED && currentClient === 'ceo') ? 'block' : 'none';
   }
-  let loaderTimer = null;
 
   const $ = (id) => document.getElementById(id);
   CHAT_ICON = $('home-wa-support').querySelector('svg').outerHTML;
@@ -333,66 +332,28 @@
     document.querySelectorAll('.sheet-backdrop').forEach((s) => s.classList.remove('open'));
   }
 
-  // Unified Loading Screen: live typing (~2.6s) -> "Welcome" hold 2s -> smooth fade
+  // Webs globe Loading Screen
+  // 0-1.4s globe draws (CSS) -> 1.3-1.7s green dot + "Webs" -> 1.7s "Welcome" typed letter by letter
+  // -> cursor keeps blinking ~1.35s -> smooth fade into Home. Tap anywhere to skip.
   let loaderTimers = [];
-  const loaderCard = document.querySelector('#loader .code-card');
-  const loaderSource = loaderCard ? loaderCard.cloneNode(true) : null;
 
   function loaderClearTimers() {
-    loaderTimers.forEach((t) => { clearTimeout(t); clearInterval(t); });
+    loaderTimers.forEach((t) => clearTimeout(t));
     loaderTimers = [];
-  }
-
-  function loaderFlatten(root) {
-    const chars = [];
-    (function walk(node, cls) {
-      node.childNodes.forEach((n) => {
-        if (n.nodeType === 3) {
-          Array.from(n.nodeValue).forEach((ch) => chars.push({ ch, cls }));
-        } else if (n.nodeType === 1) {
-          walk(n, n.className || cls);
-        }
-      });
-    })(root, '');
-    return chars;
-  }
-
-  function loaderRender(chars, n, caret) {
-    loaderCard.textContent = '';
-    let i = 0;
-    while (i < n) {
-      const cls = chars[i].cls;
-      let s = '';
-      while (i < n && chars[i].cls === cls) { s += chars[i].ch; i++; }
-      if (cls) {
-        const sp = document.createElement('span');
-        sp.className = cls;
-        sp.textContent = s;
-        loaderCard.appendChild(sp);
-      } else {
-        loaderCard.appendChild(document.createTextNode(s));
-      }
-    }
-    if (caret) loaderCard.appendChild(caret);
   }
 
   function runLoader() {
     const loader = $('loader');
-    const fill = $('loader-fill');
     const welcome = $('loader-welcome');
+    const text = $('loader-welcome-text');
     loaderClearTimers();
-    loader.classList.remove('hidden', 'fade-out', 'typing-done');
+    loader.classList.remove('hidden', 'fade-out', 'play');
     welcome.classList.remove('show');
-    fill.style.width = '0%';
+    text.textContent = '';
+    void loader.offsetWidth; // restart CSS animations
+    loader.classList.add('play');
 
-    const chars = loaderFlatten(loaderSource);
-    const caret = document.createElement('span');
-    caret.className = 'loader-caret';
-    caret.setAttribute('aria-hidden', 'true');
-    const typeDuration = 2600;
-    const start = performance.now();
     let done = false;
-
     function fadeOut() {
       if (done) return;
       done = true;
@@ -404,20 +365,16 @@
     // Click / tap anywhere skips immediately
     loader.onclick = fadeOut;
 
-    loaderRender(chars, 0, caret);
-    const typer = setInterval(() => {
-      const p = Math.min(1, (performance.now() - start) / typeDuration);
-      const n = Math.round(p * chars.length);
-      loaderRender(chars, n, caret);
-      fill.style.width = Math.round(p * 100) + '%';
-      if (p >= 1) {
-        clearInterval(typer);
-        loader.classList.add('typing-done');
-        welcome.classList.add('show');
-        loaderTimers.push(setTimeout(fadeOut, 2000));
+    const word = 'Welcome';
+    const perLetter = 90;
+    loaderTimers.push(setTimeout(() => {
+      welcome.classList.add('show');
+      for (let i = 1; i <= word.length; i++) {
+        loaderTimers.push(setTimeout(() => { text.textContent = word.slice(0, i); }, (i - 1) * perLetter));
       }
-    }, 24);
-    loaderTimers.push(typer);
+      // After the last letter, the cursor keeps blinking ~1.35s, then fade
+      loaderTimers.push(setTimeout(fadeOut, (word.length - 1) * perLetter + 1350));
+    }, 1700));
   }
 
   // Live time-of-day greeting (user's local clock)

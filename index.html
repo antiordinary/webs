@@ -8,13 +8,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Webs">
-  <link rel="manifest" href="./manifest.json?v=17">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=17">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=17">
+  <link rel="manifest" href="./manifest.json?v=18">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=18">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=18">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=17">
+  <link rel="stylesheet" href="./styles.css?v=18">
   <script>
     /* Apply saved Light / Dark mode before first paint (no flash) */
     try {
@@ -25,32 +25,37 @@
   </script>
 </head>
 <body>
-  <!-- Unified Loading Screen: live typing -> "Welcome" hold 2s -> smooth fade -->
+  <!-- Webs globe Loading Screen: globe draws -> green dot lights -> "Webs" -> "Welcome" typed -> fade -->
   <div class="loader" id="loader" role="status" aria-label="Loading Webs">
-    <div class="code-card"><span class="code-c">// Webs · 01000001 01001100 01001001</span>
-<span class="code-k">function</span> <span class="code-f">workWithAli</span><span class="code-p">() {</span>
-  <span class="code-k">let</span> <span class="code-i">promise</span> <span class="code-o">=</span> <span class="code-s">"loyalty"</span> <span class="code-o">+</span> <span class="code-s">" "</span> <span class="code-o">+</span> <span class="code-s">"headache-free"</span><span class="code-p">;</span>
-  <span class="code-k">let</span> <span class="code-i">delivery</span> <span class="code-o">=</span> <span class="code-s">"quick"</span> <span class="code-o">+</span> <span class="code-s">" "</span> <span class="code-o">+</span> <span class="code-s">"up to date"</span><span class="code-p">;</span>
-  <span class="code-k">while</span> <span class="code-p">(</span><span class="code-i">result</span> <span class="code-o">!=</span> <span class="code-s">"solid"</span><span class="code-p">) {</span>
-    <span class="code-f">hardWork</span><span class="code-p">();</span>
-    <span class="code-f">ambition</span><span class="code-p">();</span>
-  <span class="code-p">}</span>
-  <span class="code-k">if</span> <span class="code-p">(</span><span class="code-i">result</span> <span class="code-o">==</span> <span class="code-s">"solid"</span><span class="code-p">) {</span>
-    <span class="code-i">console</span><span class="code-p">.</span><span class="code-f">log</span><span class="code-p">(</span><span class="code-s">"money"</span><span class="code-p">);</span>
-  <span class="code-p">}</span>
-  <span class="code-k">return</span> <span class="code-s">"built by ALI"</span><span class="code-p">;</span>
-<span class="code-p">}</span>
-<span class="code-f">workWithAli</span><span class="code-p">();</span></div>
-    <div class="loader-foot">
-      <div class="loader-welcome" id="loader-welcome" aria-live="polite"><span class="loader-welcome-dot" aria-hidden="true"></span><span>Welcome</span></div>
-      <div class="progress-track"><div class="progress-fill" id="loader-fill"></div></div>
+    <div class="loader-stage">
+      <svg class="loader-globe" viewBox="0 0 1024 1024" aria-hidden="true">
+        <defs>
+          <radialGradient id="loader-halo-grad">
+            <stop offset="0" stop-color="var(--ld-dot)" stop-opacity="0.34"/>
+            <stop offset="0.45" stop-color="var(--ld-dot)" stop-opacity="0.16"/>
+            <stop offset="1" stop-color="var(--ld-dot)" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g class="loader-strokes" fill="none" stroke="var(--ld-stroke)" stroke-width="9" stroke-linecap="round">
+          <circle class="lg-outer" cx="512" cy="512" r="292" pathLength="1" transform="rotate(-90 512 512)"/>
+          <ellipse class="lg-meridian" cx="512" cy="512" rx="116" ry="292" pathLength="1" transform="rotate(180 512 512)"/>
+          <line class="lg-equator" x1="220" y1="512" x2="804" y2="512" pathLength="1"/>
+        </g>
+        <g class="loader-dot">
+          <circle class="loader-halo" cx="628" cy="512" r="100" fill="url(#loader-halo-grad)"/>
+          <circle cx="628" cy="512" r="32" fill="var(--ld-bg)"/>
+          <circle cx="628" cy="512" r="23" fill="var(--ld-dot)"/>
+        </g>
+      </svg>
+      <div class="loader-word">Webs</div>
     </div>
+    <div class="loader-welcome" id="loader-welcome" aria-live="polite"><span class="loader-welcome-text" id="loader-welcome-text"></span><span class="loader-caret" aria-hidden="true">|</span></div>
   </div>
 
   <!-- Desktop Sidebar (>= 900px only; hidden on phones) -->
   <aside class="sidebar" id="sidebar" aria-label="Webs navigation">
     <div class="side-brand">
-      <a id="side-logo-link" class="client-site-link" href="https://blackdiamond.ae/" target="_blank" rel="noopener" title="Open live website" aria-label="Open live website"><img class="side-app-icon" src="./icon-192.png?v=17" alt=""></a>
+      <a id="side-logo-link" class="client-site-link" href="https://blackdiamond.ae/" target="_blank" rel="noopener" title="Open live website" aria-label="Open live website"><img class="side-app-icon" src="./icon-192.png?v=18" alt=""></a>
       <div class="side-brand-text">
         <div class="side-brand-name">Webs</div>
         <div class="side-brand-sub" id="side-client-name">Client Portal</div>
@@ -754,6 +759,6 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=17"></script>
+  <script src="./app.js?v=18"></script>
 </body>
 </html>
