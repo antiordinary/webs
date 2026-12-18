@@ -21,13 +21,25 @@
   const CLIENTS = {
     bd: {
       greeting: 'Hello Hassan',
-      status: 'All systems running smoothly',
+      status: 'Care Plan Paused',
       domain: 'blackdiamond.ae',
       email: 'info@blackdiamond.ae',
+      editPages: [
+        { label: 'Home', url: 'https://blackdiamond.ae/#home' },
+        { label: 'About Us', url: 'https://blackdiamond.ae/#about-us' },
+        { label: 'Services', url: 'https://blackdiamond.ae/#services' },
+        { label: 'Vision', url: 'https://blackdiamond.ae/#vision-and-mission' },
+        { label: 'Gallery', url: 'https://blackdiamond.ae/#gallery' },
+        { label: 'Blog', url: 'https://blackdiamond.ae/#blog' },
+        { label: 'Contact Us', url: 'https://blackdiamond.ae/#contact-us' }
+      ],
       pass: 'Unlocked after private client login',
       logo: './assets/black-diamond-logo.svg',
       invertOnLight: false,
-      subscribed: true,
+      subscribed: false,
+      careName: 'Paused',
+      careDesc: 'Care Plan Paused · Direct Support is available once the plan is active again.',
+      invoicePlan: 'Care Plan Paused',
       leads: '29',
       visits: '1,290',
       uptime: '99.9%',
@@ -45,6 +57,14 @@
       greeting: 'Hello Ameer',
       status: 'All systems running smoothly',
       domain: 'awtarmusic.com',
+      editPages: [
+        { label: 'Home', url: 'https://awtarmusic.ae/' },
+        { label: 'Instruments', url: 'https://awtarmusic.ae/instruments' },
+        { label: 'Classes', url: 'https://awtarmusic.ae/classes' },
+        { label: 'Our Teachers', url: 'https://awtarmusic.ae/teachers' },
+        { label: 'About Us', url: 'https://awtarmusic.ae/about' },
+        { label: 'Contact Us', url: 'https://awtarmusic.ae/contact' }
+      ],
       email: 'info@awtarmusic.com',
       pass: 'Unlocked after private client login',
       logo: './assets/awtar-emblem.png',
@@ -68,6 +88,14 @@
       status: 'All systems running smoothly',
       name: 'Golden Balloon',
       domain: 'goldenballoon.ae',
+      editPages: [
+        { label: 'Home', url: 'https://goldenballoon.ae/' },
+        { label: 'Portfolio', url: 'https://goldenballoon.ae/portfolio/' },
+        { label: 'Services', url: 'https://goldenballoon.ae/our-services/' },
+        { label: 'Our Expertise', url: 'https://goldenballoon.ae/capabilities/' },
+        { label: 'About Us', url: 'https://goldenballoon.ae/about-us/' },
+        { label: 'Contact Us', url: 'https://goldenballoon.ae/contact-us/' }
+      ],
       email: 'info@goldenballoon.ae',
       pass: 'Unlocked after private client login',
       logo: './assets/gb-logo.png',
@@ -94,6 +122,15 @@
       greeting: 'Hello Ali',
       status: '2 previews ready to publish',
       domain: 'blackdiamond.ae',
+      editPages: [
+        { label: 'Home', url: 'https://blackdiamond.ae/#home' },
+        { label: 'About Us', url: 'https://blackdiamond.ae/#about-us' },
+        { label: 'Services', url: 'https://blackdiamond.ae/#services' },
+        { label: 'Vision', url: 'https://blackdiamond.ae/#vision-and-mission' },
+        { label: 'Gallery', url: 'https://blackdiamond.ae/#gallery' },
+        { label: 'Blog', url: 'https://blackdiamond.ae/#blog' },
+        { label: 'Contact Us', url: 'https://blackdiamond.ae/#contact-us' }
+      ],
       email: 'admin@webs.ae',
       pass: 'Unlocked after private client login',
       logo: './assets/black-diamond-logo.svg',
@@ -114,9 +151,9 @@
     }
   };
 
-  let currentTheme = localStorage.getItem('webs_theme') || 'obsidian';
-  let currentClient = localStorage.getItem('webs_client') || 'bd';
-  if (!CLIENTS[currentClient]) currentClient = 'bd';
+  let currentTheme = localStorage.getItem('webs_theme') || (localStorage.getItem('webs_client') ? 'obsidian' : 'crimson');
+  let currentClient = localStorage.getItem('webs_client') || 'awtar';
+  if (!CLIENTS[currentClient]) currentClient = 'awtar';
   if (LOCKED) {
     currentClient = LOCKED.client;
     currentTheme = LOCKED.theme;
@@ -126,6 +163,30 @@
   const SUPPORT_WA = 'https://wa.me/971542779840?text=Hello%20Ali%2C%20I%20need%20support%20for%20my%20website.';
   const LOCK_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   let CHAT_ICON = '';
+
+  function esc(t) { return String(t).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
+  function prettyUrl(u) { return u.replace(/^https?:\/\//, '').replace(/\/$/, ''); }
+  function selectedEditPage() {
+    const pages = CLIENTS[currentClient].editPages || [];
+    const active = document.querySelector('#page-pills .choice-pill.active');
+    const i = active ? Number(active.dataset.idx) : 0;
+    return pages[i] || pages[0] || { label: 'Home', url: 'https://' + CLIENTS[currentClient].domain + '/' };
+  }
+  function updateEditTarget() {
+    const t = $('edit-target');
+    if (!t) return;
+    const p = selectedEditPage();
+    t.innerHTML = 'Target: <a href="' + esc(p.url) + '" target="_blank" rel="noopener" style="color:var(--accent-strong);text-decoration:underline;text-underline-offset:3px">' + esc(prettyUrl(p.url)) + ' ↗</a>';
+  }
+  function renderEditPages(c) {
+    const row = $('page-pills');
+    if (!row) return;
+    const pages = c.editPages || [];
+    row.innerHTML = pages.map((p, i) =>
+      '<button class="choice-pill' + (i === 0 ? ' active' : '') + '" type="button" data-idx="' + i + '" data-page="' + esc(p.label) + '" data-url="' + esc(p.url) + '">' + esc(p.label) + '</button>'
+    ).join('');
+    updateEditTarget();
+  }
 
   function supportUnlocked() {
     if (currentClient === 'ceo' && ceoSupportPreviewLocked) return false;
@@ -173,7 +234,7 @@
   }
 
   function applyClient(key) {
-    if (!CLIENTS[key]) key = 'bd';
+    if (!CLIENTS[key]) key = 'awtar';
     currentClient = key;
     if (!LOCKED) localStorage.setItem('webs_client', key);
     const c = CLIENTS[key];
@@ -201,6 +262,7 @@
     $('m-visits').textContent = c.visits;
     $('m-uptime').textContent = c.uptime;
     $('edits-domain-sub').textContent = c.domain;
+    renderEditPages(c);
     $('preview-title').textContent = c.previewTitle;
     $('win-wa').textContent = c.wa;
     $('win-calls').textContent = c.calls;
@@ -360,11 +422,11 @@
     });
   });
 
-  document.querySelectorAll('#page-pills .choice-pill').forEach((pill) => {
-    pill.addEventListener('click', () => {
-      document.querySelectorAll('#page-pills .choice-pill').forEach((p) => p.classList.remove('active'));
-      pill.classList.add('active');
-    });
+  $('page-pills').addEventListener('click', (e) => {
+    const pill = e.target.closest('.choice-pill');
+    if (!pill) return;
+    document.querySelectorAll('#page-pills .choice-pill').forEach((p) => p.classList.toggle('active', p === pill));
+    updateEditTarget();
   });
 
   $('photo-input').addEventListener('change', (e) => {
@@ -378,13 +440,15 @@
   });
 
   $('send-edit-btn').addEventListener('click', () => {
-    const page = document.querySelector('#page-pills .choice-pill.active')?.dataset.page || 'Homepage';
+    const p = selectedEditPage();
+    const page = p.label;
     const note = $('edit-note').value.trim() || 'Requested standard update';
     $('req-status-badge').textContent = 'Sent · Working on it';
     showToast('Edit request sent for ' + page);
-    const msg = encodeURIComponent('Website Edit (' + CLIENTS[currentClient].domain + ' · ' + page + '): ' + note);
-    // Keep in-app status updated without forcing popup away on first test
-    $('send-edit-btn').dataset.waUrl = 'https://wa.me/971542779840?text=' + msg;
+    const msg = encodeURIComponent('Website Edit (' + CLIENTS[currentClient].domain + ' · ' + page + ' · ' + p.url + '): ' + note);
+    const waUrl = 'https://wa.me/971542779840?text=' + msg;
+    $('send-edit-btn').dataset.waUrl = waUrl;
+    if ($('edit-sent-summary')) $('edit-sent-summary').textContent = 'Request: ' + page + ' · ' + prettyUrl(p.url);
   });
 
   $('approve-live-btn').addEventListener('click', () => {
