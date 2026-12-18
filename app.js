@@ -268,7 +268,7 @@
 
     updateGreeting();
     updateSiteLinks();
-    socialEditing = null;
+    socialEditing = null; customAdding = false;
     renderAccountButtons();
     renderSocial();
     if ($('topnav-client')) $('topnav-client').textContent = (c.name || ({ bd: 'Black Diamond', awtar: 'Awtar Music Institute', ceo: 'CEO Mode' }[key] || '')) + ' · ' + c.domain;
@@ -979,19 +979,32 @@ function avatarSvg(id) {
     if (e.key === 'Escape' && $('sheet-account').classList.contains('open')) closeAllSheets();
   });
 
-  // ===================== webs-v19: Vault · Social & Account Logins =====================
+  // ===================== webs-v19 / v21: Vault · Social & Account Logins =====================
+  const SV = (inner) => '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
   const SOCIAL_SLOTS = [
     { id: 'instagram', name: 'Instagram', userLabel: 'Username', placeholder: '@username',
-      icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>' },
+      icon: SV('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/>') },
+    { id: 'tiktok', name: 'TikTok', userLabel: 'Username', placeholder: '@username',
+      icon: SV('<path d="M14 3v11.2a3.8 3.8 0 1 1-3.8-3.8"/><path d="M14 3c.4 2.8 2.2 4.6 5 5"/>') },
     { id: 'snapchat', name: 'Snapchat', userLabel: 'Username', placeholder: 'username',
-      icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 0 5 2.2 5 5.2v2.1c.6.2 1.2 0 1.7-.2.6-.2 1.1.5.6.9-.8.6-1.8.9-2.3 1.4.5 1.6 2 2.8 3.6 3.2.5.1.5.7 0 .9-.8.3-1.6.4-2 .8-.2.2-.1.7-.4.9-.5.3-1.4-.1-2.3-.1-1 0-1.8 1.2-3.9 1.2s-2.9-1.2-3.9-1.2c-.9 0-1.8.4-2.3.1-.3-.2-.2-.7-.4-.9-.4-.4-1.2-.5-2-.8-.5-.2-.5-.8 0-.9 1.6-.4 3.1-1.6 3.6-3.2-.5-.5-1.5-.8-2.3-1.4-.5-.4 0-1.1.6-.9.5.2 1.1.4 1.7.2V8.2C7 5.2 9 3 12 3z"/></svg>' },
+      icon: SV('<path d="M12 3c3 0 5 2.2 5 5.2v2.1c.6.2 1.2 0 1.7-.2.6-.2 1.1.5.6.9-.8.6-1.8.9-2.3 1.4.5 1.6 2 2.8 3.6 3.2.5.1.5.7 0 .9-.8.3-1.6.4-2 .8-.2.2-.1.7-.4.9-.5.3-1.4-.1-2.3-.1-1 0-1.8 1.2-3.9 1.2s-2.9-1.2-3.9-1.2c-.9 0-1.8.4-2.3.1-.3-.2-.2-.7-.4-.9-.4-.4-1.2-.5-2-.8-.5-.2-.5-.8 0-.9 1.6-.4 3.1-1.6 3.6-3.2-.5-.5-1.5-.8-2.3-1.4-.5-.4 0-1.1.6-.9.5.2 1.1.4 1.7.2V8.2C7 5.2 9 3 12 3z"/>') },
+    { id: 'youtube', name: 'YouTube', userLabel: 'Email or channel', placeholder: 'email or channel',
+      icon: SV('<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.2v5.6l4.6-2.8z"/>') },
     { id: 'facebook', name: 'Facebook', userLabel: 'Username or email', placeholder: 'username or email',
-      icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 8.5H17V5h-2.5A3.5 3.5 0 0 0 11 8.5V11H8.5v3.5H11V21h3.5v-6.5H17l.5-3.5h-3V9a.5.5 0 0 1 .5-.5z"/></svg>' },
+      icon: SV('<path d="M14.5 8.5H17V5h-2.5A3.5 3.5 0 0 0 11 8.5V11H8.5v3.5H11V21h3.5v-6.5H17l.5-3.5h-3V9a.5.5 0 0 1 .5-.5z"/>') },
+    { id: 'x', name: 'X (Twitter)', userLabel: 'Username or email', placeholder: '@username or email',
+      icon: SV('<path d="M4 4l16 16"/><path d="M20 4 4 20"/>') },
+    { id: 'linkedin', name: 'LinkedIn', userLabel: 'Email', placeholder: 'email',
+      icon: SV('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10.5V17"/><circle cx="7.5" cy="7.3" r=".7" fill="currentColor"/><path d="M11 17v-6.5M11 13.5c0-1.8 1-3 2.6-3s2.4 1.2 2.4 3V17"/>') },
+    { id: 'whatsapp', name: 'WhatsApp Business', userLabel: 'Phone number', placeholder: '+971 5X XXX XXXX',
+      icon: SV('<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c.3 2.8 3.7 6.2 6.5 6.5l1-1.5-2-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-2z"/>') },
     { id: 'google', name: 'Google Account Manager', userLabel: 'Google email', placeholder: 'name@gmail.com',
-      icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12.2c0 4.8-3.3 8-8.5 8a8.2 8.2 0 1 1 5.6-14.2"/><path d="M20.5 12.2H12.3"/></svg>' }
+      icon: SV('<path d="M20.5 12.2c0 4.8-3.3 8-8.5 8a8.2 8.2 0 1 1 5.6-14.2"/><path d="M20.5 12.2H12.3"/>') }
   ];
+  const CUSTOM_ICON = SV('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>');
   const socialShown = {};
   let socialEditing = null;
+  let customAdding = false;
 
   function socialKey() { return 'webs_vault_social_' + currentClient; }
   function loadSocial() {
@@ -1000,15 +1013,19 @@ function avatarSvg(id) {
   function saveSocial(data) {
     try { localStorage.setItem(socialKey(), JSON.stringify(data)); return true; } catch (e) { showToast('Could not save — storage is full'); return false; }
   }
+  function allSlots(data) {
+    const custom = Array.isArray(data.__custom) ? data.__custom : [];
+    return SOCIAL_SLOTS.concat(custom.map((c) => ({ id: c.id, name: c.name || 'Custom Account', userLabel: 'Username or email', placeholder: 'username or email', icon: CUSTOM_ICON, custom: true })));
+  }
 
   function renderSocial() {
     const grid = $('social-grid');
     if (!grid) return;
     const data = loadSocial();
-    grid.innerHTML = SOCIAL_SLOTS.map((s) => {
+    let html = allSlots(data).map((s) => {
       const v = data[s.id];
       const filled = !!(v && (v.user || v.pass));
-      const head = '<div class="social-card-top"><div class="social-id"><span class="social-ico">' + s.icon + '</span><div><div class="social-name">' + s.name + '</div>' +
+      const head = '<div class="social-card-top"><div class="social-id"><span class="social-ico">' + s.icon + '</span><div><div class="social-name">' + esc(s.name) + '</div>' +
         (filled ? '' : '<div class="social-empty">Not added yet</div>') + '</div></div>';
       if (socialEditing === s.id) {
         return '<div class="social-card" data-social="' + s.id + '">' + head + '</div>' +
@@ -1016,11 +1033,12 @@ function avatarSvg(id) {
             '<label class="acct-field"><span class="acct-label">' + s.userLabel + '</span><input class="acct-input" type="text" autocomplete="off" data-social-user placeholder="' + esc(s.placeholder) + '" value="' + esc((v && v.user) || '') + '"></label>' +
             '<label class="acct-field"><span class="acct-label">Password</span><input class="acct-input" type="password" autocomplete="new-password" data-social-pass placeholder="Password" value="' + esc((v && v.pass) || '') + '"></label>' +
             '<div class="social-form-actions"><button class="btn sm" type="button" data-social-cancel>Cancel</button><button class="btn sm primary" type="button" data-social-save>Save</button></div>' +
-            (filled ? '<button class="acct-link social-remove" type="button" data-social-remove>Remove</button>' : '') +
+            (s.custom ? '<button class="acct-link social-remove" type="button" data-social-delete>Delete this account slot</button>' : (filled ? '<button class="acct-link social-remove" type="button" data-social-remove>Remove</button>' : '')) +
           '</div></div>';
       }
       if (!filled) {
-        return '<div class="social-card" data-social="' + s.id + '">' + head + '<button class="btn sm" type="button" data-social-edit>Add</button></div></div>';
+        return '<div class="social-card" data-social="' + s.id + '">' + head + '<div class="social-top-actions"><button class="btn sm" type="button" data-social-edit>Add</button>' +
+          (s.custom ? '<button class="btn sm" type="button" data-social-delete aria-label="Delete ' + esc(s.name) + '">Delete</button>' : '') + '</div></div></div>';
       }
       const shown = !!socialShown[s.id];
       return '<div class="social-card" data-social="' + s.id + '">' + head + '<button class="btn sm" type="button" data-social-edit>Edit</button></div>' +
@@ -1033,19 +1051,52 @@ function avatarSvg(id) {
           '<button class="btn sm accent-outline" type="button" data-social-copy>Copy</button>' +
         '</div></div>';
     }).join('');
+    if (customAdding) {
+      html += '<div class="social-card social-custom-new" data-social="__new">' +
+        '<div class="social-card-top"><div class="social-id"><span class="social-ico">' + CUSTOM_ICON + '</span><div><div class="social-name">New Custom Account</div><div class="social-empty">e.g. Pinterest, Shopify, Mailchimp</div></div></div></div>' +
+        '<div class="social-form">' +
+          '<label class="acct-field"><span class="acct-label">Platform name</span><input class="acct-input" type="text" autocomplete="off" data-custom-name placeholder="Platform name"></label>' +
+          '<label class="acct-field"><span class="acct-label">Username or email</span><input class="acct-input" type="text" autocomplete="off" data-social-user placeholder="username or email"></label>' +
+          '<label class="acct-field"><span class="acct-label">Password</span><input class="acct-input" type="password" autocomplete="new-password" data-social-pass placeholder="Password"></label>' +
+          '<div class="social-form-actions"><button class="btn sm" type="button" data-custom-cancel>Cancel</button><button class="btn sm primary" type="button" data-custom-save>Save</button></div>' +
+        '</div></div>';
+    }
+    grid.innerHTML = html;
   }
 
   (function bindSocial() {
     const grid = $('social-grid');
     if (!grid) return;
+    const addBtn = $('social-add-custom');
+    if (addBtn) addBtn.addEventListener('click', () => {
+      customAdding = true; socialEditing = null; renderSocial();
+      const inp = grid.querySelector('[data-custom-name]');
+      if (inp) { inp.focus(); inp.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    });
     grid.addEventListener('click', (e) => {
       const card = e.target.closest('[data-social]');
       if (!card) return;
       const id = card.dataset.social;
-      const slot = SOCIAL_SLOTS.find((s) => s.id === id);
       const data = loadSocial();
+      if (id === '__new') {
+        if (e.target.closest('[data-custom-cancel]')) { customAdding = false; renderSocial(); }
+        else if (e.target.closest('[data-custom-save]')) {
+          const name = card.querySelector('[data-custom-name]').value.trim();
+          const user = card.querySelector('[data-social-user]').value.trim();
+          const pass = card.querySelector('[data-social-pass]').value;
+          if (!name) { showToast('Enter the platform name'); return; }
+          const cid = 'custom-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+          if (!Array.isArray(data.__custom)) data.__custom = [];
+          data.__custom.push({ id: cid, name: name });
+          if (user || pass) data[cid] = { user: user, pass: pass };
+          if (saveSocial(data)) { customAdding = false; renderSocial(); showToast(name + ' added ✓'); }
+        }
+        return;
+      }
+      const slot = allSlots(data).find((s) => s.id === id);
+      if (!slot) return;
       if (e.target.closest('[data-social-edit]')) {
-        socialEditing = id; renderSocial();
+        socialEditing = id; customAdding = false; renderSocial();
         const inp = grid.querySelector('[data-social="' + id + '"] [data-social-user]');
         if (inp) inp.focus();
       } else if (e.target.closest('[data-social-cancel]')) {
@@ -1055,10 +1106,15 @@ function avatarSvg(id) {
         const pass = card.querySelector('[data-social-pass]').value;
         if (!user && !pass) { showToast('Enter a username or password'); return; }
         data[id] = { user: user, pass: pass };
-        if (saveSocial(data)) { socialEditing = null; renderSocial(); showToast(slot.name + ' saved ✓'); }
+        if (saveSocial(data)) { socialEditing = null; renderSocial(); showToast(slot.name + ' saved ✓');
+        }
       } else if (e.target.closest('[data-social-remove]')) {
         delete data[id];
         if (saveSocial(data)) { socialEditing = null; delete socialShown[id]; renderSocial(); showToast(slot.name + ' removed'); }
+      } else if (e.target.closest('[data-social-delete]')) {
+        data.__custom = (Array.isArray(data.__custom) ? data.__custom : []).filter((c) => c.id !== id);
+        delete data[id];
+        if (saveSocial(data)) { socialEditing = null; delete socialShown[id]; renderSocial(); showToast(slot.name + ' deleted'); }
       } else if (e.target.closest('[data-social-show]')) {
         socialShown[id] = !socialShown[id]; renderSocial();
       } else if (e.target.closest('[data-social-copy]')) {
@@ -1466,6 +1522,205 @@ function avatarSvg(id) {
     document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-open-sheet="trial"], [data-client]')) setTimeout(refreshProof, 0); });
     refreshProof();
     window.websRefreshIpProof = refreshProof;
+  })();
+
+
+  // ===================== webs-v21: Sign & Save Agreement PDF =====================
+  (function agreementModule() {
+    const modal = $('agr-modal');
+    if (!modal) return;
+    const PACKAGES = {
+      startup: { label: 'Start Up — AED 5,000 (3 milestones)', terms: 'One-time AED 5,000, paid in 3 milestones: AED 2,000 · AED 2,000 · AED 1,000.' },
+      addup: { label: 'Add Up — Custom', terms: 'Existing website redesign, redirect and full IT setup. Price as quoted in writing by Webs.' },
+      standard: { label: 'Standard — AED 975/mo', terms: 'Monthly plan, AED 975 per month, due on the 1st of each month.' },
+      premium: { label: 'Premium — AED 1,750/mo', terms: 'Monthly plan, AED 1,750 per month, due on the 1st of each month.' },
+      premiumplus: { label: 'Premium Plus — AED 4,000/mo', terms: 'Monthly plan, AED 4,000 per month, due on the 1st of each month.' },
+      titanium: { label: 'Titanium — From AED 10,000 down · AED 3,000/mo', terms: 'Down payment from AED 10,000 plus AED 3,000 per month, due on the 1st of each month.' }
+    };
+    const CLAUSES = [
+      ['Selected Package & Cleared-Funds Rule', 'This Agreement covers the package selected above. Payments count only once the funds are cleared in the Webs bank account; transfer screenshots alone do not release files, domains or handover. Deposits and completed milestones are non-refundable once design or development work has started.'],
+      ['Intellectual Property & Anti-Theft / Anti-AI-Cloning Lock', 'Every preview, layout, visual, copy and line of code created by Webs remains the 100% exclusive property of Webs under UAE Federal Decree-Law No. 38 of 2021 until paid in full. The Client shall not copy, scrape, screenshot for AI website builders, or hand any Webs preview, layout or material to any third party or other developer. Any breach authorises Webs to file an immediate Google Search DMCA delisting, to request hosting, registrar or Cloudflare suspension and takedown, and to claim liquidated damages of 2× the full package value (minimum AED 10,000) plus legal recovery costs.'],
+      ['Custody, Handover & Non-Payment Suspension', 'Full admin credentials, source files and unwatermarked deliverables transfer to the Client only upon 100% final payment. For monthly plans, if any invoice remains unpaid 7 days past its due date, Webs may suspend managed hosting, portal access and edits until the balance is settled; client data is kept intact.'],
+      ['Scope Protection & Monthly Term', 'Any pages, features, integrations or redesigns outside the selected package require a separate written quote approved before work begins. Monthly packages carry a 90-day minimum commitment and require 30 days\' written notice to cancel.'],
+      ['Tamper-Proof Signature & Governing Law', 'This Agreement is executed electronically under the UAE Electronic Transactions Law (Federal Decree-Law No. 46 of 2021). The drawn signature, signer details, Agreement ID and UAE (UTC+4) timestamp form the proof record of acceptance. This Agreement is governed by the laws of the United Arab Emirates and the Courts of the United Arab Emirates.']
+    ];
+    const pad = $('agr-pad');
+    let strokes = [], cur = null, draftId = null, draftTime = null, signed = false;
+
+    function uaeNow(d) {
+      d = d || new Date();
+      const t = new Date(d.getTime() + 4 * 3600 * 1000);
+      const p = (n) => String(n).padStart(2, '0');
+      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      let h = t.getUTCHours(); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
+      return {
+        ymd: '' + t.getUTCFullYear() + p(t.getUTCMonth() + 1) + p(t.getUTCDate()),
+        label: t.getUTCDate() + ' ' + months[t.getUTCMonth()] + ' ' + t.getUTCFullYear() + ', ' + p(h) + ':' + p(t.getUTCMinutes()) + ' ' + ap + ' (UAE, UTC+4)'
+      };
+    }
+    function newId() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let x = '';
+      const rnd = new Uint32Array(4); crypto.getRandomValues(rnd);
+      for (let i = 0; i < 4; i++) x += chars[rnd[i] % chars.length];
+      return 'WEBS-AGR-' + uaeNow().ymd + '-' + x;
+    }
+    function agrKey() { return 'webs_signed_agreements_' + currentClient; }
+    function loadAgr() { try { const v = JSON.parse(localStorage.getItem(agrKey()) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+    function saveAgr(list) { try { localStorage.setItem(agrKey(), JSON.stringify(list)); return true; } catch (e) { showToast('Could not save — storage is full'); return false; } }
+
+    function renderClauses() {
+      $('agr-clauses').innerHTML = CLAUSES.map((c, i) => '<p><span class="agr-n num">' + (i + 1) + '</span><span><strong>' + c[0] + '.</strong> ' + c[1] + '</span></p>').join('');
+    }
+
+    function fitPad() {
+      const r = pad.getBoundingClientRect();
+      if (!r.width) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      pad.width = Math.round(r.width * dpr); pad.height = Math.round(r.height * dpr);
+      redraw();
+    }
+    function redraw() {
+      const ctx = pad.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, pad.width, pad.height);
+      ctx.strokeStyle = '#14213D'; ctx.fillStyle = '#14213D'; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      strokes.forEach((st) => {
+        if (!st.length) return;
+        if (st.length === 1) { ctx.beginPath(); ctx.arc(st[0].x, st[0].y, 1.2, 0, Math.PI * 2); ctx.fill(); return; }
+        ctx.beginPath(); ctx.moveTo(st[0].x, st[0].y);
+        for (let i = 1; i < st.length; i++) ctx.lineTo(st[i].x, st[i].y);
+        ctx.stroke();
+      });
+      $('agr-pad-hint').hidden = signed;
+    }
+    function pt(e) { const r = pad.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+    pad.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); pad.setPointerCapture && pad.setPointerCapture(e.pointerId);
+      cur = [pt(e)]; strokes.push(cur); signed = true; redraw();
+    });
+    pad.addEventListener('pointermove', (e) => { if (!cur) return; e.preventDefault(); cur.push(pt(e)); redraw(); });
+    const end = () => { cur = null; };
+    pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end); pad.addEventListener('pointerleave', end);
+    $('agr-clear').addEventListener('click', () => { strokes = []; signed = false; redraw(); });
+
+    function signatureImage() {
+      // Export on white, trimmed-free full pad at 2x
+      const c = document.createElement('canvas');
+      const r = pad.getBoundingClientRect();
+      c.width = Math.round(r.width * 2); c.height = Math.round(r.height * 2);
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.scale(2, 2);
+      ctx.strokeStyle = '#14213D'; ctx.fillStyle = '#14213D'; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      strokes.forEach((st) => {
+        if (!st.length) return;
+        if (st.length === 1) { ctx.beginPath(); ctx.arc(st[0].x, st[0].y, 1.2, 0, Math.PI * 2); ctx.fill(); return; }
+        ctx.beginPath(); ctx.moveTo(st[0].x, st[0].y);
+        for (let i = 1; i < st.length; i++) ctx.lineTo(st[i].x, st[i].y);
+        ctx.stroke();
+      });
+      return c.toDataURL('image/png');
+    }
+
+    function clientInfo() { return CLIENTS[currentClient] || {}; }
+
+    function openAgreement(pkg) {
+      document.querySelectorAll('.sheet-backdrop.open').forEach((s) => s.classList.remove('open'));
+      const now = uaeNow();
+      draftId = newId(); draftTime = now.label;
+      $('agr-id').textContent = draftId;
+      $('agr-time').textContent = draftTime;
+      const c = clientInfo();
+      if (!$('agr-company').value && c.name && currentClient !== 'ceo') $('agr-company').value = c.name;
+      if (!$('agr-domain').value && c.domain && currentClient !== 'ceo') $('agr-domain').value = c.domain;
+      if (pkg && PACKAGES[pkg]) $('agr-package').value = pkg;
+      $('agr-agree').checked = false;
+      $('agr-error').hidden = true;
+      strokes = []; signed = false;
+      renderClauses();
+      renderHistory();
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(fitPad);
+    }
+    function closeAgreement() { modal.hidden = true; document.body.style.overflow = ''; }
+
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest && e.target.closest('[data-open-agreement]');
+      if (b) { e.preventDefault(); openAgreement(b.dataset.agrPkg); }
+    });
+    $('agr-close').addEventListener('click', closeAgreement);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeAgreement(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeAgreement(); });
+    window.addEventListener('resize', () => { if (!modal.hidden) fitPad(); });
+
+    function err(msg) { const el = $('agr-error'); el.textContent = msg; el.hidden = false; }
+
+    function buildPrint(rec) {
+      const pk = PACKAGES[rec.package] || { label: rec.packageLabel || '', terms: '' };
+      const row = (k, v) => '<tr><th>' + k + '</th><td>' + esc(v || '—') + '</td></tr>';
+      $('agr-print').innerHTML =
+        '<div class="agr-doc">' +
+          '<div class="agr-doc-head"><div><div class="agr-doc-brand">Webs</div><div class="agr-doc-tag">Private Website &amp; Digital Care</div></div>' +
+            '<div class="agr-doc-meta"><div>Agreement ID <b>' + esc(rec.id) + '</b></div><div>Signed ' + esc(rec.signedAt) + '</div></div></div>' +
+          '<h1 class="agr-doc-title">Service, Payment &amp; IP Protection Agreement</h1>' +
+          '<div class="agr-doc-parties">Between <b>Webs</b> ("Provider") and <b>' + esc(rec.company) + '</b>, represented by <b>' + esc(rec.name) + '</b> ("Client").</div>' +
+          '<h2>Client Details</h2><table class="agr-doc-table">' +
+            row('Full Name', rec.name) + row('Company Name', rec.company) + row('Trade Licence / Emirates ID', rec.licence) +
+            row('Email', rec.email) + row('WhatsApp', rec.whatsapp) + row('Domain', rec.domain) + '</table>' +
+          '<h2>Selected Package &amp; Payment Terms</h2><table class="agr-doc-table">' + row('Package', pk.label) + row('Payment Terms', pk.terms) + '</table>' +
+          '<h2>Terms &amp; Conditions</h2><ol class="agr-doc-clauses">' + CLAUSES.map((c) => '<li><b>' + c[0] + '.</b> ' + c[1] + '</li>').join('') + '</ol>' +
+          '<div class="agr-doc-sign"><div><div class="agr-doc-sign-label">Client Signature</div><img src="' + rec.signature + '" alt="Client signature"><div class="agr-doc-sign-name">' + esc(rec.name) + ' · ' + esc(rec.company) + '</div></div>' +
+            '<div><div class="agr-doc-sign-label">For Webs (Provider)</div><div class="agr-doc-sign-provider">Webs</div><div class="agr-doc-sign-name">Authorised signatory</div></div></div>' +
+          '<div class="agr-doc-foot">The Client confirmed: "I agree to all terms above". Executed electronically under UAE Federal Decree-Law No. 46 of 2021 · Agreement ID ' + esc(rec.id) + ' · ' + esc(rec.signedAt) + '</div>' +
+        '</div>';
+    }
+    function printRecord(rec) {
+      buildPrint(rec);
+      document.body.classList.add('printing-agreement');
+      const cleanup = () => { document.body.classList.remove('printing-agreement'); window.removeEventListener('afterprint', cleanup); };
+      window.addEventListener('afterprint', cleanup);
+      setTimeout(() => { try { window.print(); } catch (e) {} setTimeout(cleanup, 1500); }, 120);
+    }
+
+    $('agr-save').addEventListener('click', () => {
+      const name = $('agr-name').value.trim();
+      const company = $('agr-company').value.trim();
+      if (!name) return err('Please enter your full name.');
+      if (!company) return err('Please enter your company name.');
+      if (!signed) return err('Please sign in the signature box.');
+      if (!$('agr-agree').checked) return err('Please tick "I agree to all terms above".');
+      $('agr-error').hidden = true;
+      const pkg = $('agr-package').value;
+      const rec = {
+        id: draftId, signedAt: draftTime, iso: new Date().toISOString(), client: currentClient,
+        name: name, company: company, licence: $('agr-licence').value.trim(), email: $('agr-email').value.trim(),
+        whatsapp: $('agr-whatsapp').value.trim(), domain: $('agr-domain').value.trim(),
+        package: pkg, packageLabel: (PACKAGES[pkg] || {}).label || pkg, agreed: true, signature: signatureImage()
+      };
+      const list = loadAgr(); list.unshift(rec);
+      if (!saveAgr(list)) return;
+      renderHistory();
+      showToast('Agreement ' + rec.id + ' signed & saved ✓');
+      printRecord(rec);
+    });
+
+    function renderHistory() {
+      const list = loadAgr();
+      const box = $('agr-history');
+      if (!list.length) { box.innerHTML = '<div class="agr-history-empty">No signed agreements yet.</div>'; return; }
+      box.innerHTML = list.map((r, i) => '<div class="agr-history-item"><div><div class="agr-history-id num">' + esc(r.id) + '</div><div class="agr-history-sub">' + esc(r.packageLabel) + ' · <span class="num">' + esc(r.signedAt) + '</span></div></div><button class="btn sm" type="button" data-agr-reprint="' + i + '">Print / PDF</button></div>').join('');
+    }
+    $('agr-history').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-agr-reprint]');
+      if (!b) return;
+      const rec = loadAgr()[+b.dataset.agrReprint];
+      if (rec) printRecord(rec);
+    });
+    // Refresh history if the client view changes while open
+    document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-set-client]')) setTimeout(() => { if (!modal.hidden) renderHistory(); }, 0); });
   })();
 
   // Init
