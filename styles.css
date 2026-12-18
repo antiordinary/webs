@@ -852,11 +852,12 @@ body {
 /* Bottom Tab Bar */
 .tabbar {
   position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
   bottom: 0;
   width: 100%;
-  max-width: 440px;
+  max-width: 100%;
+  transform: none;
   background: var(--tab-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -2656,7 +2657,11 @@ button, a, .pkg-card, .action-card, .choice-pill, .social-card {
   }
   .tabbar {
     background: var(--bg) !important;
-    transform: translateZ(0);
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    transform: none !important;
   }
   .sheet-backdrop, .ip-backdrop {
     background: rgba(10, 12, 16, 0.56);
@@ -3078,3 +3083,379 @@ html[data-mode="dark"] .loader { background: #111214; }
   #win-rows .win-note { margin-left: 0; }
 }
 #win-rows .kv-val { white-space: nowrap; }
+
+
+/* ===================== webs-v26: Luxury Sign In & Create Account + Client Lock + Mobile Bar ===================== */
+body.auth-active .topnav,
+body.auth-active .app-shell,
+body.auth-active .tabbar {
+  display: none !important;
+}
+
+body.client-locked #open-switcher,
+body.client-locked #switcher-sheet,
+body.client-locked #ceo-queue-section,
+body.client-locked #ceo-home-banner,
+body.client-locked #ceo-support-preview,
+body.client-locked #ceo-trial-preview {
+  display: none !important;
+}
+
+.auth-screen {
+  min-height: 100dvh;
+  width: 100%;
+  background: var(--bg, #F6F5F2);
+  color: var(--text, #141413);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(env(safe-area-inset-top, 0px) + 64px) 20px calc(env(safe-area-inset-bottom, 0px) + 32px);
+  position: relative;
+  box-sizing: border-box;
+}
+.auth-screen[hidden] {
+  display: none !important;
+}
+
+.auth-topbar {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 18px);
+  right: 20px;
+  z-index: 2;
+}
+
+.auth-wrap {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.auth-brand {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.auth-globe {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 12px;
+  color: #141413;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-wordmark {
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0 0 6px;
+  color: var(--text);
+}
+
+.auth-tagline {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+  margin: 0;
+}
+
+.auth-card {
+  width: 100%;
+  background: var(--card, #FFFFFF);
+  border: 1px solid var(--border, #E5E2DA);
+  border-radius: 18px;
+  padding: 24px 22px;
+  box-sizing: border-box;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 4px;
+  background: var(--card-inner, #F3F2ED);
+  border: 1px solid var(--border, #E5E2DA);
+  border-radius: 14px;
+  margin-bottom: 22px;
+}
+
+.auth-tab {
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.auth-tab.active {
+  background: var(--card, #FFFFFF);
+  color: var(--text);
+  border-color: var(--border-strong, #D6D0C0);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.auth-form[hidden] {
+  display: none !important;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.auth-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.auth-opt {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.auth-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong, #D6D0C0);
+  background: var(--bg, #F6F5F2);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  font-variant-numeric: lining-nums tabular-nums;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.auth-input:focus {
+  border-color: var(--accent-strong, #141413);
+}
+
+.auth-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237A7872' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 38px;
+}
+
+.auth-pass-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-pass-wrap .auth-input {
+  padding-right: 46px;
+}
+
+.auth-eye {
+  position: absolute;
+  right: 4px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  color: var(--text-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 10px;
+}
+.auth-eye:hover {
+  color: var(--text);
+}
+
+.auth-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--text-2);
+  cursor: pointer;
+  user-select: none;
+  margin-top: 2px;
+}
+.auth-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #141413;
+  cursor: pointer;
+}
+
+.auth-error {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #B91C1C;
+  background: rgba(185, 28, 28, 0.07);
+  border: 1px solid rgba(185, 28, 28, 0.22);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.auth-error[hidden] {
+  display: none !important;
+}
+
+.auth-submit,
+.auth-signout-btn {
+  min-height: 48px !important;
+  height: 48px !important;
+  border-radius: 12px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  width: 100% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+.auth-footer {
+  margin-top: 24px;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+}
+
+/* Account sheet Sign Out button */
+.acct-signout-wrap {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.auth-signout-btn {
+  background: transparent !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text-2) !important;
+}
+.auth-signout-btn:hover {
+  border-color: rgba(185, 28, 28, 0.38) !important;
+  color: #B91C1C !important;
+}
+
+/* Warm Obsidian Dark Mode for Auth Screen & Sign Out */
+html[data-mode="dark"] .auth-screen {
+  background: #111214;
+  color: #F2F0EB;
+}
+html[data-mode="dark"] .auth-globe {
+  color: #FFFFFF;
+}
+html[data-mode="dark"] .auth-card {
+  background: #17191C;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+html[data-mode="dark"] .auth-tabs {
+  background: #111214;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+html[data-mode="dark"] .auth-tab {
+  color: #A9A7A1;
+}
+html[data-mode="dark"] .auth-tab.active {
+  background: #202328;
+  color: #F2F0EB;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+html[data-mode="dark"] .auth-input {
+  background: #111214;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #F2F0EB;
+}
+html[data-mode="dark"] .auth-input:focus {
+  border-color: rgba(255, 255, 255, 0.36);
+}
+html[data-mode="dark"] .auth-input::placeholder {
+  color: #706E68;
+}
+html[data-mode="dark"] .auth-check input[type="checkbox"] {
+  accent-color: #F2F0EB;
+}
+html[data-mode="dark"] .auth-error {
+  color: #FCA5A5;
+  background: rgba(239, 68, 68, 0.10);
+  border-color: rgba(239, 68, 68, 0.28);
+}
+html[data-mode="dark"] .auth-signout-btn {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #C7C5BE !important;
+}
+html[data-mode="dark"] .auth-signout-btn:hover {
+  border-color: rgba(248, 113, 113, 0.42) !important;
+  color: #FCA5A5 !important;
+}
+
+/* Mobile bottom bar & dark-mode solid obsidian surface */
+html[data-mode="dark"] .tabbar {
+  background: #111214 !important;
+  border-top-color: rgba(255, 255, 255, 0.08) !important;
+}
+@media (max-width: 899px) {
+  .tabbar {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    transform: none !important;
+  }
+}
+
+/* webs-v26 visual polish: hide inactive password eye SVG + neutral luxury primary button on Auth */
+.auth-eye svg[hidden] {
+  display: none !important;
+}
+.auth-submit {
+  background: #141413 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #141413 !important;
+}
+.auth-submit:hover {
+  opacity: 0.92;
+}
+html[data-mode="dark"] .auth-submit {
+  background: #F2F0EB !important;
+  color: #111214 !important;
+  border-color: #F2F0EB !important;
+}
+
+
+/* webs-v26: loading screen extended to a calm 3.6s hold (globe -> dot -> Webs -> tagline -> emerald pulse breathe across the full hold) + same silky 0.6s GPU cross-fade */
+.loader.play .lg-outer { animation-duration: 1.35s; animation-delay: 0.08s; }
+.loader.play .lg-meridian { animation-duration: 1.2s; animation-delay: 0.75s; }
+.loader.play .lg-equator { animation-duration: 0.9s; animation-delay: 1.42s; }
+.loader.play .loader-dot { animation-duration: 0.6s; animation-delay: 1.88s; }
+.loader.play .loader-word { animation-delay: 1.72s; animation-duration: 0.82s; }
+.loader.play .loader-tagline { animation-delay: 2.1s; animation-duration: 0.82s; }
+.loader.play .loader-pulse-ring { animation-delay: 2.1s; animation-duration: 1.5s; }
+.loader.play .loader-halo { animation: loader-halo-pulse 3.6s ease-in-out 2.4s infinite; }
