@@ -40,12 +40,6 @@
       careName: 'Paused',
       careDesc: 'Care Plan Paused · Direct Support is available once the plan is active again.',
       invoicePlan: 'Care Plan Paused',
-      leads: '29',
-      visits: '1,290',
-      uptime: '99.9%',
-      growth: '+14.2%',
-      wa: '21',
-      calls: '8',
       previewTitle: 'Services showcase photo swap',
       updates: [
         { title: 'SSL & edge CDN verified', sub: 'Automated weekly speed audit passed (98/100)', date: 'Today' },
@@ -56,7 +50,7 @@
     awtar: {
       greeting: 'Hello Amir',
       status: 'All systems running smoothly',
-      domain: 'awtarmusic.com',
+      domain: 'awtarmusic.ae',
       editPages: [
         { label: 'Home', url: 'https://awtarmusic.ae/' },
         { label: 'Instruments', url: 'https://awtarmusic.ae/instruments' },
@@ -75,15 +69,9 @@
       trialStart: '2026-12-18',
       trialEnd: '2026-12-25',
       careName: 'Add Up · <span class="num">AED 3,000</span>',
-      invoicePlan: 'Add Up · Existing Website Upgrade',
+      invoicePlan: 'Add Up · AED 3,000',
       invoiceAmount: 'AED 3,000',
       invoiceStatus: 'Active',
-      leads: '38',
-      visits: '1,840',
-      uptime: '99.9%',
-      growth: '+18.6%',
-      wa: '27',
-      calls: '11',
       previewTitle: 'Piano class fees & homepage banner',
       updates: [
         { title: 'Piano courses page preview ready', sub: 'Waiting for your one-tap approval in Edits', date: 'Today' },
@@ -109,12 +97,6 @@
       logo: './assets/gb-logo.png',
       invertOnLight: false,
       subscribed: true,
-      leads: '42',
-      visits: '1,840',
-      uptime: '99.98%',
-      growth: '+21.3%',
-      wa: '31',
-      calls: '11',
       previewTitle: 'Homepage refresh & portfolio update',
       careName: 'CEO Managed · Flagship',
       careDesc: 'Managed directly by you.',
@@ -144,12 +126,6 @@
       logo: './assets/black-diamond-logo.svg',
       invertOnLight: false,
       subscribed: true,
-      leads: '67',
-      visits: '3,130',
-      uptime: '99.9%',
-      growth: '+16.4%',
-      wa: '48',
-      calls: '19',
       previewTitle: 'Awtar & Black Diamond staging queue',
       updates: [
         { title: 'Awtar Music Institute approved', sub: 'Client approved · ready for your GO', date: 'Today' },
@@ -318,6 +294,279 @@
     return src;
   }
 
+
+  // ===================== webs-v25: 100% real organic analytics + live HTTP/SSL =====================
+  // Verified snapshot (Google Search Console + live HTTP/SSL checks, 18 Dec 2026, 6:00 PM UTC+4).
+  // Used only if ./data/live-metrics.json cannot be loaded, so offline opens still show the same real data.
+  const LIVE_METRICS_SNAPSHOT = {"updatedAt":"2026-12-18T18:00:45+04:00","timezone":"Asia/Dubai (UTC+4)","source":{"searchConsole":"Google Search Console API via connected account, dataState=all","uptime":"curl from the production box, 3 samples per host, median TTFB","ssl":"openssl s_client"},"gscPropertiesFound":[{"siteUrl":"sc-domain:goldenballoon.ae","permissionLevel":"siteOwner"},{"siteUrl":"https://goldenballoon.ae/","permissionLevel":"siteOwner"}],"gscDateNote":"Search Console dates are Pacific Time. Data through 2026-12-16 is complete; metadata.firstIncompleteDate is 2026-12-17, so 17 and 18 Dec are partial and excluded from the 28-day comparison. Primary window = last 28 complete days (19 Nov-16 Dec 2026) vs previous 28 days (22 Oct-18 Nov 2026).","clients":{"awtarmusic":{"client":"Awtar","domainsChecked":["awtarmusic.com","awtarmusic.ae"],"gsc":{"connected":false,"note":"Neither awtarmusic.com nor awtarmusic.ae is a property in the connected Search Console account. No search numbers are reported."},"live":{"awtarmusic.com":{"url":"https://awtarmusic.com/","httpStatus":0,"finalUrl":null,"reachable":false,"ttfbMsMedian":null,"totalMsMedian":null,"samples":[{"exit":60,"status":0,"finalUrl":"https://awtarmusic.com/","ttfbMs":0,"totalMs":1021,"error":"curl: (60) SSL: no alternative certificate subject name matches target hostname 'awtarmusic.com'"},{"exit":60,"status":0,"finalUrl":"https://awtarmusic.com/","ttfbMs":0,"totalMs":650,"error":"curl: (60) SSL: no alternative certificate subject name matches target hostname 'awtarmusic.com'"},{"exit":60,"status":0,"finalUrl":"https://awtarmusic.com/","ttfbMs":0,"totalMs":707,"error":"curl: (60) SSL: no alternative certificate subject name matches target hostname 'awtarmusic.com'"}],"ssl":{"raw_ok":true,"notAfterGMT":"Feb 21 20:42:18 2027 GMT","notBeforeGMT":"Nov 23 20:42:19 2026 GMT","issuer":"C=US, O=Let's Encrypt, CN=YR2","subject":"CN=www.kof.uwm.mybluehost.me","san":["cpanel.tenece.com","kof.uwm.mybluehost.me","mail.kof.uwm.mybluehost.me","tenece.com","webdisk.tenece.com","www.kof.uwm.mybluehost.me","www.tenece.com"],"expiresAtUTC":"2027-02-21T20:42:18Z","expiresAtDubai":"2027-02-22T00:42:18+04:00","daysRemaining":65,"coversHostname":false},"sslValidForHost":false,"insecureCheck":[{"exit":0,"status":200,"finalUrl":"https://tenece.com/","ttfbMs":2878,"totalMs":3531,"error":null},{"exit":0,"status":200,"finalUrl":"https://tenece.com/","ttfbMs":2447,"totalMs":3142,"error":null},{"exit":0,"status":200,"finalUrl":"https://tenece.com/","ttfbMs":3241,"totalMs":4502,"error":null}],"note":"HTTPS certificate does not cover awtarmusic.com (served cert is for www.kof.uwm.mybluehost.me / tenece.com). With certificate checks ignored, https://awtarmusic.com/ returns 301 to https://tenece.com/. Port 80 returns an empty reply. Browsers will show a security warning. The live Awtar site that responds correctly is https://awtarmusic.ae/ (title: Music Lessons Arjan, Dubai | Awtar Music Training Institute)."},"awtarmusic.ae":{"url":"https://awtarmusic.ae/","httpStatus":200,"finalUrl":"https://awtarmusic.ae/","reachable":true,"ttfbMsMedian":184,"totalMsMedian":185,"samples":[{"exit":0,"status":200,"finalUrl":"https://awtarmusic.ae/","ttfbMs":192,"totalMs":192,"error":null},{"exit":0,"status":200,"finalUrl":"https://awtarmusic.ae/","ttfbMs":176,"totalMs":176,"error":null},{"exit":0,"status":200,"finalUrl":"https://awtarmusic.ae/","ttfbMs":184,"totalMs":185,"error":null}],"ssl":{"raw_ok":true,"notAfterGMT":"Feb 15 20:04:24 2027 GMT","notBeforeGMT":"Dec 17 21:04:25 2026 GMT","issuer":"C=US, O=Google Trust Services, CN=WE1","subject":"CN=awtarmusic.ae","san":["awtarmusic.ae"],"expiresAtUTC":"2027-02-15T20:04:24Z","expiresAtDubai":"2027-02-16T00:04:24+04:00","daysRemaining":59,"coversHostname":true},"sslValidForHost":true}}},"blackdiamond":{"client":"Black Diamond","domainsChecked":["blackdiamond.ae"],"gsc":{"connected":false,"note":"blackdiamond.ae is not a property in the connected Search Console account. No search numbers are reported."},"live":{"blackdiamond.ae":{"url":"https://blackdiamond.ae/","httpStatus":200,"finalUrl":"https://blackdiamond.ae/","reachable":true,"ttfbMsMedian":1590,"totalMsMedian":2053,"samples":[{"exit":0,"status":200,"finalUrl":"https://blackdiamond.ae/","ttfbMs":2125,"totalMs":2865,"error":null},{"exit":0,"status":200,"finalUrl":"https://blackdiamond.ae/","ttfbMs":1590,"totalMs":2053,"error":null},{"exit":0,"status":200,"finalUrl":"https://blackdiamond.ae/","ttfbMs":1089,"totalMs":1497,"error":null}],"ssl":{"raw_ok":true,"notAfterGMT":"Jan 31 12:56:16 2027 GMT","notBeforeGMT":"Nov  2 12:56:17 2026 GMT","issuer":"C=US, O=Let's Encrypt, CN=YE2","subject":"CN=ww5.bizonline.ae","san":["alfahidi.ae","antconsulting.ae","blackdiamond.ae","carrentaluae.ae","consegna.ae","cspabudhabi.ae","dralraeesilegal.com","khas.sch.ae","mabeaat.ae","milescafe.ae","musharifprinting.com","taweelahro.com","unified-home.bizonline.ae","ww5.bizonline.ae","www.alfahidi.ae","www.blackdiamond.ae","www.carrentaluae.ae","www.consegna.ae","www.cspabudhabi.ae","www.dralraeesilegal.com","www.khas.sch.ae","www.mabeaat.ae","www.milescafe.ae","www.taweelahro.com","www.zoneparking.ae","zoneparking.ae"],"expiresAtUTC":"2027-01-31T12:56:16Z","expiresAtDubai":"2027-01-31T16:56:16+04:00","daysRemaining":43,"coversHostname":true},"sslValidForHost":true}}},"goldenballoon":{"client":"Golden Balloon","domainsChecked":["goldenballoon.ae"],"gsc":{"connected":true,"primaryProperty":"sc-domain:goldenballoon.ae","alsoPresent":"https://goldenballoon.ae/","last28Days":{"startDate":"2026-11-19","endDate":"2026-12-16","clicks":101,"impressions":4739,"ctr":0.021313,"position":18.69},"previous28DaysDomainProperty":{"startDate":"2026-10-22","endDate":"2026-11-18","clicks":61,"impressions":1255,"ctr":0.048606,"position":18.38},"previous28DaysUrlPrefixProperty":{"startDate":"2026-10-22","endDate":"2026-11-18","clicks":42,"impressions":1245,"ctr":0.033735,"position":18.51},"changeVsPrevious28Days":{"basis":"sc-domain:goldenballoon.ae","clicksPct":65.6,"impressionsPct":277.6,"ctrPct":-56.2,"positionChange":0.31},"changeVsPrevious28DaysUrlPrefixNote":{"basis":"https://goldenballoon.ae/ previous period had 42 clicks (domain property previous period had 61). Current period is identical (101 clicks, 4739 impressions) on both properties.","clicksPctIfUrlPrefixPrevious":140.5},"includingPartialRecentDays":{"last28CalendarDays":{"startDate":"2026-11-21","endDate":"2026-12-18","clicks":87,"impressions":5007,"ctr":0.017376,"position":18.1,"includesIncomplete":true},"previous28CalendarDays":{"startDate":"2026-10-24","endDate":"2026-11-20","clicks":77,"impressions":1437}},"dailySeriesComplete28":[{"date":"2026-11-19","clicks":6,"impressions":71,"ctr":0.084507,"position":27.3},{"date":"2026-11-20","clicks":10,"impressions":111,"ctr":0.09009,"position":25.1},{"date":"2026-11-21","clicks":6,"impressions":70,"ctr":0.085714,"position":19.39},{"date":"2026-11-22","clicks":6,"impressions":57,"ctr":0.105263,"position":23.35},{"date":"2026-11-23","clicks":4,"impressions":111,"ctr":0.036036,"position":17.09},{"date":"2026-11-24","clicks":5,"impressions":132,"ctr":0.037879,"position":21.18},{"date":"2026-11-25","clicks":4,"impressions":97,"ctr":0.041237,"position":19.05},{"date":"2026-11-26","clicks":7,"impressions":150,"ctr":0.046667,"position":17.86},{"date":"2026-11-27","clicks":0,"impressions":100,"ctr":0,"position":22.98},{"date":"2026-11-28","clicks":2,"impressions":87,"ctr":0.022989,"position":18.9},{"date":"2026-11-29","clicks":5,"impressions":117,"ctr":0.042735,"position":18.07},{"date":"2026-11-30","clicks":2,"impressions":132,"ctr":0.015152,"position":19.1},{"date":"2026-12-01","clicks":6,"impressions":142,"ctr":0.042254,"position":21.73},{"date":"2026-12-02","clicks":7,"impressions":122,"ctr":0.057377,"position":20.08},{"date":"2026-12-03","clicks":2,"impressions":178,"ctr":0.011236,"position":23.97},{"date":"2026-12-04","clicks":2,"impressions":188,"ctr":0.010638,"position":19.9},{"date":"2026-12-05","clicks":2,"impressions":181,"ctr":0.01105,"position":21.77},{"date":"2026-12-06","clicks":0,"impressions":143,"ctr":0,"position":21.83},{"date":"2026-12-07","clicks":1,"impressions":170,"ctr":0.005882,"position":14.9},{"date":"2026-12-08","clicks":4,"impressions":164,"ctr":0.02439,"position":16.49},{"date":"2026-12-09","clicks":2,"impressions":139,"ctr":0.014388,"position":14.58},{"date":"2026-12-10","clicks":2,"impressions":229,"ctr":0.008734,"position":21.45},{"date":"2026-12-11","clicks":2,"impressions":249,"ctr":0.008032,"position":17.61},{"date":"2026-12-12","clicks":1,"impressions":238,"ctr":0.004202,"position":20.39},{"date":"2026-12-13","clicks":2,"impressions":276,"ctr":0.007246,"position":17.39},{"date":"2026-12-14","clicks":5,"impressions":298,"ctr":0.016779,"position":16.2},{"date":"2026-12-15","clicks":4,"impressions":294,"ctr":0.013605,"position":13.57},{"date":"2026-12-16","clicks":2,"impressions":493,"ctr":0.004057,"position":15.64}],"dailySeriesAllAvailable":[{"date":"2026-10-24","clicks":2,"impressions":24,"ctr":0.083333,"position":4.33},{"date":"2026-10-25","clicks":1,"impressions":11,"ctr":0.090909,"position":29.73},{"date":"2026-10-26","clicks":0,"impressions":26,"ctr":0,"position":12},{"date":"2026-10-27","clicks":0,"impressions":35,"ctr":0,"position":17.74},{"date":"2026-10-28","clicks":0,"impressions":48,"ctr":0,"position":13.31},{"date":"2026-10-29","clicks":3,"impressions":42,"ctr":0.071429,"position":20.55},{"date":"2026-10-30","clicks":6,"impressions":46,"ctr":0.130435,"position":20.28},{"date":"2026-10-31","clicks":6,"impressions":51,"ctr":0.117647,"position":16.08},{"date":"2026-11-01","clicks":1,"impressions":52,"ctr":0.019231,"position":18.96},{"date":"2026-11-02","clicks":0,"impressions":32,"ctr":0,"position":10.94},{"date":"2026-11-03","clicks":0,"impressions":52,"ctr":0,"position":22.19},{"date":"2026-11-04","clicks":1,"impressions":62,"ctr":0.016129,"position":13.45},{"date":"2026-11-05","clicks":1,"impressions":47,"ctr":0.021277,"position":11.21},{"date":"2026-11-06","clicks":3,"impressions":31,"ctr":0.096774,"position":38.19},{"date":"2026-11-07","clicks":3,"impressions":44,"ctr":0.068182,"position":23.02},{"date":"2026-11-08","clicks":11,"impressions":47,"ctr":0.234043,"position":14.23},{"date":"2026-11-09","clicks":5,"impressions":54,"ctr":0.092593,"position":16.33},{"date":"2026-11-10","clicks":1,"impressions":47,"ctr":0.021277,"position":16.87},{"date":"2026-11-11","clicks":6,"impressions":33,"ctr":0.181818,"position":16.21},{"date":"2026-11-12","clicks":2,"impressions":61,"ctr":0.032787,"position":19.64},{"date":"2026-11-13","clicks":0,"impressions":62,"ctr":0,"position":30},{"date":"2026-11-14","clicks":4,"impressions":58,"ctr":0.068966,"position":20.4},{"date":"2026-11-15","clicks":1,"impressions":61,"ctr":0.016393,"position":20.43},{"date":"2026-11-16","clicks":0,"impressions":87,"ctr":0,"position":16.76},{"date":"2026-11-17","clicks":1,"impressions":73,"ctr":0.013699,"position":18.6},{"date":"2026-11-18","clicks":3,"impressions":69,"ctr":0.043478,"position":17.58},{"date":"2026-11-19","clicks":6,"impressions":71,"ctr":0.084507,"position":27.3},{"date":"2026-11-20","clicks":10,"impressions":111,"ctr":0.09009,"position":25.1},{"date":"2026-11-21","clicks":6,"impressions":70,"ctr":0.085714,"position":19.39},{"date":"2026-11-22","clicks":6,"impressions":57,"ctr":0.105263,"position":23.35},{"date":"2026-11-23","clicks":4,"impressions":111,"ctr":0.036036,"position":17.09},{"date":"2026-11-24","clicks":5,"impressions":132,"ctr":0.037879,"position":21.18},{"date":"2026-11-25","clicks":4,"impressions":97,"ctr":0.041237,"position":19.05},{"date":"2026-11-26","clicks":7,"impressions":150,"ctr":0.046667,"position":17.86},{"date":"2026-11-27","clicks":0,"impressions":100,"ctr":0,"position":22.98},{"date":"2026-11-28","clicks":2,"impressions":87,"ctr":0.022989,"position":18.9},{"date":"2026-11-29","clicks":5,"impressions":117,"ctr":0.042735,"position":18.07},{"date":"2026-11-30","clicks":2,"impressions":132,"ctr":0.015152,"position":19.1},{"date":"2026-12-01","clicks":6,"impressions":142,"ctr":0.042254,"position":21.73},{"date":"2026-12-02","clicks":7,"impressions":122,"ctr":0.057377,"position":20.08},{"date":"2026-12-03","clicks":2,"impressions":178,"ctr":0.011236,"position":23.97},{"date":"2026-12-04","clicks":2,"impressions":188,"ctr":0.010638,"position":19.9},{"date":"2026-12-05","clicks":2,"impressions":181,"ctr":0.01105,"position":21.77},{"date":"2026-12-06","clicks":0,"impressions":143,"ctr":0,"position":21.83},{"date":"2026-12-07","clicks":1,"impressions":170,"ctr":0.005882,"position":14.9},{"date":"2026-12-08","clicks":4,"impressions":164,"ctr":0.02439,"position":16.49},{"date":"2026-12-09","clicks":2,"impressions":139,"ctr":0.014388,"position":14.58},{"date":"2026-12-10","clicks":2,"impressions":229,"ctr":0.008734,"position":21.45},{"date":"2026-12-11","clicks":2,"impressions":249,"ctr":0.008032,"position":17.61},{"date":"2026-12-12","clicks":1,"impressions":238,"ctr":0.004202,"position":20.39},{"date":"2026-12-13","clicks":2,"impressions":276,"ctr":0.007246,"position":17.39},{"date":"2026-12-14","clicks":5,"impressions":298,"ctr":0.016779,"position":16.2},{"date":"2026-12-15","clicks":4,"impressions":294,"ctr":0.013605,"position":13.57},{"date":"2026-12-16","clicks":2,"impressions":493,"ctr":0.004057,"position":15.64},{"date":"2026-12-17","clicks":2,"impressions":435,"ctr":0.004598,"position":14.67},{"date":"2026-12-18","clicks":0,"impressions":15,"ctr":0,"position":27.07}],"topQueriesByClicks":[{"query":"golden balloon","clicks":4,"impressions":24,"ctr":0.166667,"position":11.75},{"query":"advertising balloon near me","clicks":1,"impressions":2,"ctr":0.5,"position":1.5},{"query":"event booths","clicks":1,"impressions":2,"ctr":0.5,"position":2.5},{"query":"golden ballon","clicks":1,"impressions":5,"ctr":0.2,"position":3.4},{"query":"promotion kiosk","clicks":1,"impressions":1,"ctr":1,"position":2}],"sitemap":{"path":"https://goldenballoon.ae/sitemap.xml","submittedUrls":25,"indexedReported":0,"warnings":0,"errors":0,"lastDownloaded":"2026-12-17T16:28:33+04:00"}},"live":{"goldenballoon.ae":{"url":"https://goldenballoon.ae/","httpStatus":200,"finalUrl":"https://goldenballoon.ae/","reachable":true,"ttfbMsMedian":879,"totalMsMedian":1193,"samples":[{"exit":0,"status":200,"finalUrl":"https://goldenballoon.ae/","ttfbMs":879,"totalMs":1193,"error":null},{"exit":0,"status":200,"finalUrl":"https://goldenballoon.ae/","ttfbMs":354,"totalMs":411,"error":null},{"exit":0,"status":200,"finalUrl":"https://goldenballoon.ae/","ttfbMs":1064,"totalMs":1381,"error":null}],"ssl":{"raw_ok":true,"notAfterGMT":"Mar  8 11:23:49 2027 GMT","notBeforeGMT":"Dec  8 11:23:50 2026 GMT","issuer":"C=US, O=Let's Encrypt, CN=YE1","subject":"CN=goldenballoon.ae","san":["goldenballoon.ae","www.goldenballoon.ae"],"expiresAtUTC":"2027-03-08T11:23:49Z","expiresAtDubai":"2027-03-08T15:23:49+04:00","daysRemaining":79,"coversHostname":true},"sslValidForHost":true}}}},"notInSearchConsole":["awtarmusic.com","awtarmusic.ae","blackdiamond.ae"]};
+  let LIVE_METRICS = LIVE_METRICS_SNAPSHOT;
+  let LIVE_METRICS_SOURCE = 'snapshot';
+  const METRICS_KEY = { awtar: 'awtarmusic', bd: 'blackdiamond', gb: 'goldenballoon', ceo: 'blackdiamond' };
+  const METRICS_HOST = { awtar: 'awtarmusic.ae', bd: 'blackdiamond.ae', gb: 'goldenballoon.ae', ceo: 'blackdiamond.ae' };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function fmtDubai(iso) {
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    const t = new Date(d.getTime() + 4 * 3600 * 1000); // Asia/Dubai = UTC+4
+    let h = t.getUTCHours();
+    const ap = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    return t.getUTCDate() + ' ' + MONTHS[t.getUTCMonth()] + ' ' + t.getUTCFullYear() + ', ' + h + ':' + String(t.getUTCMinutes()).padStart(2, '0') + ' ' + ap + ' UTC+4';
+  }
+  function fmtShortDate(iso) {
+    const d = new Date(iso.length === 10 ? iso + 'T00:00:00Z' : iso);
+    if (iso.length === 10) return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()];
+    const t = new Date(d.getTime() + 4 * 3600 * 1000);
+    return t.getUTCDate() + ' ' + MONTHS[t.getUTCMonth()];
+  }
+  function fmtDayYear(iso) {
+    const t = new Date(new Date(iso).getTime() + 4 * 3600 * 1000);
+    return t.getUTCDate() + ' ' + MONTHS[t.getUTCMonth()] + ' ' + t.getUTCFullYear();
+  }
+  function num(n) { return Number(n).toLocaleString('en-US'); }
+  function pct(n) { return (n > 0 ? '+' : '') + Number(n).toFixed(1) + '%'; }
+
+  function metricsFor(key) {
+    const mk = METRICS_KEY[key] || 'blackdiamond';
+    const c = (LIVE_METRICS && LIVE_METRICS.clients && LIVE_METRICS.clients[mk]) || {};
+    const host = METRICS_HOST[key] || 'blackdiamond.ae';
+    const live = (c.live && c.live[host]) || null;
+    return { gsc: c.gsc || { connected: false }, live: live, host: host, all: c.live || {} };
+  }
+
+  function drawRealChart(series) {
+    const line = $('chart-line'), area = $('chart-area'), dot = $('chart-dot');
+    if (!line || !area) return;
+    const W = 320, base = 80, top = 10;
+    let pts = [];
+    if (series && series.length) {
+      const max = Math.max.apply(null, series.map((d) => d.impressions)) || 1;
+      pts = series.map((d, i) => [series.length === 1 ? W : (i / (series.length - 1)) * W, base - (d.impressions / max) * (base - top)]);
+    } else {
+      pts = [[0, base], [W, base]]; // honest flat 0 baseline: Search Console not connected
+    }
+    const path = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+    line.setAttribute('d', path);
+    area.setAttribute('d', path + ' L' + W + ' 88 L0 88 Z');
+    if (dot) dot.dataset.y = pts[pts.length - 1][1].toFixed(1);
+  }
+
+  function renderRealMetrics(key) {
+    const m = metricsFor(key);
+    const g = m.gsc, live = m.live;
+    const connected = !!g.connected && !!g.last28Days;
+    const stamp = fmtDubai(LIVE_METRICS.updatedAt);
+
+    // Hero domain + live badge
+    $('home-domain').textContent = m.host;
+    const badge = $('home-live-badge');
+    if (badge) {
+      if (live && live.reachable && live.httpStatus === 200) { badge.textContent = 'HTTP 200 · Live'; badge.classList.add('ok'); badge.classList.remove('warn'); }
+      else if (live) { badge.textContent = live.httpStatus ? 'HTTP ' + live.httpStatus : 'Not reachable'; badge.classList.remove('ok'); badge.classList.add('warn'); }
+      else badge.textContent = 'Status not checked';
+    }
+
+    // Traffic label + growth
+    const tl = $('home-traffic-label'), gr = $('home-growth');
+    if (connected) {
+      tl.innerHTML = 'Organic impressions · <span class="num">28</span> days · <span class="num">' + esc(fmtShortDate(g.last28Days.startDate)) + ' – ' + esc(fmtShortDate(g.last28Days.endDate)) + '</span>';
+      const ch = g.changeVsPrevious28Days || {};
+      gr.textContent = typeof ch.impressionsPct === 'number' ? pct(ch.impressionsPct) : '—';
+      gr.style.color = (ch.impressionsPct || 0) >= 0 ? 'var(--ok)' : 'var(--warn)';
+      gr.title = 'Impressions vs previous 28 days';
+    } else {
+      tl.textContent = 'Organic search · Google Search Console';
+      gr.textContent = 'Search Console not connected yet';
+      gr.style.color = 'var(--text-3)';
+      gr.style.fontSize = '12px';
+    }
+    if (connected) gr.style.fontSize = '14px';
+
+    // Chart
+    drawRealChart(connected ? g.dailySeriesComplete28 : null);
+    const cap = $('chart-caption');
+    if (cap) {
+      cap.textContent = connected
+        ? 'Daily impressions from Google Search Console · clicks ' + num(g.last28Days.clicks) + ' (' + pct((g.changeVsPrevious28Days || {}).clicksPct || 0) + ' vs previous 28 days)'
+        : 'Connect Google Search Console to stream daily organic visits';
+      cap.hidden = false;
+    }
+
+    // Metric cells
+    $('m-leads').textContent = connected ? num(g.last28Days.clicks) : '0';
+    $('m-visits').textContent = connected ? num(g.last28Days.impressions) : '0';
+    $('m-uptime').textContent = live && live.ttfbMsMedian != null ? num(live.ttfbMsMedian) + ' ms' : '—';
+    if ($('m-leads-lbl')) $('m-leads-lbl').textContent = connected ? 'Organic clicks · 28 days' : 'Organic clicks · not connected';
+    if ($('m-visits-lbl')) $('m-visits-lbl').textContent = connected ? 'Impressions · 28 days' : 'Impressions · not connected';
+    if ($('m-uptime-lbl')) $('m-uptime-lbl').textContent = 'Server response';
+
+    // Live strip: HTTP, speed, SSL
+    const strip = $('live-strip');
+    if (strip) {
+      let html = '';
+      if (live) {
+        const ssl = live.ssl || {};
+        html += '<span class="live-chip"><span class="live-chip-dot"></span>' + esc(m.host) + ' · HTTP ' + esc(live.httpStatus) + (live.reachable ? ' · Live' : '') + '</span>';
+        if (live.ttfbMsMedian != null) html += '<span class="live-chip">Response <span class="num">' + num(live.ttfbMsMedian) + ' ms</span></span>';
+        if (ssl.expiresAtDubai) html += '<span class="live-chip">SSL valid until <span class="num">' + esc(fmtDayYear(ssl.expiresAtDubai)) + '</span>' + (ssl.daysRemaining != null ? ' · <span class="num">' + ssl.daysRemaining + ' days left</span>' : '') + '</span>';
+      }
+      if (key === 'awtar' && m.all['awtarmusic.com'] && m.all['awtarmusic.com'].sslValidForHost === false) {
+        html += '<span class="live-chip warn">awtarmusic.com · SSL certificate mismatch, redirects to another site</span>';
+      }
+      strip.innerHTML = html;
+    }
+
+    // Verified summary (replaces Monthly Win Summary fake rows)
+    const wp = $('win-period');
+    if (wp) wp.innerHTML = connected ? '<span class="num">' + esc(fmtShortDate(g.last28Days.startDate)) + ' – ' + esc(fmtShortDate(g.last28Days.endDate)) + '</span>' : 'Verified <span class="num">' + esc(fmtShortDate(LIVE_METRICS.updatedAt)) + '</span>';
+    const rows = $('win-rows');
+    if (rows) {
+      const r = [];
+      if (connected) {
+        const ch = g.changeVsPrevious28Days || {};
+        r.push(['Organic clicks · 28 days', num(g.last28Days.clicks) + ' <span class="win-delta">(' + pct(ch.clicksPct) + ')</span>']);
+        r.push(['Search impressions · 28 days', num(g.last28Days.impressions) + ' <span class="win-delta">(' + pct(ch.impressionsPct) + ')</span>']);
+        r.push(['Previous 28 days', num(g.previous28DaysDomainProperty.clicks) + ' clicks · ' + num(g.previous28DaysDomainProperty.impressions) + ' impressions']);
+        r.push(['Average Google position', Number(g.last28Days.position).toFixed(1)]);
+      } else {
+        r.push(['Organic clicks · 28 days', '0']);
+        r.push(['Search impressions · 28 days', '0']);
+        r.push(['Google Search Console', '<span class="win-note">Not connected yet</span>']);
+      }
+      if (live) {
+        r.push(['Live status', live.reachable ? 'HTTP ' + live.httpStatus + ' · Live' : 'Not reachable over HTTPS']);
+        if (live.ttfbMsMedian != null) r.push(['Server response time', num(live.ttfbMsMedian) + ' ms']);
+        if (live.ssl && live.ssl.expiresAtDubai) r.push(['SSL certificate', 'Valid until ' + fmtDayYear(live.ssl.expiresAtDubai) + (live.ssl.daysRemaining != null ? '<br><span class="win-note">' + live.ssl.daysRemaining + ' days left</span>' : '')]);
+      }
+      r.push(['Last verified check', stamp]);
+      rows.innerHTML = r.map((x) => '<div class="kv-row"><span class="kv-key">' + esc(x[0]) + '</span><span class="num kv-val">' + x[1] + '</span></div>').join('');
+    }
+    // Vault: real SSL + live status (replaces unverified renewal/backup text)
+    $('vault-domain').textContent = m.host;
+    if ($('vault-ssl-status')) {
+      const ok = live && live.sslValidForHost && live.ssl && live.ssl.daysRemaining > 0;
+      $('vault-ssl-status').textContent = live ? (ok ? 'Valid · HTTPS secured' : 'Needs attention') : '—';
+      $('vault-ssl-status').style.color = ok ? 'var(--ok)' : 'var(--warn)';
+    }
+    if ($('vault-ssl-expiry')) $('vault-ssl-expiry').textContent = live && live.ssl && live.ssl.expiresAtDubai ? fmtDayYear(live.ssl.expiresAtDubai) + (live.ssl.daysRemaining != null ? ' · ' + live.ssl.daysRemaining + ' days left' : '') : '—';
+    if ($('vault-live-status')) $('vault-live-status').textContent = live ? ('HTTP ' + live.httpStatus + (live.reachable ? ' · Live' : ' · Not reachable') + (live.ttfbMsMedian != null ? ' · ' + num(live.ttfbMsMedian) + ' ms' : '')) : '—';
+    if ($('vault-live-check')) $('vault-live-check').textContent = stamp;
+    if ($('ceo-live-summary')) {
+      const parts = ['awtar', 'bd', 'gb'].map((k) => { const mm = metricsFor(k); return mm.host + ' ' + (mm.live ? 'HTTP ' + mm.live.httpStatus + (mm.live.reachable ? ' live' : ' not reachable') : 'not checked'); });
+      $('ceo-live-summary').textContent = 'Live check ' + stamp + ' · ' + parts.join(' · ');
+    }
+
+    const head = document.querySelector('.home-win .section-heading');
+    if (head) head.textContent = 'Verified Site Summary';
+
+    // Recent updates (Home)
+    const hu = $('home-updates');
+    if (hu) {
+      hu.innerHTML = realUpdates(key).slice(0, 4).map((u) =>
+        '<div class="timeline-item">' +
+          '<div><div class="timeline-title">' + esc(u.title) + '</div><div class="timeline-sub">' + esc(u.sub) + '</div></div>' +
+          '<span class="num timeline-date">' + esc(u.time) + '</span>' +
+        '</div>'
+      ).join('');
+    }
+  }
+
+  function localEvents(key) {
+    const out = [];
+    const ck = key === 'ceo' ? null : key;
+    const keys = ck ? [ck] : ['awtar', 'bd', 'gb'];
+    const names = { awtar: 'Awtar', bd: 'Black Diamond', gb: 'Golden Balloon' };
+    keys.forEach((k) => {
+      try {
+        (JSON.parse(localStorage.getItem('webs_signed_agreements_' + k) || '[]') || []).forEach((a) => {
+          const at = a.signedAt || a.at || a.timestamp || a.date;
+          out.push({ title: 'Agreement signed' + (ck ? '' : ' · ' + names[k]), sub: (a.id || a.agreementId || 'Webs agreement') + ' saved on this device', time: at ? fmtShortDate(at) : '', sort: at ? new Date(at).getTime() : 0, kind: 'ok' });
+        });
+      } catch (e) {}
+      try {
+        (JSON.parse(localStorage.getItem('webs_ip_agreements_' + k) || '[]') || []).forEach((a) => {
+          const at = a.acceptedAt || a.at || a.timestamp;
+          out.push({ title: 'Preview & IP terms accepted' + (ck ? '' : ' · ' + names[k]), sub: 'Recorded on this device', time: at ? fmtShortDate(at) : '', sort: at ? new Date(at).getTime() : 0, kind: 'info' });
+        });
+      } catch (e) {}
+    });
+    return out.sort((a, b) => b.sort - a.sort);
+  }
+
+  function realUpdates(key) {
+    const m = metricsFor(key);
+    const g = m.gsc, live = m.live;
+    const stamp = fmtDubai(LIVE_METRICS.updatedAt);
+    const short = fmtShortDate(LIVE_METRICS.updatedAt);
+    const items = [];
+    if (live) {
+      const ssl = live.ssl || {};
+      items.push({
+        title: 'Live HTTP & SSL check verified — ' + stamp,
+        sub: m.host + ' · HTTP ' + live.httpStatus + (live.reachable ? ' · Live' : ' · Not reachable') + (live.ttfbMsMedian != null ? ' · ' + num(live.ttfbMsMedian) + ' ms response' : '') + (ssl.expiresAtDubai ? ' · SSL valid until ' + fmtDayYear(ssl.expiresAtDubai) : ''),
+        time: short, kind: live.reachable ? 'ok' : 'info'
+      });
+    }
+    if (g.connected && g.last28Days) {
+      const ch = g.changeVsPrevious28Days || {};
+      items.push({
+        title: 'Google Search Console synced',
+        sub: num(g.last28Days.clicks) + ' organic clicks (' + pct(ch.clicksPct) + ') · ' + num(g.last28Days.impressions) + ' impressions (' + pct(ch.impressionsPct) + ') · ' + fmtShortDate(g.last28Days.startDate) + ' – ' + fmtShortDate(g.last28Days.endDate) + ', complete days',
+        time: short, kind: 'ok'
+      });
+      if (g.sitemap && g.sitemap.lastDownloaded) {
+        items.push({ title: 'Sitemap read by Google', sub: 'goldenballoon.ae/sitemap.xml · ' + g.sitemap.submittedUrls + ' URLs submitted · ' + g.sitemap.errors + ' errors', time: fmtShortDate(g.sitemap.lastDownloaded), kind: 'info' });
+      }
+    } else {
+      items.push({ title: 'Google Search Console not connected yet', sub: m.host + ' · organic clicks and impressions will appear here once connected (shown as 0 until then)', time: short, kind: 'info' });
+    }
+    if (key === 'awtar') {
+      const ts = getTrialState(CLIENTS.awtar);
+      items.push({ title: 'Add Up · AED 3,000 plan active', sub: ts ? '7-Day Complimentary Care Trial · ' + ts.label : '7-Day Complimentary Care Trial · Ends 25 Dec 2026', time: '18 Dec', kind: 'info' });
+      const com = m.all['awtarmusic.com'];
+      if (com && com.sslValidForHost === false) items.push({ title: 'awtarmusic.com needs attention', sub: 'Its SSL certificate does not match awtarmusic.com and it redirects to another site · awtarmusic.ae is live', time: short, kind: 'info' });
+    }
+    if (key === 'bd') items.push({ title: 'Care Plan Paused', sub: 'Direct Support is available once the plan is active again', time: '', kind: 'info' });
+    return localEvents(key).concat(items);
+  }
+
+  function loadLiveMetrics() {
+    if (!window.fetch) return;
+    fetch('./data/live-metrics.json?v=25', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
+      .then((d) => {
+        if (d && d.clients && d.updatedAt) {
+          LIVE_METRICS = d;
+          LIVE_METRICS_SOURCE = 'file';
+          renderRealMetrics(currentClient);
+          const feed = $('updates-feed');
+          if (feed && $('sheet-updates') && $('sheet-updates').classList.contains('open')) refreshUpdatesFeed();
+        }
+      })
+      .catch(() => { LIVE_METRICS_SOURCE = 'snapshot'; });
+  }
+
+  // Current Plan badge: placed dynamically on each client's actual active plan (never hardcoded).
+  const CURRENT_PLAN = { awtar: 'addup', gb: 'titanium', bd: null, ceo: null };
+  function renderCurrentPlanBadge(key) {
+    document.querySelectorAll('#screen-packages .pkg-card[data-open-sheet]').forEach((card) => {
+      const row = card.querySelector('.pkg-row');
+      if (!row) return;
+      if (card.dataset.origBadgeDone !== '1') {
+        const b = row.querySelector('.badge:not(.current-plan-badge)');
+        card.dataset.origBadge = b ? b.outerHTML : '';
+        card.dataset.origBadgeDone = '1';
+      }
+      row.querySelectorAll('.badge').forEach((b) => b.remove());
+      if (CURRENT_PLAN[key] === card.dataset.openSheet) {
+        row.insertAdjacentHTML('beforeend', '<span class="badge current-plan-badge">Current Plan</span>');
+      } else if (card.dataset.origBadge) {
+        row.insertAdjacentHTML('beforeend', card.dataset.origBadge);
+      }
+    });
+  }
+
   function applyClient(key) {
     if (!CLIENTS[key]) key = 'awtar';
     currentClient = key;
@@ -383,18 +632,11 @@
     if (typeof updateUpdatesDot === 'function') updateUpdatesDot();
     if (typeof renderBillingArchive === 'function') renderBillingArchive();
 
-    $('home-domain').textContent = c.domain;
-    $('home-growth').textContent = c.growth;
-    $('m-leads').textContent = c.leads;
-    $('m-visits').textContent = c.visits;
-    $('m-uptime').textContent = c.uptime;
+    renderRealMetrics(key);
+    renderCurrentPlanBadge(key);
     $('edits-domain-sub').textContent = c.domain;
     renderEditPages(c);
     if ($('preview-title')) $('preview-title').textContent = c.previewTitle;
-    $('win-wa').textContent = c.wa;
-    $('win-calls').textContent = c.calls;
-    $('win-visits').textContent = c.visits;
-    $('vault-domain').textContent = c.domain;
     $('vault-email').textContent = c.email;
     passVisible = false;
     $('vault-pass').textContent = '••••••••••••';
@@ -405,13 +647,6 @@
     $('vault-tab-label').textContent = key === 'ceo' ? 'CEO GO' : 'Vault';
     document.querySelectorAll('.topnav-vault-label').forEach((el) => { el.textContent = key === 'ceo' ? 'CEO GO' : 'Vault'; });
     renderSupport();
-
-    $('home-updates').innerHTML = c.updates.map((u) =>
-      '<div class="timeline-item">' +
-        '<div><div class="timeline-title">' + u.title + '</div><div class="timeline-sub">' + u.sub + '</div></div>' +
-        '<span class="num timeline-date">' + u.date + '</span>' +
-      '</div>'
-    ).join('');
 
     document.querySelectorAll('[data-set-client]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.setClient === key);
@@ -1392,7 +1627,8 @@ function avatarSvg(id) {
       if (!w || !d) return;
       const s = w.querySelector('svg');
       d.style.left = s.clientWidth + 'px';
-      d.style.top = (12 / 88 * s.clientHeight) + 'px';
+      const yv = parseFloat(d.dataset.y || '80');
+      d.style.top = (yv / 88 * s.clientHeight) + 'px';
     }
     function finish() {
       cancelAnimationFrame(raf);
@@ -2017,27 +2253,10 @@ function avatarSvg(id) {
   };
 
   function getClientUpdatesFeed(key) {
-    const c = CLIENTS[key] || CLIENTS.awtar;
-    const base = (c.updates || []).map((u) => ({ title: u.title, sub: u.sub, time: u.date, kind: 'ok' }));
-    const extra = key === 'awtar' ? [
-      { title: 'Add Up · AED 3,000 plan active', sub: '7-Day Complimentary Care Trial active (Dec 18 – Dec 25, 2026)', time: 'Today', kind: 'info' },
-      { title: 'Automated daily backup completed', sub: 'Full snapshot verified & encrypted in Ownership Vault', time: '04:00 AM', kind: 'ok' }
-    ] : [
-      { title: 'Automated daily backup completed', sub: 'Full snapshot verified & encrypted in Ownership Vault', time: '04:00 AM', kind: 'ok' },
-      { title: 'SSL & security scan passed', sub: 'HTTPS certificate valid · 0 vulnerabilities detected', time: 'Yesterday', kind: 'info' }
-    ];
-    return extra.concat(base);
+    return realUpdates(key);
   }
 
-  function updateUpdatesDot() {
-    const dot = $('updates-dot');
-    if (!dot) return;
-    let seen = false;
-    try { seen = localStorage.getItem('webs_updates_read_' + currentClient) === 'v22'; } catch (e) {}
-    dot.hidden = seen;
-  }
-
-  function openUpdatesDrawer() {
+  function refreshUpdatesFeed() {
     const feed = $('updates-feed');
     const cad = $('updates-cadence');
     if (cad) cad.textContent = UPDATES_CADENCE[currentClient] || UPDATES_CADENCE.awtar;
@@ -2051,6 +2270,18 @@ function avatarSvg(id) {
         '</div>'
       ).join('');
     }
+  }
+
+  function updateUpdatesDot() {
+    const dot = $('updates-dot');
+    if (!dot) return;
+    let seen = false;
+    try { seen = localStorage.getItem('webs_updates_read_' + currentClient) === 'v22'; } catch (e) {}
+    dot.hidden = seen;
+  }
+
+  function openUpdatesDrawer() {
+    refreshUpdatesFeed();
     try { localStorage.setItem('webs_updates_read_' + currentClient, 'v22'); } catch (e) {}
     updateUpdatesDot();
     openSheet('sheet-updates');
@@ -2072,5 +2303,6 @@ function avatarSvg(id) {
   applyClient(currentClient);
   applyTheme(LOCKED ? LOCKED.theme : (CLIENT_THEME[currentClient] || 'crimson'));
   applyMode(currentMode);
+  loadLiveMetrics();
   runLoader();
 })();

@@ -2930,3 +2930,151 @@ html[data-mode="dark"] #screen-packages .pkg-card.tone-titanium .badge {
   #screen-edits > #edit-panel-request { display: block !important; }
 }
 #edit-panel-request > #send-edit-btn { display: flex !important; margin-left: auto !important; margin-right: auto !important; justify-self: center; }
+
+
+/* ===================== webs-v25: real-data chart caption + live status strip ===================== */
+.chart-caption { margin-top: 8px; font-size: 11.5px; line-height: 1.45; color: var(--text-3); letter-spacing: 0.01em; }
+.chart-caption[hidden] { display: none; }
+.live-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.live-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--border); font-size: 11.5px; color: var(--text-2); line-height: 1.35;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.live-chip .num { font-family: Inter, system-ui, sans-serif; }
+.live-chip-dot { width: 6px; height: 6px; border-radius: 50%; background: #1F9D6E; flex: none; }
+.live-chip.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, var(--border)); }
+.badge.warn { color: var(--warn); }
+#home-growth { white-space: nowrap; }
+.win-delta { color: var(--ok); font-size: 12px; }
+.win-note { color: var(--text-3); font-size: 11.5px; margin-left: 4px; }
+#win-rows .kv-val { text-align: right; }
+.current-plan-badge { border-color: var(--border-strong) !important; }
+
+/* ===================== webs-v25: luxury dark mode — warm velvety obsidian ===================== */
+html[data-mode="dark"],
+html[data-mode="dark"][data-theme="obsidian"],
+html[data-mode="dark"][data-theme="navy"],
+html[data-mode="dark"][data-theme="ivory"],
+html[data-mode="dark"][data-theme="crimson"],
+html[data-mode="dark"][data-theme="navy-gold"] {
+  color-scheme: dark;
+  --bg: #111214;
+  --bg-top: #111214;
+  --surface: #111214;
+  --card: #111214;
+  --card-bg: #111214;
+  --surface-elevated: #17181B;
+  --card-inner: #17191C;
+  --text: #F2F0EB;
+  --text-2: #BDBAB3;
+  --text-3: #9A9892;
+  --muted: #9A9892;
+  --subtle: #6E6D68;
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --ok: #5FBF95;
+  --ok-bg: rgba(95, 191, 149, 0.10);
+  --ok-border: rgba(95, 191, 149, 0.28);
+  --warn: #D9B36A;
+  --tab-bg: rgba(17, 18, 20, 0.96);
+  --btn-bg: #EFECE6;
+  --btn-text: #111214;
+}
+html[data-mode="dark"] body { background: #111214; color: var(--text); }
+html[data-mode="dark"] .card,
+html[data-mode="dark"] .card.highlight,
+html[data-mode="dark"] .action-card,
+html[data-mode="dark"] .social-card { background: #111214; border-color: var(--border); box-shadow: none; }
+html[data-mode="dark"] .action-card:hover,
+html[data-mode="dark"] .card.pkg-card:hover { border-color: var(--border-strong); }
+
+/* Accent tints stay quiet and warm on the obsidian canvas */
+html[data-mode="dark"][data-theme="crimson"] { --accent: #D8A3A8; --accent-strong: #E0B4B0; --accent-bg: rgba(216, 163, 168, 0.10); --border: rgba(255, 255, 255, 0.085); --border-strong: rgba(255, 255, 255, 0.14); --chart-stroke: #C9A86A; }
+html[data-mode="dark"][data-theme="navy-gold"] { --border: rgba(255, 255, 255, 0.085); --border-strong: rgba(255, 255, 255, 0.14); --chart-stroke: #C9B27A; }
+html[data-mode="dark"][data-theme="obsidian"] { --chart-stroke: #C8C6C0; }
+
+/* Inputs, textareas, selects, upload zones, chips */
+html[data-mode="dark"] .textarea,
+html[data-mode="dark"] .acct-input,
+html[data-mode="dark"] input[type="text"],
+html[data-mode="dark"] input[type="email"],
+html[data-mode="dark"] input[type="tel"],
+html[data-mode="dark"] input[type="number"],
+html[data-mode="dark"] select,
+html[data-mode="dark"] textarea {
+  background: #17191C !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  color: #F2F0EB !important;
+}
+html[data-mode="dark"] .textarea::placeholder,
+html[data-mode="dark"] .acct-input::placeholder,
+html[data-mode="dark"] input::placeholder,
+html[data-mode="dark"] textarea::placeholder { color: #6E6D68 !important; opacity: 1; }
+html[data-mode="dark"] select option { background: #17191C; color: #F2F0EB; }
+html[data-mode="dark"] .agr-upload-zone { background: #17191C; border-color: rgba(255, 255, 255, 0.14); }
+html[data-mode="dark"] .choice-pill { background: #17191C; border-color: rgba(255, 255, 255, 0.10); color: #BDBAB3; }
+html[data-mode="dark"] .choice-pill.active { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.20); color: #F2F0EB; }
+html[data-mode="dark"] .updates-cadence { background: #17191C; border-color: var(--border); color: #BDBAB3; }
+html[data-mode="dark"] .updates-item { background: #17181B; border-color: var(--border); }
+
+/* Buttons */
+html[data-mode="dark"] .btn.primary { background: #EFECE6; color: #111214; border-color: #EFECE6; box-shadow: none; }
+html[data-mode="dark"] .btn.primary:hover { background: #F6F4EF; }
+html[data-mode="dark"][data-theme="crimson"] .btn.primary { background: #7C2435; color: #F5F2EC; border-color: rgba(255, 255, 255, 0.10); }
+html[data-mode="dark"][data-theme="crimson"] .btn.primary:hover { background: #8A2A3D; }
+html[data-mode="dark"] .btn:not(.primary),
+html[data-mode="dark"] .btn.accent-outline,
+html[data-mode="dark"] label.btn {
+  background: #17191C; border: 1px solid rgba(255, 255, 255, 0.11); color: #F2F0EB;
+}
+html[data-mode="dark"] .btn.primary { border-width: 1px; border-style: solid; }
+
+/* Modals, drawers, sheets */
+html[data-mode="dark"] .sheet,
+html[data-mode="dark"] .ip-modal,
+html[data-mode="dark"] .agr-modal { background: #141619 !important; border-color: rgba(255, 255, 255, 0.10); color: #F2F0EB; }
+html[data-mode="dark"] .sheet-backdrop,
+html[data-mode="dark"] .ip-backdrop { background: rgba(6, 6, 7, 0.66); }
+html[data-mode="dark"] .agr-clauses { background: #17181B; border-color: var(--border); color: #BDBAB3; }
+html[data-mode="dark"] .ip-panel, html[data-mode="dark"] .ip-proof { background: #17181B; }
+/* Signature pad stays a clean light paper strip so the exported A4 PDF keeps crisp black ink on white */
+html[data-mode="dark"] .agr-pad-wrap { background: #F7F5F0; border-color: rgba(255, 255, 255, 0.16); }
+
+/* Packages: quiet metallic hairlines */
+html[data-mode="dark"] #screen-packages .pkg-card[class*="tone-"] {
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0.006)),
+    linear-gradient(155deg, var(--dk-tint), transparent 72%),
+    #131416 !important;
+  box-shadow: inset 1px 0 0 var(--dk-edge) !important;
+}
+html[data-mode="dark"] #screen-packages .pkg-card.tone-titanium {
+  border-color: rgba(226, 228, 232, 0.18) !important;
+  background: linear-gradient(135deg, #181A1E 0%, #15171B 45%, #1A1C20 70%, #141518 100%) !important;
+  box-shadow: inset 1px 0 0 rgba(226, 228, 232, 0.18) !important;
+}
+html[data-mode="dark"] #screen-packages .current-plan-badge { color: #E6E1D6 !important; border-color: rgba(255, 255, 255, 0.22) !important; background: rgba(255, 255, 255, 0.05) !important; }
+
+/* Top bar */
+@media (min-width: 900px) {
+  html[data-mode="dark"] .topnav { background: rgba(17, 18, 20, 0.96); border-bottom-color: rgba(255, 255, 255, 0.07); }
+}
+html[data-mode="dark"] .topnav-link { color: #A9A7A1; }
+html[data-mode="dark"] .topnav-link.active, html[data-mode="dark"] .topnav-link:hover { color: #F2F0EB; }
+html[data-mode="dark"] .mode-toggle { background: #17191C; border-color: rgba(255, 255, 255, 0.10); }
+html[data-mode="dark"] .mode-opt.active { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.14); color: #F2F0EB; }
+html[data-mode="dark"] .topnav-icon.topnav-globe { color: #FFFFFF; }
+html[data-mode="dark"] .tabbar { background: rgba(17, 18, 20, 0.96); border-color: rgba(255, 255, 255, 0.07); }
+html[data-mode="dark"] .loader { background: #111214; }
+
+/* webs-v25: mobile — traffic label and not-connected note stack cleanly; summary notes drop under the value */
+@media (max-width: 600px) {
+  .traffic-row { flex-wrap: wrap; row-gap: 4px; }
+  .traffic-row #home-growth { white-space: normal; text-align: right; }
+  #win-rows .kv-row { align-items: flex-start; }
+  #win-rows .kv-val { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+  #win-rows .win-note { margin-left: 0; }
+}
+#win-rows .kv-val { white-space: nowrap; }

@@ -8,13 +8,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Webs">
-  <link rel="manifest" href="./manifest.json?v=24">
-  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=24">
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png?v=24">
+  <link rel="manifest" href="./manifest.json?v=25">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=25">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png?v=25">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=24">
+  <link rel="stylesheet" href="./styles.css?v=25">
   <script>
     /* Apply saved Light / Dark mode before first paint (no flash) */
     try {
@@ -144,11 +144,11 @@
         <div class="card highlight home-hero">
           <div class="hero-top">
             <div class="serif domain-name" id="home-domain">blackdiamond.ae</div>
-            <span class="badge ok">Live · SSL</span>
+            <span class="badge ok" id="home-live-badge">Checking live status…</span>
           </div>
           <div class="traffic-row">
-            <span class="section-label">Traffic · <span class="num">12</span> weeks</span>
-            <span class="num" style="font-size:14px;color:var(--ok)" id="home-growth">+14.2%</span>
+            <span class="section-label" id="home-traffic-label">Organic search · <span class="num">28</span> days</span>
+            <span class="num" style="font-size:14px;color:var(--ok)" id="home-growth">—</span>
           </div>
           <div class="chart-wrap" id="chart-wrap">
 <svg width="100%" height="88" viewBox="0 0 320 88" preserveAspectRatio="none" aria-hidden="true">
@@ -159,23 +159,25 @@
                 </linearGradient>
                 <clipPath id="areaClip" clipPathUnits="userSpaceOnUse"><rect id="area-rect" x="0" y="0" width="320" height="88"/></clipPath>
               </defs>
-              <path id="chart-area" clip-path="url(#areaClip)" d="M0 68 C 22 64, 34 70, 52 62 S 84 56, 102 58 S 132 50, 150 48 S 180 52, 198 42 S 228 38, 246 32 S 276 26, 294 20 S 310 16, 320 12 L320 88 L0 88 Z" fill="url(#sparkGrad)"/>
-              <path id="chart-line" pathLength="1" d="M0 68 C 22 64, 34 70, 52 62 S 84 56, 102 58 S 132 50, 150 48 S 180 52, 198 42 S 228 38, 246 32 S 276 26, 294 20 S 310 16, 320 12" fill="none" stroke="var(--chart-stroke)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              <path id="chart-area" clip-path="url(#areaClip)" d="" fill="url(#sparkGrad)"/>
+              <path id="chart-line" pathLength="1" d="" fill="none" stroke="var(--chart-stroke)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
             </svg>
-            <div class="chart-dot" id="chart-dot" aria-hidden="true"><span class="chart-dot-halo"></span><span class="chart-dot-core"></span></div>
+            <div class="chart-dot" id="chart-dot" aria-hidden="true" data-y="80"><span class="chart-dot-halo"></span><span class="chart-dot-core"></span></div>
           </div>
+          <div class="chart-caption" id="chart-caption"></div>
+          <div class="live-strip" id="live-strip"></div>
           <div class="metrics-grid">
             <div class="metric-cell">
-              <span class="num metric-val accent" id="m-leads">29</span>
-              <div class="metric-lbl">Leads / mo</div>
+              <span class="num metric-val accent" id="m-leads">—</span>
+              <div class="metric-lbl" id="m-leads-lbl">Organic clicks · 28 days</div>
             </div>
             <div class="metric-cell">
-              <span class="num metric-val" id="m-visits">1,290</span>
-              <div class="metric-lbl">Visits / mo</div>
+              <span class="num metric-val" id="m-visits">—</span>
+              <div class="metric-lbl" id="m-visits-lbl">Impressions · 28 days</div>
             </div>
             <div class="metric-cell">
-              <span class="num metric-val" id="m-uptime">99.9%</span>
-              <div class="metric-lbl">Uptime</div>
+              <span class="num metric-val" id="m-uptime">—</span>
+              <div class="metric-lbl" id="m-uptime-lbl">Server response</div>
             </div>
           </div>
         </div>
@@ -207,15 +209,11 @@
         <div class="card home-win">
           <div class="hero-top">
             <span class="section-heading">Monthly Win Summary</span>
-            <span class="badge ok">December <span class="num">2026</span></span>
+            <span class="badge ok" id="win-period">December <span class="num">2026</span></span>
           </div>
           <div style="margin-top:10px">
-            <div class="kv-row"><span class="kv-key">WhatsApp inquiries</span><span class="num kv-val" id="win-wa">21</span></div>
-            <div class="kv-row"><span class="kv-key">Direct phone calls</span><span class="num kv-val" id="win-calls">8</span></div>
-            <div class="kv-row"><span class="kv-key">Total site visits</span><span class="num kv-val" id="win-visits">1,290</span></div>
-            <div class="kv-row"><span class="kv-key">Verified uptime</span><span class="num kv-val" style="color:var(--ok)">99.9%</span></div>
-            <div class="kv-row"><span class="kv-key">Edits completed</span><span class="num kv-val">3 updates live</span></div>
-          </div>
+            <div id="win-rows"></div>
+                      </div>
         </div>
 
 
@@ -284,7 +282,7 @@
         <div class="card pkg-card tone-standard" data-open-sheet="standard" role="button" tabindex="0" aria-label="Open Standard details">
           <div class="pkg-row">
             <div class="pkg-title"><span class="num pkg-idx">01</span><span class="serif pkg-name">Standard</span></div>
-            <span class="badge">Current Plan</span>
+            
           </div>
           <div class="pkg-row pkg-row-price">
             <span class="num pkg-price">AED 975 <span class="pkg-price-unit">/ mo</span></span>
@@ -525,14 +523,14 @@
                 <img src="./assets/awtar-emblem.png" alt="Awtar" style="height:30px;width:auto">
                 <div>
                   <div class="section-heading">Awtar Music Institute</div>
-                  <div style="font-size:13px;color:var(--text-3)">awtarmusic.com</div>
+                  <div style="font-size:13px;color:var(--text-3)">awtarmusic.ae</div>
                 </div>
               </div>
               <span class="badge ok" id="ceo-badge-awtar">Client approved</span>
             </div>
             <p class="pkg-desc">Piano class fees &amp; homepage banner swap ready for production push.</p>
             <div class="btn-row" style="margin-top:14px">
-              <button class="btn sm" type="button" data-preview-site="Awtar Music Institute (awtarmusic.com)">Preview</button>
+              <button class="btn sm" type="button" data-preview-site="Awtar Music Institute (awtarmusic.ae)">Preview</button>
               <button class="btn primary sm" type="button" data-publish-site="awtar">GO · Publish</button>
             </div>
           </div>
@@ -576,7 +574,7 @@
           <div class="card">
             <div class="status-line">
               <span class="dot"></span>
-              <span>All <span class="num">3</span> client sites live · <span class="num">0</span> errors · Auto-backups verified</span>
+              <span id="ceo-live-summary">Live HTTP &amp; SSL checks</span>
             </div>
           </div>
         </div>
@@ -593,8 +591,8 @@
         <div class="card">
           <div class="pkg-kicker">Domain &amp; SSL Certificate</div>
           <div class="kv-row"><span class="kv-key">Domain</span><span class="kv-val" id="vault-domain">blackdiamond.ae</span></div>
-          <div class="kv-row"><span class="kv-key">SSL Status</span><span class="kv-val" style="color:var(--ok)">Active · Auto-renew</span></div>
-          <div class="kv-row"><span class="kv-key">Renewal Date</span><span class="num kv-val">14 Nov 2027</span></div>
+          <div class="kv-row"><span class="kv-key">SSL Status</span><span class="kv-val" style="color:var(--ok)" id="vault-ssl-status">—</span></div>
+          <div class="kv-row"><span class="kv-key">SSL Valid Until</span><span class="num kv-val" id="vault-ssl-expiry">—</span></div>
         </div>
 
         <div class="card">
@@ -608,9 +606,9 @@
         </div>
 
         <div class="card">
-          <div class="pkg-kicker">Private Server &amp; Backups</div>
-          <div class="kv-row"><span class="kv-key">Server Health</span><span class="kv-val" style="color:var(--ok)">Healthy · Edge CDN</span></div>
-          <div class="kv-row"><span class="kv-key">Last Backup</span><span class="num kv-val">Today, 04:00 AM</span></div>
+          <div class="pkg-kicker">Live Server Status</div>
+          <div class="kv-row"><span class="kv-key">Live Status</span><span class="kv-val" style="color:var(--ok)" id="vault-live-status">—</span></div>
+          <div class="kv-row"><span class="kv-key">Last Live Check</span><span class="num kv-val" id="vault-live-check">—</span></div>
           <button class="btn full" type="button" id="download-backup-btn" style="margin-top:14px">Download Full Site Backup</button>
         </div>
 
@@ -1185,6 +1183,6 @@
   <!-- Printable A4 contract (print only) -->
   <div id="agr-print" aria-hidden="true"></div>
 
-  <script src="./app.js?v=24"></script>
+  <script src="./app.js?v=25"></script>
 </body>
 </html>
