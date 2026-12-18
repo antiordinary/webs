@@ -1,14 +1,15 @@
-const CACHE = 'webs-v18';
+const CACHE = 'webs-v19';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=18',
-  './app.js?v=18',
+  './styles.css?v=19',
+  './app.js?v=19',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png',
   './assets/black-diamond-logo.svg',
+  './assets/black-diamond-logo-dark.svg',
   './assets/awtar-emblem.png',
   './assets/gb-logo.png'
 ];

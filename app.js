@@ -236,6 +236,8 @@
     document.documentElement.setAttribute('data-mode', currentMode);
     $('meta-theme-color').setAttribute('content', currentMode === 'dark' ? '#0E1014' : (THEME_COLORS[currentTheme] || '#F6F7F9'));
     try { localStorage.setItem('webs_mode', currentMode); } catch (e) {}
+    const bdLogo = $('client-logo');
+    if (bdLogo && CLIENTS[currentClient]) bdLogo.src = bdLogoSrc(CLIENTS[currentClient].logo);
     document.querySelectorAll('[data-set-mode]').forEach((btn) => {
       const on = btn.dataset.setMode === currentMode;
       btn.classList.toggle('active', on);
@@ -253,6 +255,11 @@
     if (e.key === 'webs_mode') applyMode(e.newValue);
   });
 
+  function bdLogoSrc(src) {
+    if (src && src.indexOf('black-diamond-logo') !== -1 && currentMode === 'dark') return './assets/black-diamond-logo-dark.svg';
+    return src;
+  }
+
   function applyClient(key) {
     if (!CLIENTS[key]) key = 'awtar';
     currentClient = key;
@@ -261,12 +268,15 @@
 
     updateGreeting();
     updateSiteLinks();
+    socialEditing = null;
+    renderAccountButtons();
+    renderSocial();
     if ($('side-client-name')) $('side-client-name').textContent = (c.name || ({ bd: 'Black Diamond', awtar: 'Awtar Music Institute', ceo: 'CEO Mode' }[key] || '')) + ' · ' + c.domain;
     $('status-text').textContent = c.status;
     $('status-dot').classList.toggle('warn', key === 'ceo');
 
     const logo = $('client-logo');
-    logo.src = c.logo;
+    logo.src = bdLogoSrc(c.logo);
     logo.classList.toggle('invert-light', c.invertOnLight);
     logo.classList.toggle('gb-logo', key === 'gb');
     logo.classList.toggle('bd-logo', key === 'bd' || key === 'ceo');
@@ -321,6 +331,7 @@
       b.classList.toggle('active', b.dataset.tab === tab);
     });
     window.scrollTo({ top: 0, behavior: 'instant' });
+    document.body.setAttribute('data-screen', target ? tab : 'home');
   }
 
   function openSheet(id) {
@@ -391,7 +402,7 @@
   function updateGreeting() {
     const el = $('greeting');
     if (!el) return;
-    const name = GREET_NAMES[currentClient] || 'there';
+    const name = displayName();
     const text = timeGreeting() + ', ' + name;
     if (el.textContent !== text) el.textContent = text;
   }
@@ -512,7 +523,7 @@
   $('photo-input').addEventListener('change', (e) => {
     const f = e.target.files && e.target.files[0];
     $('photo-label').textContent = f ? 'Photo attached ✓' : 'Add photo';
-    if (f) showToast('Photo attached');
+    if (f) { showToast('Photo attached'); openMarkup(f); } else closeMarkup();
   });
 
   $('send-edit-btn').addEventListener('click', () => {
@@ -523,13 +534,13 @@
     const note = $('edit-note').value.trim() || 'Requested standard update';
     const photo = $('photo-input').files && $('photo-input').files.length > 0;
     let text = 'Webs — Edit Request\nClient: ' + clientName + '\nPage: ' + page + '\nLink: ' + p.url + '\nRequest: ' + note;
-    if (photo) text += '\n(Photo ready to attach in WhatsApp)';
+    if (photo) text += markupSaved ? '\n(Photo with my mark-up ready to attach in WhatsApp)' : '\n(Photo ready to attach in WhatsApp)';
     const waUrl = 'https://wa.me/971542779840?text=' + encodeURIComponent(text);
     $('send-edit-btn').dataset.waUrl = waUrl;
     $('req-status-badge').textContent = 'Sent · Working on it';
     if ($('edit-sent-summary')) $('edit-sent-summary').textContent = 'Request: ' + page + ' · ' + prettyUrl(p.url);
-    showToast('Opening WhatsApp to send your request');
     window.open(waUrl, '_blank', 'noopener');
+    showConfirm();
   });
 
 
@@ -687,7 +698,532 @@
     if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
   })();
 
+  // ===================== webs-v19: Account (name, age, photo / character) =====================
+
+// ---------- Refined minimalist character portraits (viewBox 0 0 100 100) ----------
+const AV_LINE = '#2B2420';
+function avFace(skin, shade) {
+  return '<ellipse cx="29.5" cy="53" rx="3.6" ry="4.6" fill="' + skin + '"/>' +
+    '<ellipse cx="70.5" cy="53" rx="3.6" ry="4.6" fill="' + skin + '"/>' +
+    '<path d="M44 60h12v9c0 3-2.6 5-6 5s-6-2-6-5z" fill="' + shade + '"/>' +
+    '<path d="M30 50c0-13 8.5-21 20-21s20 8 20 21c0 12-8 22-20 22s-20-10-20-22z" fill="' + skin + '"/>';
+}
+function avFeatures(o) {
+  o = o || {};
+  const brow = o.brow || '#3A2A20';
+  const lip = o.lip || '#A9605A';
+  let s = '';
+  // brows
+  if (o.thickBrows) s += '<path d="M37 45.2c2.2-1.6 6.4-1.6 8.6-.4M54.4 44.8c2.2-1.2 6.4-1.2 8.6.4" stroke="' + brow + '" stroke-width="1.9" stroke-linecap="round" fill="none"/>';
+  else s += '<path d="M37.4 45.4c2-1.3 6-1.3 8.2-.2M54.4 45.2c2.2-1.1 6.2-1.1 8.2.2" stroke="' + brow + '" stroke-width="1.3" stroke-linecap="round" fill="none"/>';
+  // eyes
+  if (o.lashes) {
+    s += '<path d="M37.8 50.4c1.6-2.2 5.4-2.2 7 0" stroke="' + AV_LINE + '" stroke-width="1.5" stroke-linecap="round" fill="none"/>' +
+         '<path d="M55.2 50.4c1.6-2.2 5.4-2.2 7 0" stroke="' + AV_LINE + '" stroke-width="1.5" stroke-linecap="round" fill="none"/>' +
+         '<path d="M44.8 49.6l1.3-1.2M37.8 50.4l-1.2-.9" stroke="' + AV_LINE + '" stroke-width="1" stroke-linecap="round"/>' +
+         '<path d="M62.2 49.6l-1.3-1.2M62.2 50.4l1.2-.9" stroke="' + AV_LINE + '" stroke-width="1" stroke-linecap="round"/>';
+  } else {
+    s += '<ellipse cx="41.3" cy="50.4" rx="1.55" ry="1.9" fill="' + AV_LINE + '"/><ellipse cx="58.7" cy="50.4" rx="1.55" ry="1.9" fill="' + AV_LINE + '"/>';
+  }
+  // nose
+  s += '<path d="M50 52.5c-.4 2.4-1.4 4-1.8 4.8.8.7 2.6.7 3.5 0" stroke="' + (o.noseShade || 'rgba(90,50,30,.38)') + '" stroke-width="1.1" stroke-linecap="round" fill="none"/>';
+  // mouth
+  if (o.smile) s += '<path d="M45.6 62.2c2.6 2.4 6.2 2.4 8.8 0" stroke="' + lip + '" stroke-width="1.6" stroke-linecap="round" fill="none"/>';
+  else s += '<path d="M46 62.6c2.4 1.2 5.6 1.2 8 0" stroke="' + lip + '" stroke-width="1.5" stroke-linecap="round" fill="none"/>';
+  if (o.blush) s += '<ellipse cx="37.5" cy="57.5" rx="3.4" ry="1.9" fill="#E58A7A" opacity=".28"/><ellipse cx="62.5" cy="57.5" rx="3.4" ry="1.9" fill="#E58A7A" opacity=".28"/>';
+  return s;
+}
+function avBody(shirt, collar) {
+  let s = '<path d="M17 100c0-14.5 13.5-23 33-23s33 8.5 33 23z" fill="' + shirt + '"/>';
+  if (collar === 'shirt') s += '<path d="M43.5 76.5 50 84l6.5-7.5 3 1.6L50 90l-9.5-11.9z" fill="#F4F1EA"/>';
+  else if (collar === 'crew') s += '<path d="M43 77.2c1.6 3.6 4 5.4 7 5.4s5.4-1.8 7-5.4" stroke="rgba(255,255,255,.35)" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+  else if (collar === 'v') s += '<path d="M44 77.5 50 86l6-8.5" stroke="rgba(255,255,255,.4)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  return s;
+}
+function avGlasses(kind) {
+  const c = kind === 'round' ? '#3B3330' : '#2A2624';
+  if (kind === 'round') return '<g fill="rgba(255,255,255,.18)" stroke="' + c + '" stroke-width="1.3"><circle cx="41.3" cy="50.6" r="6"/><circle cx="58.7" cy="50.6" r="6"/></g><path d="M47.3 50.2c1.6-1.2 3.8-1.2 5.4 0M35.3 50l-5-1.2M64.7 50l5-1.2" stroke="' + c + '" stroke-width="1.2" fill="none"/>';
+  return '<g fill="rgba(255,255,255,.16)" stroke="' + c + '" stroke-width="1.3"><rect x="34.6" y="46" width="13" height="9" rx="2.4"/><rect x="52.4" y="46" width="13" height="9" rx="2.4"/></g><path d="M47.6 49.6h4.8M34.6 49l-4.6-1M65.4 49l4.6-1" stroke="' + c + '" stroke-width="1.2" fill="none"/>';
+}
+const AVATARS = {
+  // ---- Boys ----
+  'boy-1': { group: 'boys', label: 'Boy 1', svg: () => {
+    const skin = '#E8BE9B', sh = '#D9A882';
+    return '<circle cx="50" cy="50" r="50" fill="#E9E2D6"/>' + avBody('#2F3A4A', 'shirt') + avFace(skin, sh) +
+      '<path d="M29 49c-1-14 8-22 21-22 13 0 21 8 21 20-2-3-4-6-8-7-5 4-14 5-22 3-4 1-8 3-12 6z" fill="#2A211C"/>' +
+      '<path d="M29.5 50c-.5-4 0-7 1.5-9M70.5 50c.5-3.5 0-6-1-8" stroke="#2A211C" stroke-width="2.4" stroke-linecap="round"/>' +
+      avFeatures({ thickBrows: true, smile: true });
+  } },
+  'boy-2': { group: 'boys', label: 'Boy 2', svg: () => {
+    const skin = '#F1CFB0', sh = '#E0B592';
+    return '<circle cx="50" cy="50" r="50" fill="#E3E7EA"/>' + avBody('#6B7A6A', 'crew') + avFace(skin, sh) +
+      '<path d="M29.5 48c-1.5-12 7-21 20.5-21 13 0 20.5 9 20.5 21-1.5-4-3-7-5-9-6 2-17 1-24-3-4 3-8 7-12 12z" fill="#8A5A34"/>' +
+      '<path d="M41 32c5-3 12-3 17-1" stroke="#A8744A" stroke-width="1.2" fill="none" stroke-linecap="round"/>' +
+      avFeatures({ brow: '#6E4526' }) + avGlasses('rect');
+  } },
+  'boy-3': { group: 'boys', label: 'Boy 3', svg: () => {
+    const skin = '#B9825A', sh = '#A56F49';
+    let curls = '';
+    const pts = [[31,44],[30,38],[34,32],[40,27.5],[46,25.5],[52,25.5],[58,27],[63.5,30.5],[68,36],[70,42],[70.5,47]];
+    curls = pts.map((p) => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="#1E1714"/>').join('');
+    return '<circle cx="50" cy="50" r="50" fill="#EFE0D2"/>' + avBody('#8C5A3C', 'crew') + avFace(skin, sh) +
+      curls + '<path d="M30 47c0-12 8-19 20-19s20 7 20 18c-4-4-9-6-14-5.5-6 .5-12 2-17 4.5-3 1-6 2-9 2z" fill="#1E1714"/>' +
+      '<path d="M31 54c0 12 8 21.5 19 21.5s19-9.5 19-21.5c0 4-.5 7-1.5 9.5-2 7-9 11-17.5 11s-15.5-4-17.5-11C31.5 61 31 58 31 54z" fill="#241B17"/>' +
+      '<path d="M44.5 59.5c3.5-1.4 7.5-1.4 11 0" stroke="#241B17" stroke-width="2.2" stroke-linecap="round" fill="none"/>' +
+      avFeatures({ thickBrows: true, brow: '#1E1714', smile: true, lip: '#8E4E45', noseShade: 'rgba(50,25,15,.45)' });
+  } },
+  'boy-4': { group: 'boys', label: 'Boy 4', svg: () => {
+    const skin = '#D9A377', sh = '#C68E62';
+    return '<circle cx="50" cy="50" r="50" fill="#E6E4DA"/>' + avBody('#3E4C63', 'v') + avFace(skin, sh) +
+      '<path d="M29.5 47c0-12 8-20 20.5-20s20.5 8 20.5 20c-3-5-7-8-12-8.5-4 2.5-14 4-21 2.5-3 1.5-6 3.5-8 6z" fill="#3B2A22"/>' +
+      '<path d="M36 36c3-4 8-6.5 13-6.5" stroke="#5A4337" stroke-width="1.2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M32 56c1 10 8 17.5 18 17.5S67 66 68 56c-1 3-2 5.5-3.5 7.5-3 4-8 6.5-14.5 6.5s-11.5-2.5-14.5-6.5C34 61.5 33 59 32 56z" fill="#4A362B" opacity=".55"/>' +
+      avFeatures({ brow: '#3B2A22' }) + avGlasses('round');
+  } },
+  'boy-5': { group: 'boys', label: 'Boy 5', svg: () => {
+    const skin = '#7E5238', sh = '#6C4430';
+    return '<circle cx="50" cy="50" r="50" fill="#E7DDD0"/>' + avBody('#C9B79C', 'shirt') + avFace(skin, sh) +
+      '<path d="M30 48c0-11 8.5-19 20-19s20 8 20 19c-1-2-2-3.5-3-4.5-10 1.5-24 1.5-34 0-1 1-2 2.5-3 4.5z" fill="#16110F"/>' +
+      avFeatures({ thickBrows: true, brow: '#16110F', smile: true, lip: '#7A443C', noseShade: 'rgba(30,15,8,.5)' });
+  } },
+  // ---- Girls ----
+  'girl-1': { group: 'girls', label: 'Girl 1', svg: () => {
+    const skin = '#F0CDB2', sh = '#DFB495';
+    return '<circle cx="50" cy="50" r="50" fill="#F1E3DE"/>' +
+      '<path d="M25 78c0-30 4-52 25-52s25 22 25 52c0 10-4 16-8 18H33c-4-2-8-8-8-18z" fill="#4A2E22"/>' +
+      avBody('#B98A8E', 'crew') + avFace(skin, sh) +
+      '<path d="M29 52c-1-15 8-24 21-24s22 9 21 24c-1-6-4-10-8-12-5 4-15 6-24 3-4 2-8 5-10 9z" fill="#4A2E22"/>' +
+      '<path d="M27 54c-1 10 0 18 2 24M73 54c1 10 0 18-2 24" stroke="#4A2E22" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+      avFeatures({ lashes: true, brow: '#4A2E22', lip: '#B5645E', blush: true, smile: true });
+  } },
+  'girl-2': { group: 'girls', label: 'Girl 2', svg: () => {
+    const skin = '#DDAE8A', sh = '#C9976F';
+    return '<circle cx="50" cy="50" r="50" fill="#E4E6DE"/>' +
+      '<path d="M22 100c0-16 4-26 12-32h32c8 6 12 16 12 32z" fill="#7C8471"/>' +
+      '<path d="M24 60c0-22 10-36 26-36s26 14 26 36c0 14-4 22-9 28-5 3-11 4-17 4s-12-1-17-4c-5-6-9-14-9-28z" fill="#5E6B5A"/>' +
+      avFace(skin, sh) +
+      '<path d="M24 60c0-22 10-36 26-36s26 14 26 36c0 14-4 22-9 28-5 3-11 4-17 4s-12-1-17-4c-5-6-9-14-9-28zM30.5 50c0-12 8-20 19.5-20s19.5 8 19.5 20c0 12.5-8 23-19.5 23S30.5 62.5 30.5 50z" fill="#6E7B68" fill-rule="evenodd"/>' +
+      '<path d="M30.5 50c0-12 8-20 19.5-20s19.5 8 19.5 20" stroke="#8A9683" stroke-width="1" fill="none"/>' +
+      avFeatures({ lashes: true, brow: '#3A2A20', lip: '#A9605A', blush: true });
+  } },
+  'girl-3': { group: 'girls', label: 'Girl 3', svg: () => {
+    const skin = '#C68F68', sh = '#B27B55';
+    return '<circle cx="50" cy="50" r="50" fill="#EDE4D6"/>' +
+      '<path d="M26 66c-2-26 5-40 24-40s26 14 24 40c0 6-2 9-4 10H30c-2-1-4-4-4-10z" fill="#1F1A18"/>' +
+      avBody('#2B2F3A', 'v') + avFace(skin, sh) +
+      '<path d="M29 50c-1-14 8-23 21-23s22 9 21 23c-2-5-4-9-7-11-4 5-9 7-17 7-4 0-7-1-10-3-3 2-6 4-8 7z" fill="#1F1A18"/>' +
+      avFeatures({ lashes: true, brow: '#1F1A18', lip: '#9C5049', noseShade: 'rgba(50,25,15,.45)' }) + avGlasses('round') +
+      '<circle cx="29.8" cy="59" r="1.6" fill="#D9BC72"/><circle cx="70.2" cy="59" r="1.6" fill="#D9BC72"/>';
+  } },
+  'girl-4': { group: 'girls', label: 'Girl 4', svg: () => {
+    const skin = '#8A5A3E', sh = '#764A32';
+    let curls = '';
+    for (let a = 200; a <= 340; a += 14) { const r = a * Math.PI / 180; curls += '<circle cx="' + (50 + 27 * Math.cos(r)).toFixed(1) + '" cy="' + (50 + 27 * Math.sin(r)).toFixed(1) + '" r="7.5" fill="#221915"/>'; }
+    [[24,52],[76,52],[23,60],[77,60],[26,67],[74,67]].forEach((p) => { curls += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="#221915"/>'; });
+    return '<circle cx="50" cy="50" r="50" fill="#EFE1D6"/>' + curls +
+      avBody('#A8684A', 'crew') + avFace(skin, sh) +
+      '<path d="M30 49c0-13 8.5-21 20-21s20 8 20 21c-3-4-6-7-10-8-6 3-14 3-20 0-4 1-7 4-10 8z" fill="#221915"/>' +
+      avFeatures({ lashes: true, brow: '#221915', lip: '#8B4640', blush: false, smile: true, noseShade: 'rgba(30,15,8,.5)' }) +
+      '<circle cx="70" cy="59.5" r="2" fill="none" stroke="#D9BC72" stroke-width="1.2"/>';
+  } },
+  'girl-5': { group: 'girls', label: 'Girl 5', svg: () => {
+    const skin = '#E9BE9E', sh = '#D6A484';
+    return '<circle cx="50" cy="50" r="50" fill="#E6E3EC"/>' +
+      '<circle cx="71" cy="30" r="9" fill="#7A5638"/>' +
+      '<path d="M28 56c-1-20 8-30 22-30s23 10 22 30c-2-4-3-8-3-12H31c0 4-1 8-3 12z" fill="#7A5638"/>' +
+      avBody('#5B6E86', 'crew') + avFace(skin, sh) +
+      '<path d="M29.5 49c0-12 8.5-21 20.5-21s20.5 9 20.5 21c-3-6-7-9-12-10-6 3-17 4-23 2-3 2-5 5-6 8z" fill="#7A5638"/>' +
+      avFeatures({ lashes: true, brow: '#5A3E28', lip: '#B0645C', blush: true }) +
+      '<path d="M43 77.5c2 3 4.5 4.5 7 4.5s5-1.5 7-4.5" stroke="#D9BC72" stroke-width="1.2" fill="none"/>';
+  } }
+};
+function avatarSvg(id) {
+  const a = AVATARS[id];
+  if (!a) return '';
+  return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' + a.svg() + '</svg>';
+}
+
+
+  const ACCT_DEFAULT_ICON = '<svg class="acct-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20.2c1.2-3.6 3.9-5.4 7.2-5.4s6 1.8 7.2 5.4"/></svg>';
+
+  function profileKey(client) { return 'webs_profile_' + (client || currentClient); }
+  function loadProfile(client) {
+    try {
+      const raw = localStorage.getItem(profileKey(client));
+      const p = raw ? JSON.parse(raw) : {};
+      return { name: typeof p.name === 'string' ? p.name : '', age: p.age || '', avatar: p.avatar || null };
+    } catch (e) { return { name: '', age: '', avatar: null }; }
+  }
+  function displayName() {
+    const p = loadProfile();
+    return (p.name && p.name.trim()) || GREET_NAMES[currentClient] || 'there';
+  }
+  function avatarMarkup(av) {
+    if (av && av.type === 'photo' && typeof av.data === 'string' && av.data.indexOf('data:image/') === 0) return '<img src="' + av.data + '" alt="">';
+    if (av && av.type === 'character' && AVATARS[av.id]) return avatarSvg(av.id);
+    return ACCT_DEFAULT_ICON;
+  }
+
+  let acctDraft = null;
+
+  function renderAccountButtons() {
+    const p = loadProfile();
+    const html = avatarMarkup(p.avatar);
+    document.querySelectorAll('[data-account-avatar]').forEach((el) => { el.innerHTML = html; });
+    const nm = $('side-account-name');
+    if (nm) nm.textContent = displayName();
+  }
+
+  function renderAccountPreview() {
+    if (!acctDraft) return;
+    $('acct-preview-avatar').innerHTML = avatarMarkup(acctDraft.avatar);
+    const typed = $('acct-name').value.trim();
+    $('acct-preview-name').textContent = typed || GREET_NAMES[currentClient] || 'Your name';
+    const age = $('acct-age').value.trim();
+    $('acct-preview-age').innerHTML = age ? 'Age <span class="num">' + esc(age) + '</span>' : 'Age not added yet';
+    const sel = acctDraft.avatar && acctDraft.avatar.type === 'character' ? acctDraft.avatar.id : '';
+    document.querySelectorAll('.acct-pick').forEach((b) => {
+      const on = b.dataset.avatar === sel;
+      b.classList.toggle('selected', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    const hasPhoto = !!(acctDraft.avatar && acctDraft.avatar.type === 'photo');
+    $('acct-remove-photo').hidden = !hasPhoto;
+    $('acct-preview-avatar').classList.toggle('is-photo', hasPhoto);
+  }
+
+  function buildAvatarPickers() {
+    ['boys', 'girls'].forEach((g) => {
+      const box = $('acct-' + g);
+      if (!box || box.children.length) return;
+      Object.keys(AVATARS).filter((k) => AVATARS[k].group === g).forEach((k, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'acct-pick';
+        b.dataset.avatar = k;
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', 'false');
+        b.setAttribute('aria-label', (g === 'boys' ? 'Boy' : 'Girl') + ' character ' + (i + 1));
+        b.innerHTML = avatarSvg(k);
+        b.addEventListener('click', () => {
+          if (!acctDraft) return;
+          acctDraft.avatar = (acctDraft.avatar && acctDraft.avatar.type === 'character' && acctDraft.avatar.id === k) ? null : { type: 'character', id: k };
+          renderAccountPreview();
+        });
+        box.appendChild(b);
+      });
+    });
+  }
+
+  function openAccount() {
+    buildAvatarPickers();
+    const p = loadProfile();
+    acctDraft = { avatar: p.avatar };
+    $('acct-name').value = (p.name && p.name.trim()) || GREET_NAMES[currentClient] || '';
+    $('acct-age').value = p.age || '';
+    $('acct-photo-input').value = '';
+    renderAccountPreview();
+    openSheet('sheet-account');
+  }
+
+  function saveAccount() {
+    if (!acctDraft) return;
+    const name = $('acct-name').value.trim().slice(0, 40);
+    let age = $('acct-age').value.trim();
+    if (age) {
+      const n = parseInt(age, 10);
+      if (!isFinite(n) || n < 10 || n > 100) { showToast('Please enter an age between 10 and 100'); $('acct-age').focus(); return; }
+      age = String(n);
+    }
+    const def = GREET_NAMES[currentClient] || '';
+    const data = { name: name === def ? '' : name, age: age, avatar: acctDraft.avatar };
+    try { localStorage.setItem(profileKey(), JSON.stringify(data)); } catch (e) { showToast('Could not save — storage is full'); return; }
+    updateGreeting();
+    renderAccountButtons();
+    closeAllSheets();
+    showToast('Account saved ✓');
+  }
+
+  function resizePhoto(file, cb) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const size = 160;
+        const cv = document.createElement('canvas');
+        cv.width = size; cv.height = size;
+        const ctx = cv.getContext('2d');
+        const s = Math.min(img.naturalWidth, img.naturalHeight);
+        const sx = (img.naturalWidth - s) / 2, sy = (img.naturalHeight - s) / 2;
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, size, size);
+        ctx.drawImage(img, sx, sy, s, s, 0, 0, size, size);
+        let out;
+        try { out = cv.toDataURL('image/webp', 0.86); } catch (e) { out = ''; }
+        if (!out || out.indexOf('data:image/webp') !== 0) out = cv.toDataURL('image/jpeg', 0.86);
+        cb(out);
+      };
+      img.onerror = () => showToast('Could not read that image');
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Sidebar Account item (PC, right below Packages) — added before sidebar clones so it is not mirrored
+  (function addSidebarAccount() {
+    const sideNav = $('side-nav');
+    if (!sideNav || $('account-btn-side')) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'account-btn-side';
+    b.className = 'side-link side-account';
+    b.setAttribute('data-account-open', '');
+    b.innerHTML = '<span class="side-account-avatar"><span class="acct-avatar" data-account-avatar></span></span>' +
+      '<span class="side-account-text"><span>Account</span><span class="side-account-name" id="side-account-name"></span></span>';
+    sideNav.appendChild(b);
+  })();
+
+  document.querySelectorAll('[data-account-open]').forEach((b) => b.addEventListener('click', openAccount));
+  $('acct-save').addEventListener('click', saveAccount);
+  $('acct-name').addEventListener('input', renderAccountPreview);
+  $('acct-age').addEventListener('input', renderAccountPreview);
+  $('acct-photo-input').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    resizePhoto(f, (data) => { if (acctDraft) { acctDraft.avatar = { type: 'photo', data: data }; renderAccountPreview(); } });
+  });
+  $('acct-remove-photo').addEventListener('click', () => { if (acctDraft) { acctDraft.avatar = null; renderAccountPreview(); } });
+  $('sheet-account').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target && e.target.classList.contains('acct-input')) { e.preventDefault(); saveAccount(); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && $('sheet-account').classList.contains('open')) closeAllSheets();
+  });
+
+  // ===================== webs-v19: Vault · Social & Account Logins =====================
+  const SOCIAL_SLOTS = [
+    { id: 'instagram', name: 'Instagram', userLabel: 'Username', placeholder: '@username',
+      icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>' },
+    { id: 'snapchat', name: 'Snapchat', userLabel: 'Username', placeholder: 'username',
+      icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 0 5 2.2 5 5.2v2.1c.6.2 1.2 0 1.7-.2.6-.2 1.1.5.6.9-.8.6-1.8.9-2.3 1.4.5 1.6 2 2.8 3.6 3.2.5.1.5.7 0 .9-.8.3-1.6.4-2 .8-.2.2-.1.7-.4.9-.5.3-1.4-.1-2.3-.1-1 0-1.8 1.2-3.9 1.2s-2.9-1.2-3.9-1.2c-.9 0-1.8.4-2.3.1-.3-.2-.2-.7-.4-.9-.4-.4-1.2-.5-2-.8-.5-.2-.5-.8 0-.9 1.6-.4 3.1-1.6 3.6-3.2-.5-.5-1.5-.8-2.3-1.4-.5-.4 0-1.1.6-.9.5.2 1.1.4 1.7.2V8.2C7 5.2 9 3 12 3z"/></svg>' },
+    { id: 'facebook', name: 'Facebook', userLabel: 'Username or email', placeholder: 'username or email',
+      icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 8.5H17V5h-2.5A3.5 3.5 0 0 0 11 8.5V11H8.5v3.5H11V21h3.5v-6.5H17l.5-3.5h-3V9a.5.5 0 0 1 .5-.5z"/></svg>' },
+    { id: 'google', name: 'Google Account Manager', userLabel: 'Google email', placeholder: 'name@gmail.com',
+      icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12.2c0 4.8-3.3 8-8.5 8a8.2 8.2 0 1 1 5.6-14.2"/><path d="M20.5 12.2H12.3"/></svg>' }
+  ];
+  const socialShown = {};
+  let socialEditing = null;
+
+  function socialKey() { return 'webs_vault_social_' + currentClient; }
+  function loadSocial() {
+    try { const v = JSON.parse(localStorage.getItem(socialKey()) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; }
+  }
+  function saveSocial(data) {
+    try { localStorage.setItem(socialKey(), JSON.stringify(data)); return true; } catch (e) { showToast('Could not save — storage is full'); return false; }
+  }
+
+  function renderSocial() {
+    const grid = $('social-grid');
+    if (!grid) return;
+    const data = loadSocial();
+    grid.innerHTML = SOCIAL_SLOTS.map((s) => {
+      const v = data[s.id];
+      const filled = !!(v && (v.user || v.pass));
+      const head = '<div class="social-card-top"><div class="social-id"><span class="social-ico">' + s.icon + '</span><div><div class="social-name">' + s.name + '</div>' +
+        (filled ? '' : '<div class="social-empty">Not added yet</div>') + '</div></div>';
+      if (socialEditing === s.id) {
+        return '<div class="social-card" data-social="' + s.id + '">' + head + '</div>' +
+          '<div class="social-form">' +
+            '<label class="acct-field"><span class="acct-label">' + s.userLabel + '</span><input class="acct-input" type="text" autocomplete="off" data-social-user placeholder="' + esc(s.placeholder) + '" value="' + esc((v && v.user) || '') + '"></label>' +
+            '<label class="acct-field"><span class="acct-label">Password</span><input class="acct-input" type="password" autocomplete="new-password" data-social-pass placeholder="Password" value="' + esc((v && v.pass) || '') + '"></label>' +
+            '<div class="social-form-actions"><button class="btn sm" type="button" data-social-cancel>Cancel</button><button class="btn sm primary" type="button" data-social-save>Save</button></div>' +
+            (filled ? '<button class="acct-link social-remove" type="button" data-social-remove>Remove</button>' : '') +
+          '</div></div>';
+      }
+      if (!filled) {
+        return '<div class="social-card" data-social="' + s.id + '">' + head + '<button class="btn sm" type="button" data-social-edit>Add</button></div></div>';
+      }
+      const shown = !!socialShown[s.id];
+      return '<div class="social-card" data-social="' + s.id + '">' + head + '<button class="btn sm" type="button" data-social-edit>Edit</button></div>' +
+        '<div class="social-rows">' +
+          '<div class="kv-row"><span class="kv-key">' + s.userLabel + '</span><span class="kv-val">' + esc(v.user || '—') + '</span></div>' +
+          '<div class="kv-row"><span class="kv-key">Password</span><span class="kv-val mono">' + (v.pass ? (shown ? esc(v.pass) : '••••••••••') : '—') + '</span></div>' +
+        '</div>' +
+        '<div class="social-actions">' +
+          (v.pass ? '<button class="btn sm" type="button" data-social-show>' + (shown ? 'Hide' : 'Show') + '</button>' : '') +
+          '<button class="btn sm accent-outline" type="button" data-social-copy>Copy</button>' +
+        '</div></div>';
+    }).join('');
+  }
+
+  (function bindSocial() {
+    const grid = $('social-grid');
+    if (!grid) return;
+    grid.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-social]');
+      if (!card) return;
+      const id = card.dataset.social;
+      const slot = SOCIAL_SLOTS.find((s) => s.id === id);
+      const data = loadSocial();
+      if (e.target.closest('[data-social-edit]')) {
+        socialEditing = id; renderSocial();
+        const inp = grid.querySelector('[data-social="' + id + '"] [data-social-user]');
+        if (inp) inp.focus();
+      } else if (e.target.closest('[data-social-cancel]')) {
+        socialEditing = null; renderSocial();
+      } else if (e.target.closest('[data-social-save]')) {
+        const user = card.querySelector('[data-social-user]').value.trim();
+        const pass = card.querySelector('[data-social-pass]').value;
+        if (!user && !pass) { showToast('Enter a username or password'); return; }
+        data[id] = { user: user, pass: pass };
+        if (saveSocial(data)) { socialEditing = null; renderSocial(); showToast(slot.name + ' saved ✓'); }
+      } else if (e.target.closest('[data-social-remove]')) {
+        delete data[id];
+        if (saveSocial(data)) { socialEditing = null; delete socialShown[id]; renderSocial(); showToast(slot.name + ' removed'); }
+      } else if (e.target.closest('[data-social-show]')) {
+        socialShown[id] = !socialShown[id]; renderSocial();
+      } else if (e.target.closest('[data-social-copy]')) {
+        const v = data[id] || {};
+        copyText(slot.name + ' — ' + slot.userLabel + ': ' + (v.user || '') + ' | Password: ' + (v.pass || ''), slot.name + ' login copied ✓');
+      }
+    });
+  })();
+
+
+  // ===================== webs-v19: photo Draw / Mark up =====================
+  let markupSaved = false;
+  const mk = { img: null, strokes: [], color: '#E5484D', size: 6, drawing: null };
+
+  function mkCanvas() { return $('markup-canvas'); }
+
+  function mkRedraw() {
+    const cv = mkCanvas();
+    if (!cv || !mk.img) return;
+    const ctx = cv.getContext('2d');
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(mk.img, 0, 0, cv.width, cv.height);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    mk.strokes.forEach((st) => {
+      if (!st.pts.length) return;
+      ctx.strokeStyle = st.color;
+      ctx.fillStyle = st.color;
+      ctx.lineWidth = st.size;
+      if (st.pts.length === 1) {
+        ctx.beginPath(); ctx.arc(st.pts[0].x, st.pts[0].y, st.size / 2, 0, Math.PI * 2); ctx.fill();
+        return;
+      }
+      ctx.beginPath();
+      ctx.moveTo(st.pts[0].x, st.pts[0].y);
+      for (let i = 1; i < st.pts.length; i++) ctx.lineTo(st.pts[i].x, st.pts[i].y);
+      ctx.stroke();
+    });
+  }
+
+  function openMarkup(file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        mk.img = img;
+        mk.strokes = [];
+        markupSaved = false;
+        const cv = mkCanvas();
+        const maxSide = 1400;
+        const k = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+        cv.width = Math.round(img.naturalWidth * k);
+        cv.height = Math.round(img.naturalHeight * k);
+        $('markup').hidden = false;
+        $('markup-hint').textContent = 'Draw on the photo to circle or mark what should change, then tap Save.';
+        $('markup-hint').classList.remove('saved');
+        mkRedraw();
+      };
+      img.onerror = () => showToast('Could not read that image');
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function closeMarkup() {
+    mk.img = null; mk.strokes = []; markupSaved = false;
+    if ($('markup')) $('markup').hidden = true;
+  }
+
+  (function bindMarkup() {
+    const cv = mkCanvas();
+    if (!cv) return;
+    const pt = (e) => {
+      const r = cv.getBoundingClientRect();
+      return { x: (e.clientX - r.left) * (cv.width / r.width), y: (e.clientY - r.top) * (cv.height / r.height) };
+    };
+    cv.addEventListener('pointerdown', (e) => {
+      if (!mk.img) return;
+      e.preventDefault();
+      try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+      const r = cv.getBoundingClientRect();
+      mk.drawing = { color: mk.color, size: mk.size * (cv.width / r.width), pts: [pt(e)] };
+      mk.strokes.push(mk.drawing);
+      mkRedraw();
+    });
+    cv.addEventListener('pointermove', (e) => {
+      if (!mk.drawing) return;
+      e.preventDefault();
+      mk.drawing.pts.push(pt(e));
+      mkRedraw();
+    });
+    const end = () => {
+      if (!mk.drawing) return;
+      mk.drawing = null;
+      markupSaved = false;
+      $('markup-hint').classList.remove('saved');
+    };
+    cv.addEventListener('pointerup', end);
+    cv.addEventListener('pointercancel', end);
+
+    document.querySelectorAll('[data-mk-color]').forEach((b) => b.addEventListener('click', () => {
+      mk.color = b.dataset.mkColor;
+      document.querySelectorAll('[data-mk-color]').forEach((o) => {
+        o.classList.toggle('active', o === b);
+        o.setAttribute('aria-checked', o === b ? 'true' : 'false');
+      });
+    }));
+    $('markup-size').addEventListener('input', (e) => { mk.size = Number(e.target.value) || 6; });
+    $('markup-undo').addEventListener('click', () => { mk.strokes.pop(); mkRedraw(); markupSaved = false; });
+    $('markup-clear').addEventListener('click', () => { mk.strokes = []; mkRedraw(); markupSaved = false; $('markup-hint').classList.remove('saved'); });
+    $('markup-remove').addEventListener('click', () => {
+      $('photo-input').value = '';
+      $('photo-label').textContent = 'Add photo';
+      closeMarkup();
+    });
+    $('markup-save').addEventListener('click', () => {
+      if (!mk.img) return;
+      mkRedraw();
+      markupSaved = true;
+      $('photo-label').textContent = mk.strokes.length ? 'Photo + mark-up attached ✓' : 'Photo attached ✓';
+      $('markup-hint').textContent = mk.strokes.length ? 'Mark-up saved ✓ — it will go with your photo.' : 'Photo saved ✓';
+      $('markup-hint').classList.add('saved');
+      showToast('Mark-up saved ✓');
+    });
+  })();
+
+  // ===================== webs-v19: Send Request confirmation =====================
+  function showConfirm() {
+    const ov = $('confirm-overlay');
+    ov.hidden = false;
+    ov.classList.remove('play');
+    void ov.offsetWidth;
+    requestAnimationFrame(() => { ov.classList.add('show', 'play'); });
+    setTimeout(() => { const d = $('confirm-done'); if (d) d.focus({ preventScroll: true }); }, 400);
+  }
+  function hideConfirm() {
+    const ov = $('confirm-overlay');
+    ov.classList.remove('show');
+    setTimeout(() => { ov.hidden = true; ov.classList.remove('play'); }, 350);
+  }
+  $('confirm-done').addEventListener('click', hideConfirm);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('confirm-overlay').hidden) hideConfirm(); });
+
   // Init
+  document.body.setAttribute('data-screen', 'home');
   applyClient(currentClient);
   applyTheme(LOCKED ? LOCKED.theme : (CLIENT_THEME[currentClient] || 'crimson'));
   applyMode(currentMode);
