@@ -1,10 +1,10 @@
 (() => {
   const THEME_COLORS = {
-    obsidian: '#F6F7F9',
-    navy: '#F4F7FB',
-    ivory: '#F8F8F6',
-    crimson: '#FAF8F5',
-    'navy-gold': '#F6F8F7'
+    obsidian: '#F6F5F2',
+    navy: '#F6F5F2',
+    ivory: '#F6F5F2',
+    crimson: '#F6F5F2',
+    'navy-gold': '#F6F5F2'
   };
 
   const CLIENT_THEME = { bd: 'obsidian', awtar: 'crimson', gb: 'navy-gold', ceo: 'ivory' };
@@ -67,9 +67,17 @@
       ],
       email: 'info@awtarmusic.com',
       pass: 'Unlocked after private client login',
+      name: 'Awtar Music Institute',
       logo: './assets/awtar-emblem.png',
       invertOnLight: false,
       subscribed: true,
+      planKey: 'addup',
+      trialStart: '2026-12-18',
+      trialEnd: '2026-12-25',
+      careName: 'Add Up · <span class="num">AED 3,000</span>',
+      invoicePlan: 'Add Up · Existing Website Upgrade',
+      invoiceAmount: 'AED 3,000',
+      invoiceStatus: 'Active',
       leads: '38',
       visits: '1,840',
       uptime: '99.9%',
@@ -163,7 +171,55 @@
   }
   let passVisible = false;
   let ceoSupportPreviewLocked = false;
-  const SUPPORT_WA = 'https://wa.me/971542779840?text=Hello%20Ali%2C%20I%20need%20support%20for%20my%20website.';
+  let ceoTrialPreviewLocked = false;
+
+  const PLAN_DELIVERABLES = {
+    addup: [
+      'Existing website redesign & mobile/desktop layout polish',
+      'Full IT setup: domain, DNS, business email & SSL security',
+      'Managed cloud hosting & daily automated site backups',
+      '7-Day Complimentary Care & Edits Trial (Dec 18 – Dec 25, 2026)',
+      'Priority Direct Support via WhatsApp & Webs Portal'
+    ],
+    paused: [
+      'Live website uptime & SSL certificate monitoring',
+      'Full Ownership Vault & downloadable site backup access',
+      'Resume Monthly Care anytime to unlock Edits & Direct Support'
+    ],
+    flagship: [
+      'Managed website, cloud hosting, SSL & daily automated backups',
+      'Unlimited edits, staging previews & one-tap CEO GO publishing',
+      'Google Business sync, lead tracking & multi-client portal control'
+    ],
+    standard: [
+      'Managed hosting, SSL renewal & daily automated backups',
+      'Essential technical care, uptime & security monitoring',
+      'Dedicated Friday support (9 AM – 5 PM UAE)'
+    ]
+  };
+
+  function getTrialState(c) {
+    if (!c || !c.trialEnd) return null;
+    const end = new Date(c.trialEnd + 'T23:59:59+04:00');
+    const now = new Date();
+    const diffDays = Math.floor((end.getTime() - now.getTime()) / (24 * 3600 * 1000));
+    const expired = diffDays <= 0;
+    return {
+      expired: expired,
+      daysLeft: Math.max(0, diffDays),
+      label: expired ? 'Care Trial Ended · Dec 25, 2026' : (diffDays + ' ' + (diffDays === 1 ? 'day' : 'days') + ' left · Ends Dec 25, 2026')
+    };
+  }
+
+  function isTrialLocked() {
+    if (currentClient === 'ceo' && ceoTrialPreviewLocked) return true;
+    const c = CLIENTS[currentClient];
+    if (!c || !c.trialEnd) return false;
+    if (ceoTrialPreviewLocked) return true;
+    const ts = getTrialState(c);
+    return !!(ts && ts.expired);
+  }
+  const SUPPORT_WA = 'https://wa.me/971552335511?text=Hello%20Ali%2C%20I%20need%20support%20for%20my%20website.';
   const LOCK_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   let CHAT_ICON = '';
 
@@ -211,6 +267,8 @@
     }
     const prev = $('ceo-support-preview');
     if (prev) prev.style.display = (!LOCKED && currentClient === 'ceo') ? 'block' : 'none';
+    const tPrev = $('ceo-trial-preview');
+    if (tPrev) tPrev.style.display = (!LOCKED && (currentClient === 'ceo' || currentClient === 'awtar')) ? 'block' : 'none';
   }
 
   const $ = (id) => document.getElementById(id);
@@ -281,12 +339,49 @@
     logo.classList.toggle('gb-logo', key === 'gb');
     logo.classList.toggle('bd-logo', key === 'bd' || key === 'ceo');
     logo.alt = c.name || 'Client logo';
+    const trial = getTrialState(c);
+    const locked = isTrialLocked();
     $('care-plan-name').innerHTML = c.careName || '01 Standard · <span class="num">AED 975</span>/mo';
     if ($('invoice-plan')) {
       $('invoice-plan').textContent = c.invoicePlan || 'Standard Care Plan · Monthly';
       $('invoice-amount').textContent = c.invoiceAmount || 'AED 975';
+      if ($('invoice-status')) $('invoice-status').textContent = c.invoiceStatus || (c.subscribed === false ? 'Paused' : 'Paid');
+      if ($('invoice-due-label') && $('invoice-due-val')) {
+        if (trial) {
+          $('invoice-due-label').textContent = 'Care Trial';
+          $('invoice-due-val').innerHTML = '<span class="num">' + esc(locked ? 'Care Trial Ended · Dec 25, 2026' : trial.label) + '</span>';
+        } else if (c.subscribed === false) {
+          $('invoice-due-label').textContent = 'Status';
+          $('invoice-due-val').textContent = 'Paused · Resume anytime';
+        } else if (key === 'gb' || key === 'ceo') {
+          $('invoice-due-label').textContent = 'Billing';
+          $('invoice-due-val').textContent = 'Internal · CEO Managed';
+        } else {
+          $('invoice-due-label').textContent = 'Due date';
+          $('invoice-due-val').innerHTML = '<span class="num">1st</span> of each month';
+        }
+      }
+      if ($('invoice-included-list')) {
+        const items = c.planKey === 'addup' ? PLAN_DELIVERABLES.addup
+          : (c.subscribed === false ? PLAN_DELIVERABLES.paused
+          : ((key === 'gb' || key === 'ceo') ? PLAN_DELIVERABLES.flagship : PLAN_DELIVERABLES.standard));
+        const chkSvg = '<svg class="chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+        $('invoice-included-list').innerHTML = items.map((it) => '<li>' + chkSvg + '<span>' + esc(it) + '</span></li>').join('');
+      }
     }
-    $('care-plan-desc').innerHTML = c.careDesc || 'Next invoice due <span class="num">1 Jan 2027</span> · Friday support, <span class="num">9 AM – 5 PM</span>.';
+    if (trial) {
+      $('care-plan-desc').innerHTML = locked
+        ? '7-Day Care Trial completed · Live website, Vault &amp; Billing remain open. Choose a monthly plan to resume edits.'
+        : '7-Day Complimentary Care Trial · <span class="num">' + esc(trial.label) + '</span>.';
+    } else {
+      $('care-plan-desc').innerHTML = c.careDesc || 'Next invoice due <span class="num">1 Jan 2027</span> · Friday support, <span class="num">9 AM – 5 PM</span>.';
+    }
+    if ($('edits-trial-lock') && $('edit-panel-request')) {
+      $('edits-trial-lock').hidden = !locked;
+      $('edit-panel-request').style.display = locked ? 'none' : '';
+    }
+    if (typeof updateUpdatesDot === 'function') updateUpdatesDot();
+    if (typeof renderBillingArchive === 'function') renderBillingArchive();
 
     $('home-domain').textContent = c.domain;
     $('home-growth').textContent = c.growth;
@@ -355,13 +450,10 @@
 
   function runLoader() {
     const loader = $('loader');
-    const welcome = $('loader-welcome');
-    const text = $('loader-welcome-text');
+    if (!loader) return;
     loaderClearTimers();
     loader.classList.remove('hidden', 'fade-out', 'play');
-    welcome.classList.remove('show');
-    text.textContent = '';
-    void loader.offsetWidth; // restart CSS animations
+    void loader.offsetWidth;
     loader.classList.add('play');
 
     let done = false;
@@ -370,22 +462,13 @@
       done = true;
       loaderClearTimers();
       loader.classList.add('fade-out');
-      loaderTimers.push(setTimeout(() => loader.classList.add('hidden'), 580));
+      loaderTimers.push(setTimeout(() => loader.classList.add('hidden'), 480));
     }
 
-    // Click / tap anywhere skips immediately
+    // Click / tap anywhere skips with the same smooth cross-fade
     loader.onclick = fadeOut;
-
-    const word = 'Welcome';
-    const perLetter = 90;
-    loaderTimers.push(setTimeout(() => {
-      welcome.classList.add('show');
-      for (let i = 1; i <= word.length; i++) {
-        loaderTimers.push(setTimeout(() => { text.textContent = word.slice(0, i); }, (i - 1) * perLetter));
-      }
-      // After the last letter, the cursor keeps blinking ~1.35s, then fade
-      loaderTimers.push(setTimeout(fadeOut, (word.length - 1) * perLetter + 1350));
-    }, 1700));
+    // Hold cleanly ~1.35s so globe + emerald pulse + Webs + tagline settle, then cross-fade smoothly
+    loaderTimers.push(setTimeout(fadeOut, 1350));
   }
 
   // Live time-of-day greeting (user's local clock)
@@ -495,18 +578,18 @@
     if (btn) btn.classList.add('spinning');
     showToast('Refreshing Webs...');
     try {
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.unregister().catch(() => {})));
+      }
       if ('caches' in window) {
         const keys = await caches.keys();
         await Promise.all(keys.map((k) => caches.delete(k)));
       }
-      if ('serviceWorker' in navigator) {
-        const regs = await navigator.serviceWorker.getRegistrations();
-        await Promise.all(regs.map((r) => r.update().catch(() => {})));
-      }
     } catch (e) {}
     const u = new URL(location.href);
-    u.searchParams.set('_r', Date.now().toString(36));
-    location.replace(u.toString());
+    u.searchParams.set('_r', String(Date.now()));
+    window.location.replace(u.toString());
   }
   if ($('refresh-app-btn')) $('refresh-app-btn').addEventListener('click', () => hardRefreshApp($('refresh-app-btn')));
   if ($('drawer-refresh-btn')) $('drawer-refresh-btn').addEventListener('click', () => hardRefreshApp($('drawer-refresh-btn')));
@@ -535,7 +618,7 @@
     const photo = $('photo-input').files && $('photo-input').files.length > 0;
     let text = 'Webs — Edit Request\nClient: ' + clientName + '\nPage: ' + page + '\nLink: ' + p.url + '\nRequest: ' + note;
     if (photo) text += markupSaved ? '\n(Photo with my mark-up ready to attach in WhatsApp)' : '\n(Photo ready to attach in WhatsApp)';
-    const waUrl = 'https://wa.me/971542779840?text=' + encodeURIComponent(text);
+    const waUrl = 'https://wa.me/971552335511?text=' + encodeURIComponent(text);
     $('send-edit-btn').dataset.waUrl = waUrl;
     $('req-status-badge').textContent = 'Sent · Working on it';
     if ($('edit-sent-summary')) $('edit-sent-summary').textContent = 'Request: ' + page + ' · ' + prettyUrl(p.url);
@@ -660,7 +743,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=22').catch(() => {});
     });
   }
 
@@ -1060,6 +1143,8 @@ function avatarSvg(id) {
           '<label class="acct-field"><span class="acct-label">Password</span><input class="acct-input" type="password" autocomplete="new-password" data-social-pass placeholder="Password"></label>' +
           '<div class="social-form-actions"><button class="btn sm" type="button" data-custom-cancel>Cancel</button><button class="btn sm primary" type="button" data-custom-save>Save</button></div>' +
         '</div></div>';
+    } else {
+      html += '<button class="social-card social-add-tile" type="button" data-social-add-tile><span class="social-add-plus" aria-hidden="true">+</span><span>Add Custom Account</span></button>';
     }
     grid.innerHTML = html;
   }
@@ -1067,13 +1152,13 @@ function avatarSvg(id) {
   (function bindSocial() {
     const grid = $('social-grid');
     if (!grid) return;
-    const addBtn = $('social-add-custom');
-    if (addBtn) addBtn.addEventListener('click', () => {
-      customAdding = true; socialEditing = null; renderSocial();
-      const inp = grid.querySelector('[data-custom-name]');
-      if (inp) { inp.focus(); inp.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
-    });
     grid.addEventListener('click', (e) => {
+      if (e.target.closest('[data-social-add-tile]')) {
+        customAdding = true; socialEditing = null; renderSocial();
+        const inp = grid.querySelector('[data-custom-name]');
+        if (inp) { inp.focus(); inp.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+        return;
+      }
       const card = e.target.closest('[data-social]');
       if (!card) return;
       const id = card.dataset.social;
@@ -1531,7 +1616,7 @@ function avatarSvg(id) {
     if (!modal) return;
     const PACKAGES = {
       startup: { label: 'Start Up — AED 5,000 (3 milestones)', terms: 'One-time AED 5,000, paid in 3 milestones: AED 2,000 · AED 2,000 · AED 1,000.' },
-      addup: { label: 'Add Up — Custom', terms: 'Existing website redesign, redirect and full IT setup. Price as quoted in writing by Webs.' },
+      addup: { label: 'Add Up — AED 3,000 (one-time)', terms: 'One-time AED 3,000 for existing website redesign, redirect and full IT setup.' },
       standard: { label: 'Standard — AED 975/mo', terms: 'Monthly plan, AED 975 per month, due on the 1st of each month.' },
       premium: { label: 'Premium — AED 1,750/mo', terms: 'Monthly plan, AED 1,750 per month, due on the 1st of each month.' },
       premiumplus: { label: 'Premium Plus — AED 4,000/mo', terms: 'Monthly plan, AED 4,000 per month, due on the 1st of each month.' },
@@ -1545,7 +1630,174 @@ function avatarSvg(id) {
       ['Tamper-Proof Signature & Governing Law', 'This Agreement is executed electronically under the UAE Electronic Transactions Law (Federal Decree-Law No. 46 of 2021). The drawn signature, signer details, Agreement ID and UAE (UTC+4) timestamp form the proof record of acceptance. This Agreement is governed by the laws of the United Arab Emirates and the Courts of the United Arab Emirates.']
     ];
     const pad = $('agr-pad');
-    let strokes = [], cur = null, draftId = null, draftTime = null, signed = false;
+    let strokes = [], cur = null, draftId = null, draftTime = null, signed = false, attachedLicenceName = '';
+    const loadScript = (src) => new Promise((res, rej) => {
+      if (document.querySelector('script[src="' + src + '"]')) return res();
+      const s = document.createElement('script'); s.src = src; s.async = true;
+      s.onload = () => res(); s.onerror = () => rej(new Error('load failed'));
+      document.head.appendChild(s);
+    });
+
+    function parseUaeLicence(raw) {
+      const text = String(raw || '').replace(/\r/g, '\n');
+      const flat = text.replace(/\s+/g, ' ').trim();
+      const out = {};
+      const licMatch = flat.match(/(?:Licen[cs]e\s*(?:No\.?|Number)|Registration\s*No\.?|DED\s*No\.?|SEDD\s*No\.?)\s*[:#\-]?\s*([A-Z]{0,4}[-\/]?\d{5,12})/i)
+        || flat.match(/\b(CN-\d{5,10}|DED-\d{5,10}|SEDD-\d{5,10})\b/i);
+      if (licMatch) out.licence = licMatch[1].trim();
+      const compMatch = text.match(/(?:Trade\s*Name|Commercial\s*Name|Company\s*Name|Establishment\s*Name)\s*[:\-]?\s*([^\n]{3,90})/i);
+      if (compMatch) out.company = compMatch[1].replace(/\s{2,}.*/, '').trim();
+      const nameMatch = text.match(/(?:Manager\s*Name|Owner\s*Name|Authorized\s*Signatory|Managing\s*Director|Partner\s*Name|Manager)\s*[:\-]?\s*([A-Za-z][A-Za-z .'-]{2,55})/i);
+      if (nameMatch) out.name = nameMatch[1].trim();
+      const emailMatch = flat.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+      if (emailMatch) out.email = emailMatch[0].toLowerCase();
+      const phoneMatch = flat.match(/(?:\+971|00971|0)(?:\s*[-.]?\s*)(?:5[024568]\d|4\d|6\d|2\d)(?:\s*[-.]?\s*)\d{3}(?:\s*[-.]?\s*)\d{3,4}/);
+      if (phoneMatch) out.whatsapp = phoneMatch[0].replace(/\s+/g, ' ').trim();
+      const domMatch = flat.match(/\b(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+\.(?:ae|com|net|org|co))\b/i);
+      if (domMatch && !/@/.test(domMatch[0])) out.domain = domMatch[1].toLowerCase();
+      return out;
+    }
+
+    async function handleLicenceFile(file) {
+      if (!file) return;
+      attachedLicenceName = file.name;
+      const zone = $('agr-licence-drop');
+      const status = $('agr-upload-status');
+      if (zone) zone.classList.add('filled');
+      if (/\.pdf$/i.test(file.name) || file.type === 'application/pdf') {
+        if (status) status.textContent = 'Reading ' + file.name + '...';
+        try {
+          await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+          if (window.pdfjsLib) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            const buf = await file.arrayBuffer();
+            const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+            let fullText = '';
+            const maxPages = Math.min(pdf.numPages, 4);
+            for (let p = 1; p <= maxPages; p++) {
+              const page = await pdf.getPage(p);
+              const tc = await page.getTextContent();
+              fullText += tc.items.map((it) => it.str).join(' ') + '\n';
+            }
+            const parsed = parseUaeLicence(fullText);
+            let filled = 0;
+            if (parsed.company) { $('agr-company').value = parsed.company; filled++; }
+            if (parsed.licence) { $('agr-licence').value = parsed.licence; filled++; }
+            if (parsed.name) { $('agr-name').value = parsed.name; filled++; }
+            if (parsed.email) { $('agr-email').value = parsed.email; filled++; }
+            if (parsed.whatsapp) { $('agr-whatsapp').value = parsed.whatsapp; filled++; }
+            if (parsed.domain) { $('agr-domain').value = parsed.domain; filled++; }
+            if (status) status.textContent = filled > 0
+              ? 'Auto-filled ' + filled + ' field' + (filled === 1 ? '' : 's') + ' from ' + file.name + ' — please review below.'
+              : 'Attached ' + file.name + ' (scanned PDF) — please verify details below.';
+            showToast(filled > 0 ? 'Auto-filled ' + filled + ' fields from Trade Licence ✓' : 'Trade Licence attached ✓');
+            return;
+          }
+        } catch (e) {}
+      }
+      if (status) status.textContent = 'Attached ' + file.name + ' — please verify details below.';
+      showToast('Trade Licence attached ✓');
+    }
+
+    const licInput = $('agr-licence-file');
+    const licDrop = $('agr-licence-drop');
+    if (licInput) licInput.addEventListener('change', (e) => handleLicenceFile(e.target.files && e.target.files[0]));
+    if (licDrop) {
+      licDrop.addEventListener('dragover', (e) => { e.preventDefault(); licDrop.classList.add('dragover'); });
+      licDrop.addEventListener('dragleave', () => licDrop.classList.remove('dragover'));
+      licDrop.addEventListener('drop', (e) => {
+        e.preventDefault(); licDrop.classList.remove('dragover');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleLicenceFile(e.dataTransfer.files[0]);
+      });
+    }
+
+    async function downloadRealPdf(rec) {
+      try {
+        await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+        if (window.jspdf && window.jspdf.jsPDF) {
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+          const pk = PACKAGES[rec.package] || { label: rec.packageLabel || '', terms: '' };
+          let y = 18;
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(20); doc.text('Webs', 15, y);
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(100);
+          doc.text('Your empire. Our wire.', 15, y + 5);
+          doc.text('Agreement ID: ' + rec.id, 195, y - 1, { align: 'right' });
+          doc.text('Signed: ' + rec.signedAt, 195, y + 4, { align: 'right' });
+          y += 10; doc.setDrawColor(30); doc.setLineWidth(0.4); doc.line(15, y, 195, y);
+          y += 9; doc.setTextColor(20); doc.setFont('helvetica', 'bold'); doc.setFontSize(13);
+          doc.text('Service, Payment & IP Protection Agreement', 105, y, { align: 'center' });
+          y += 8; doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
+          const rows = [
+            ['Full Name', rec.name],
+            ['Company Name', rec.company],
+            ['Trade Licence / ID', rec.licence || '—'],
+            ['Attached Licence File', rec.licenceFile || '—'],
+            ['Email', rec.email || '—'],
+            ['WhatsApp', rec.whatsapp || '—'],
+            ['Domain', rec.domain || '—'],
+            ['Package', pk.label],
+            ['Payment Terms', pk.terms]
+          ];
+          rows.forEach(([k, v]) => {
+            doc.setFont('helvetica', 'bold'); doc.text(k + ':', 15, y);
+            doc.setFont('helvetica', 'normal');
+            const wrapped = doc.splitTextToSize(String(v || '—'), 130);
+            doc.text(wrapped, 62, y);
+            y += Math.max(5.5, wrapped.length * 4.6);
+          });
+          y += 4; doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.text('Terms & Conditions', 15, y); y += 5;
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(8.2);
+          CLAUSES.forEach((c, idx) => {
+            const block = (idx + 1) + '. ' + c[0] + ': ' + c[1];
+            const lines = doc.splitTextToSize(block, 180);
+            if (y + lines.length * 3.8 > 250) { doc.addPage(); y = 18; }
+            doc.text(lines, 15, y);
+            y += lines.length * 3.8 + 2.5;
+          });
+          if (y > 238) { doc.addPage(); y = 20; }
+          y += 4;
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(9);
+          doc.text('Client Signature', 15, y);
+          doc.text('For Webs (Provider)', 115, y);
+          if (rec.signature && rec.signature.startsWith('data:image/')) {
+            try { doc.addImage(rec.signature, 'PNG', 15, y + 2, 70, 22); } catch (e) {}
+          }
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.text('Webs™', 115, y + 18);
+          doc.setDrawColor(60); doc.line(15, y + 25, 90, y + 25); doc.line(115, y + 25, 190, y + 25);
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5);
+          doc.text(rec.name + ' · ' + rec.company, 15, y + 30);
+          doc.text('Authorised Signatory · Your empire. Our wire.', 115, y + 30);
+          doc.setFontSize(7.5); doc.setTextColor(110);
+          doc.text('Executed electronically under UAE Federal Decree-Law No. 46 of 2021 · ' + rec.id + ' · ' + rec.signedAt, 105, 287, { align: 'center' });
+          doc.save('Webs-Agreement-' + rec.id + '.pdf');
+          return true;
+        }
+      } catch (e) {}
+      printRecord(rec);
+      return false;
+    }
+
+    function sendAgreementCopyToCeo(rec) {
+      const payload = {
+        _subject: 'Webs Signed Agreement: ' + rec.id + ' — ' + rec.company,
+        agreement_id: rec.id,
+        signed_at_uae: rec.signedAt,
+        client_name: rec.name,
+        company_name: rec.company,
+        trade_licence_no: rec.licence || 'Not provided',
+        attached_licence_file: rec.licenceFile || 'None',
+        email: rec.email || 'Not provided',
+        whatsapp: rec.whatsapp || 'Not provided',
+        domain: rec.domain || 'Not provided',
+        package: rec.packageLabel
+      };
+      return fetch('https://formsubmit.co/ajax/itssauceyboii21@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then((r) => r.ok).catch(() => false);
+    }
 
     function uaeNow(d) {
       d = d || new Date();
@@ -1685,7 +1937,7 @@ function avatarSvg(id) {
       setTimeout(() => { try { window.print(); } catch (e) {} setTimeout(cleanup, 1500); }, 120);
     }
 
-    $('agr-save').addEventListener('click', () => {
+    $('agr-save').addEventListener('click', async () => {
       const name = $('agr-name').value.trim();
       const company = $('agr-company').value.trim();
       if (!name) return err('Please enter your full name.');
@@ -1696,32 +1948,124 @@ function avatarSvg(id) {
       const pkg = $('agr-package').value;
       const rec = {
         id: draftId, signedAt: draftTime, iso: new Date().toISOString(), client: currentClient,
-        name: name, company: company, licence: $('agr-licence').value.trim(), email: $('agr-email').value.trim(),
-        whatsapp: $('agr-whatsapp').value.trim(), domain: $('agr-domain').value.trim(),
+        name: name, company: company, licence: $('agr-licence').value.trim(), licenceFile: attachedLicenceName || '',
+        email: $('agr-email').value.trim(), whatsapp: $('agr-whatsapp').value.trim(), domain: $('agr-domain').value.trim(),
         package: pkg, packageLabel: (PACKAGES[pkg] || {}).label || pkg, agreed: true, signature: signatureImage()
       };
       const list = loadAgr(); list.unshift(rec);
       if (!saveAgr(list)) return;
       renderHistory();
-      showToast('Agreement ' + rec.id + ' signed & saved ✓');
-      printRecord(rec);
+      renderBillingArchive();
+      showToast('Agreement ' + rec.id + ' signed & downloading PDF ✓');
+      downloadRealPdf(rec);
+      const waSummary = 'Webs Signed Agreement\nID: ' + rec.id + '\nClient: ' + rec.name + ' (' + rec.company + ')\nLicence: ' + (rec.licence || '—') + '\nPackage: ' + rec.packageLabel + '\nSigned: ' + rec.signedAt;
+      if ($('agr-wa-copy')) $('agr-wa-copy').href = 'https://wa.me/971552335511?text=' + encodeURIComponent(waSummary);
+      if ($('agr-delivery') && $('agr-delivery-text')) {
+        $('agr-delivery').hidden = false;
+        $('agr-delivery-text').textContent = 'PDF downloaded & sending official copy to Webs CEO...';
+        const ok = await sendAgreementCopyToCeo(rec);
+        $('agr-delivery-text').textContent = ok
+          ? 'PDF downloaded & timestamped copy emailed to Webs CEO ✓'
+          : 'PDF downloaded & saved locally. Tap WhatsApp to send a copy directly.';
+      }
     });
 
     function renderHistory() {
       const list = loadAgr();
       const box = $('agr-history');
       if (!list.length) { box.innerHTML = '<div class="agr-history-empty">No signed agreements yet.</div>'; return; }
-      box.innerHTML = list.map((r, i) => '<div class="agr-history-item"><div><div class="agr-history-id num">' + esc(r.id) + '</div><div class="agr-history-sub">' + esc(r.packageLabel) + ' · <span class="num">' + esc(r.signedAt) + '</span></div></div><button class="btn sm" type="button" data-agr-reprint="' + i + '">Print / PDF</button></div>').join('');
+      box.innerHTML = list.map((r, i) => '<div class="agr-history-item"><div><div class="agr-history-id num">' + esc(r.id) + '</div><div class="agr-history-sub">' + esc(r.packageLabel) + (r.licenceFile ? ' · ' + esc(r.licenceFile) : '') + ' · <span class="num">' + esc(r.signedAt) + '</span></div></div><button class="btn sm" type="button" data-agr-reprint="' + i + '">Download PDF</button></div>').join('');
     }
+    window.renderBillingArchive = function renderBillingArchive() {
+      const wrap = $('billing-agr-archive');
+      const box = $('billing-agr-list');
+      const cnt = $('billing-agr-count');
+      if (!wrap || !box) return;
+      const list = loadAgr();
+      wrap.hidden = !(currentClient === 'ceo' || list.length > 0);
+      if (cnt) cnt.textContent = String(list.length);
+      if (!list.length) {
+        box.innerHTML = '<div class="agr-history-empty">Signed client agreements appear here automatically with timestamp, Trade Licence reference, and 1-tap PDF download.</div>';
+        return;
+      }
+      box.innerHTML = list.map((r, i) => '<div class="agr-history-item"><div><div class="agr-history-id num">' + esc(r.id) + ' · ' + esc(r.company) + '</div><div class="agr-history-sub">' + esc(r.packageLabel) + (r.licenceFile ? ' · ' + esc(r.licenceFile) : '') + ' · <span class="num">' + esc(r.signedAt) + '</span></div></div><button class="btn sm" type="button" data-billing-reprint="' + i + '">Download PDF</button></div>').join('');
+    };
     $('agr-history').addEventListener('click', (e) => {
       const b = e.target.closest('[data-agr-reprint]');
       if (!b) return;
       const rec = loadAgr()[+b.dataset.agrReprint];
-      if (rec) printRecord(rec);
+      if (rec) downloadRealPdf(rec);
     });
+    if ($('billing-agr-list')) {
+      $('billing-agr-list').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-billing-reprint]');
+        if (!b) return;
+        const rec = loadAgr()[+b.dataset.billingReprint];
+        if (rec) downloadRealPdf(rec);
+      });
+    }
     // Refresh history if the client view changes while open
     document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-set-client]')) setTimeout(() => { if (!modal.hidden) renderHistory(); }, 0); });
   })();
+
+  // ===================== webs-v22: Recent Updates Drawer & CEO Trial Preview =====================
+  const UPDATES_CADENCE = {
+    awtar: 'Monitored automatically under your Add Up + 7-Day Complimentary Care Trial.',
+    bd: 'Live uptime & SSL monitored automatically. Resume Monthly Care for weekly edits & lead follow-ups.',
+    gb: 'Monitored automatically under CEO Flagship — daily backups, lead tracking & instant staging.',
+    ceo: 'CEO Overview — tracking all active client sites, inquiries, edits & automated backups.'
+  };
+
+  function getClientUpdatesFeed(key) {
+    const c = CLIENTS[key] || CLIENTS.awtar;
+    const base = (c.updates || []).map((u) => ({ title: u.title, sub: u.sub, time: u.date, kind: 'ok' }));
+    const extra = key === 'awtar' ? [
+      { title: 'Add Up · AED 3,000 plan active', sub: '7-Day Complimentary Care Trial active (Dec 18 – Dec 25, 2026)', time: 'Today', kind: 'info' },
+      { title: 'Automated daily backup completed', sub: 'Full snapshot verified & encrypted in Ownership Vault', time: '04:00 AM', kind: 'ok' }
+    ] : [
+      { title: 'Automated daily backup completed', sub: 'Full snapshot verified & encrypted in Ownership Vault', time: '04:00 AM', kind: 'ok' },
+      { title: 'SSL & security scan passed', sub: 'HTTPS certificate valid · 0 vulnerabilities detected', time: 'Yesterday', kind: 'info' }
+    ];
+    return extra.concat(base);
+  }
+
+  function updateUpdatesDot() {
+    const dot = $('updates-dot');
+    if (!dot) return;
+    let seen = false;
+    try { seen = localStorage.getItem('webs_updates_read_' + currentClient) === 'v22'; } catch (e) {}
+    dot.hidden = seen;
+  }
+
+  function openUpdatesDrawer() {
+    const feed = $('updates-feed');
+    const cad = $('updates-cadence');
+    if (cad) cad.textContent = UPDATES_CADENCE[currentClient] || UPDATES_CADENCE.awtar;
+    if (feed) {
+      const items = getClientUpdatesFeed(currentClient);
+      feed.innerHTML = items.map((it) =>
+        '<div class="updates-item">' +
+          '<div class="updates-item-left"><span class="updates-item-dot ' + (it.kind === 'info' ? 'info' : '') + '"></span>' +
+          '<div><div class="updates-item-title">' + esc(it.title) + '</div><div class="updates-item-sub">' + esc(it.sub) + '</div></div></div>' +
+          '<span class="num updates-item-time">' + esc(it.time) + '</span>' +
+        '</div>'
+      ).join('');
+    }
+    try { localStorage.setItem('webs_updates_read_' + currentClient, 'v22'); } catch (e) {}
+    updateUpdatesDot();
+    openSheet('sheet-updates');
+  }
+
+  if ($('updates-btn')) $('updates-btn').addEventListener('click', openUpdatesDrawer);
+
+  document.querySelectorAll('[data-trial-preview]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      ceoTrialPreviewLocked = btn.dataset.trialPreview === 'locked';
+      document.querySelectorAll('[data-trial-preview]').forEach((b) => b.classList.toggle('active', b === btn));
+      applyClient(currentClient);
+      showToast(ceoTrialPreviewLocked ? 'Previewing Day-7 Post-Trial Lock' : 'Trial active preview restored');
+    });
+  });
 
   // Init
   document.body.setAttribute('data-screen', 'home');

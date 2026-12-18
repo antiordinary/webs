@@ -2140,3 +2140,572 @@ html[data-mode="dark"] .pkg-card.tone-titanium { border-color: rgba(214, 218, 22
   border-color: rgba(190, 196, 206, 0.55) !important;
 }
 .pkg-card.tone-titanium .badge { color: #E6E9EE !important; background: rgba(230, 233, 238, 0.08) !important; border-color: rgba(214, 218, 226, 0.35) !important; }
+
+
+/* ===================== webs-v22 ===================== */
+
+/* 1. Smooth GPU Loading Screen (zero typing stall, emerald light pulse, tagline, smooth cross-fade) */
+.loader {
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.loader.fade-out {
+  opacity: 0;
+  transform: scale(1.015);
+  pointer-events: none;
+}
+.loader.play .lg-outer { animation: loader-draw 0.58s cubic-bezier(0.45, 0, 0.25, 1) 0s forwards; }
+.loader.play .lg-meridian { animation: loader-draw 0.50s cubic-bezier(0.45, 0, 0.25, 1) 0.28s forwards; }
+.loader.play .lg-equator { animation: loader-draw 0.40s cubic-bezier(0.45, 0, 0.25, 1) 0.54s forwards; }
+.loader.play .loader-dot { animation: loader-dot-in 0.36s cubic-bezier(0.2, 0.9, 0.3, 1.25) 0.72s forwards; }
+
+.loader-pulse-ring {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.loader.play .loader-pulse-ring {
+  animation: loader-pulse-ring 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.82s forwards;
+}
+@keyframes loader-pulse-ring {
+  0% { opacity: 0.85; transform: scale(1); }
+  100% { opacity: 0; transform: scale(3.4); }
+}
+
+.loader-word {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.loader.play .loader-word {
+  animation: loader-text-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.66s forwards;
+}
+.loader-tagline {
+  margin-top: 8px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--ld-stroke);
+  opacity: 0;
+  transform: translateY(6px);
+}
+.loader.play .loader-tagline {
+  animation: loader-tagline-in 0.44s cubic-bezier(0.22, 1, 0.36, 1) 0.82s forwards;
+}
+@keyframes loader-text-in {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes loader-tagline-in {
+  to { opacity: 0.64; transform: translateY(0); }
+}
+
+/* 2. Windows PWA Window Controls Overlay + Ultra-slim 48px Desktop Top Bar */
+@media (min-width: 900px) {
+  .topnav {
+    height: max(48px, env(titlebar-area-height, 48px));
+    padding-left: env(titlebar-area-x, 0px);
+    width: env(titlebar-area-width, 100%);
+    -webkit-app-region: drag;
+    app-region: drag;
+  }
+  .topnav-inner {
+    height: max(48px, env(titlebar-area-height, 48px));
+  }
+  .topnav-tabs { height: 48px; }
+  .topnav-link { height: 48px; }
+  .topnav button, .topnav a, .topnav .mode-toggle {
+    -webkit-app-region: no-drag;
+    app-region: no-drag;
+  }
+  .topnav-controls #updates-btn { order: 4; }
+  .topnav-controls .account-btn-mobile { order: 5; }
+  .topnav-controls #open-switcher { order: 6; }
+}
+
+/* 3. Option C: Architectural Horizon Arc & Always-On Emerald Spark (GPU-light, zero blur) */
+.horizon-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.horizon-svg {
+  width: 100%;
+  height: 360px;
+  max-height: 46vh;
+  display: block;
+  color: var(--text);
+}
+.horizon-arcs { opacity: 0.13; }
+html[data-mode="dark"] .horizon-arcs { opacity: 0.15; }
+.horizon-spark {
+  opacity: 1 !important;
+  offset-path: path("M -80 390 Q 720 110 1520 390");
+  offset-rotate: 0deg;
+  animation: horizon-glide 16s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+  will-change: offset-distance;
+}
+@keyframes horizon-glide {
+  0%   { offset-distance: 14%; }
+  100% { offset-distance: 86%; }
+}
+@supports not (offset-path: path("M 0 0 L 10 10")) {
+  .horizon-spark {
+    transform: translate(720px, 250px);
+    animation: none;
+  }
+}
+.app-shell { position: relative; z-index: 1; }
+
+/* 4. Billing Screen Overhaul: Equal-Height 2-Column Cards + Itemized Plan + Unified 48px Buttons */
+.pay-amount {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+.pay-included {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.pay-included-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pay-included-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+.pay-included-list .chk {
+  flex: none;
+  margin-top: 2px;
+  color: var(--ok, #1F9D6E);
+}
+.pay-bank-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.pay-bank-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+.pay-btn-lg {
+  min-height: 48px !important;
+  padding: 13px 22px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  border-radius: 12px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1.2;
+}
+.pay-agr-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pay-agr-bar .pay-btn-lg { width: 100%; }
+.pay-archive-bar { margin-top: 0; }
+
+@media (min-width: 900px) {
+  #screen-pay.active {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: stretch;
+  }
+  #screen-pay > .page-title,
+  #screen-pay > .page-sub {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+  #screen-pay > .page-sub { margin-bottom: 6px; }
+  #screen-pay > .pay-invoice-card,
+  #screen-pay > .pay-bank-card {
+    margin-bottom: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  #screen-pay > .pay-agr-bar,
+  #screen-pay > .pay-archive-bar {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+  .pay-agr-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 20px 24px;
+  }
+  .pay-agr-bar .pay-btn-lg {
+    width: auto;
+    flex: none;
+    min-width: 248px;
+  }
+}
+
+/* 5. Full-Width 04 Titanium Horizontal Flagship Card on Desktop */
+.titanium-main { display: flex; flex-direction: column; gap: 4px; }
+.titanium-side { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+@media (min-width: 900px) {
+  #screen-packages > .pkg-card.tone-titanium {
+    grid-column: 1 / -1 !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 24px 28px;
+  }
+  #screen-packages > .pkg-card.tone-titanium .titanium-main {
+    flex: 1;
+    min-width: 0;
+  }
+  #screen-packages > .pkg-card.tone-titanium .titanium-head {
+    justify-content: flex-start;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+  #screen-packages > .pkg-card.tone-titanium .pkg-line {
+    flex: none;
+    margin-top: 2px;
+  }
+  #screen-packages > .pkg-card.tone-titanium .titanium-side {
+    margin-top: 0;
+    flex: none;
+    gap: 16px;
+  }
+  #screen-packages > .agr-pkg-wrap {
+    grid-column: 1 / -1;
+  }
+}
+
+/* 6. Vault 2x5 Grid Symmetry: + Add Custom Account as Slot 10 Tile */
+.social-card.social-add-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 76px;
+  border-style: dashed;
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+.social-card.social-add-tile:hover {
+  border-color: var(--accent);
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
+}
+.social-card.social-add-tile .social-add-plus {
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 400;
+}
+
+/* 7. Recent Updates Bell + Unread Emerald Dot + Drawer */
+.updates-bell-btn {
+  position: relative;
+}
+.updates-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22C58B;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+.updates-dot[hidden] { display: none; }
+.updates-cadence {
+  font-size: 12px;
+  color: var(--text-3);
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--card-inner);
+  border: 1px solid var(--border);
+  margin: 4px 0 14px;
+  line-height: 1.45;
+}
+.updates-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 55vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.updates-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.updates-item-left { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
+.updates-item-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex: none;
+  background: #22C58B;
+}
+.updates-item-dot.info { background: var(--accent); }
+.updates-item-title { font-size: 13.5px; font-weight: 500; color: var(--text); }
+.updates-item-sub { font-size: 12.5px; color: var(--text-3); margin-top: 2px; line-height: 1.4; }
+.updates-item-time { font-size: 11.5px; color: var(--text-3); white-space: nowrap; flex: none; margin-top: 2px; }
+
+/* 8. Executive Webs™ Footer */
+.webs-footer {
+  margin-top: 34px;
+  padding: 18px 2px 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+.webs-footer-left, .webs-footer-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.webs-footer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22C58B;
+  flex: none;
+}
+.webs-footer-brand {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+.webs-footer-tag {
+  color: var(--text-2);
+  font-size: 12px;
+}
+.webs-footer-sep { opacity: 0.45; }
+.webs-footer-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--text-2);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.webs-footer-link:hover { color: var(--text); }
+
+/* 9. Smart Trade Licence Upload Dropzone + Delivery Bar */
+.agr-upload-zone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  border: 1px dashed var(--border-strong);
+  background: var(--card-inner);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+.agr-upload-zone:hover, .agr-upload-zone.dragover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--card-inner));
+}
+.agr-upload-zone.filled {
+  border-style: solid;
+  border-color: color-mix(in srgb, #1F9D6E 55%, var(--border));
+}
+.agr-upload-ico {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--accent-strong);
+}
+.agr-upload-copy { flex: 1; min-width: 0; }
+.agr-upload-title { font-size: 13px; font-weight: 500; color: var(--text); }
+.agr-upload-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; line-height: 1.4; }
+.agr-delivery {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card-inner);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.agr-delivery-text { font-size: 12.5px; color: var(--text-2); line-height: 1.45; }
+
+/* 10. Awtar Day-7 Post-Trial Lock Card */
+.trial-lock-card {
+  padding: 24px 22px;
+  margin-bottom: 18px;
+}
+.trial-lock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-2);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--card-inner);
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.trial-lock-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.trial-lock-title { font-size: 21px; line-height: 1.25; color: var(--text); margin-bottom: 6px; }
+.trial-lock-sub { font-size: 13px; line-height: 1.55; color: var(--text-2); margin-bottom: 16px; }
+.trial-lock-tiers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+@media (min-width: 720px) {
+  .trial-lock-tiers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.trial-tier-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card-inner);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease;
+}
+.trial-tier-pill:hover { border-color: var(--accent); }
+.tt-name { font-size: 12.5px; font-weight: 500; }
+.tt-price { font-size: 12px; color: var(--text-3); }
+.trial-lock-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.trial-lock-actions .pay-btn-lg { flex: 1; min-width: 200px; }
+
+/* 11. Buttery 60fps Mobile / iPhone Performance */
+button, a, .pkg-card, .action-card, .choice-pill, .social-card {
+  touch-action: manipulation;
+}
+.sheet, .ip-modal, .agr-clauses {
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 768px) {
+  .sheet-backdrop, .ip-backdrop, .card, .sheet, .ip-modal, .tabbar, .topnav, .mode-toggle {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .tabbar {
+    background: var(--bg) !important;
+    transform: translateZ(0);
+  }
+  .sheet-backdrop, .ip-backdrop {
+    background: rgba(10, 12, 16, 0.56);
+  }
+  .agr-upload-zone { flex-wrap: wrap; }
+}
+
+
+/* webs-v22 FINAL POLISH: Unified page & card surface (seamless architectural hairlines, zero boxy contrast) */
+:root,
+html[data-theme="obsidian"],
+html[data-theme="navy"],
+html[data-theme="ivory"],
+html[data-theme="crimson"],
+html[data-theme="navy-gold"] {
+  --bg: #F6F5F2;
+  --surface: #F6F5F2;
+  --card: #F6F5F2;
+  --card-bg: #F6F5F2;
+  --card-inner: rgba(15, 23, 42, 0.025);
+  --border: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --shadow: none;
+}
+html[data-mode="dark"],
+html[data-mode="dark"][data-theme="obsidian"],
+html[data-mode="dark"][data-theme="navy"],
+html[data-mode="dark"][data-theme="ivory"],
+html[data-mode="dark"][data-theme="crimson"],
+html[data-mode="dark"][data-theme="navy-gold"] {
+  --bg: #0D0F11;
+  --surface: #0D0F11;
+  --card: #0D0F11;
+  --card-bg: #0D0F11;
+  --card-inner: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --shadow: none;
+}
+.card, .card.highlight, .action-card, .social-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+#screen-edits .card {
+  max-width: 720px;
+}
+@media (min-width: 900px) {
+  #screen-edits #edit-panel-request {
+    max-width: 960px;
+  }
+}
