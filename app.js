@@ -1,8 +1,8 @@
 (() => {
-  // webs-v27: client-facing support routing. Change the number or email here only.
+  // webs-v28: client-facing support routing. Change the number or email here only.
   const WEBS_SUPPORT_CONFIG = {
-    whatsappNumber: '971552335511',
-    whatsappDisplay: '+971 55 233 5511',
+    whatsappNumber: '971508850506',
+    whatsappDisplay: '+971 50 885 0506',
     email: 'aliifahed03@gmail.com',
     label: 'Webs Customer Service'
   };
@@ -121,7 +121,7 @@
       ]
     },
     gb: {
-      greeting: 'Hello Ali',
+      greeting: 'Hello Golden Balloon',
       status: 'All systems running smoothly',
       name: 'Golden Balloon',
       domain: 'goldenballoon.ae',
@@ -590,7 +590,7 @@
 
   function loadLiveMetrics() {
     if (!window.fetch) return;
-    fetch('./data/live-metrics.json?v=27', { cache: 'no-store' })
+    fetch('./data/live-metrics.json?v=28', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
       .then((d) => {
         if (d && d.clients && d.updatedAt) {
@@ -741,8 +741,9 @@
   }
 
   // Webs globe Loading Screen
-  // 0-1.4s globe draws (CSS) -> 1.3-1.7s green dot + "Webs" -> 1.7s "Welcome" typed letter by letter
-  // -> calm hold across the 3.6s splash (webs-v26) -> smooth 0.6s fade into Sign In / portal. Tap anywhere to skip.
+  // Boot: calm 3.6s hold (webs-v26) then the 0.6s fade into Sign In.
+  // After a valid Sign In or Create Account: the same globe/wordmark, compressed, held for 1.0s (webs-v28).
+  // Tap anywhere to skip. The reveal is always the same cross-fade, with no fade-in flash.
   let loaderTimers = [];
 
   function loaderClearTimers() {
@@ -750,13 +751,20 @@
     loaderTimers = [];
   }
 
-  function runLoader() {
+  function runLoader(holdMs, opts) {
     const loader = $('loader');
     if (!loader) return;
+    const hold = typeof holdMs === 'number' ? holdMs : 3600;
+    const brief = !!(opts && opts.brief);
     loaderClearTimers();
+    // Snap to full opacity before the swap underneath, so the dashboard never flashes through a fade-in.
+    loader.style.transition = 'none';
+    loader.classList.toggle('loader-brief', brief);
     loader.classList.remove('hidden', 'fade-out', 'play');
     void loader.offsetWidth;
     loader.classList.add('play');
+    void loader.offsetWidth;
+    loader.style.transition = '';
 
     let done = false;
     function fadeOut() {
@@ -764,17 +772,20 @@
       done = true;
       loaderClearTimers();
       loader.classList.add('fade-out');
-      loaderTimers.push(setTimeout(() => loader.classList.add('hidden'), 640));
+      loaderTimers.push(setTimeout(() => {
+        loader.classList.add('hidden');
+        loader.classList.remove('play');
+        if (opts && typeof opts.onDone === 'function') opts.onDone();
+      }, 640));
     }
 
     // Click / tap anywhere skips with the same smooth cross-fade
     loader.onclick = fadeOut;
-    // Hold cleanly ~1.35s so globe + emerald pulse + Webs + tagline settle, then cross-fade smoothly
-    loaderTimers.push(setTimeout(fadeOut, 3600));
+    loaderTimers.push(setTimeout(fadeOut, hold));
   }
 
   // Live time-of-day greeting (user's local clock)
-  const GREET_NAMES = { bd: 'Hassan', awtar: 'Amir', gb: 'Ali', ceo: 'Ali' };
+  const GREET_NAMES = { bd: 'Hassan', awtar: 'Amir', gb: 'Golden Balloon', ceo: 'Ali' };
 
   function timeGreeting(date) {
     const h = (date || new Date()).getHours();
@@ -1046,7 +1057,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=27').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=28').catch(() => {});
     });
   }
 
@@ -1231,7 +1242,7 @@ function avatarSvg(id) {
     return 'webs_profile_' + (client || currentClient);
   }
   function defaultAccountName() {
-    if (isStaffSession()) return (activeSession && activeSession.displayName) || 'Webs Support';
+    if (isStaffSession()) return (activeSession && activeSession.displayName) || 'Farah';
     return GREET_NAMES[currentClient] || '';
   }
   function loadProfile(client) {
@@ -2383,10 +2394,10 @@ function avatarSvg(id) {
 
   const BUILTIN_ACCOUNTS = [
     { ids: ['ceo@webs.ae', 'ali@webs.ae', 'ali'], passwords: ['webs2026', 'ceo2026'], role: 'ceo', client: 'awtar', locked: false, theme: 'crimson', displayName: 'Ali', email: 'ceo@webs.ae' },
-    { ids: ['support@webs.ae', 'ops@webs.ae', 'staff'], passwords: ['ops2026'], role: 'staff', client: 'awtar', locked: false, theme: 'crimson', displayName: 'Webs Support', email: 'support@webs.ae' },
+    { ids: ['support@webs.ae', 'ops@webs.ae', 'staff', 'farah', 'farah@webs.ae'], passwords: ['ops2026'], role: 'staff', client: 'awtar', locked: false, theme: 'crimson', displayName: 'Farah', email: 'support@webs.ae' },
     { ids: ['amir@awtarmusic.ae', 'awtar'], passwords: ['awtar2026'], role: 'client', client: 'awtar', locked: true, theme: 'crimson', displayName: 'Amir', email: 'amir@awtarmusic.ae' },
     { ids: ['client@blackdiamond.ae', 'blackdiamond'], passwords: ['diamond2026'], role: 'client', client: 'bd', locked: true, theme: 'obsidian', displayName: 'Hassan', email: 'client@blackdiamond.ae' },
-    { ids: ['info@goldenballoon.ae', 'goldenballoon'], passwords: ['gb2026'], role: 'client', client: 'gb', locked: true, theme: 'navy-gold', displayName: 'Ali', email: 'info@goldenballoon.ae' }
+    { ids: ['info@goldenballoon.ae', 'goldenballoon'], passwords: ['gb2026'], role: 'client', client: 'gb', locked: true, theme: 'navy-gold', displayName: 'Golden Balloon', email: 'info@goldenballoon.ae' }
   ];
 
   function loadCustomAccounts() {
@@ -2486,7 +2497,7 @@ function avatarSvg(id) {
     const roleLine = $('acct-role-label');
     if (roleLine) {
       roleLine.hidden = !staff;
-      roleLine.textContent = 'Support View';
+      roleLine.textContent = WEBS_SUPPORT_CONFIG.label;
     }
     const section = $('switcher-section-label');
     if (section) section.textContent = staff ? 'Client Portals' : 'Switch Client / Role';
@@ -2534,6 +2545,15 @@ function avatarSvg(id) {
     applyTheme(theme);
     applyMode(currentMode);
     applyRoleChrome();
+  }
+
+  // Cover the screen first, then build the portal underneath so the dashboard never flashes.
+  function beginPortalTransition(session, toastMsg) {
+    runLoader(1000, {
+      brief: true,
+      onDone: function () { if (toastMsg) showToast(toastMsg); }
+    });
+    enterPortalForSession(session);
   }
 
   function setAuthTab(tab) {
@@ -2589,8 +2609,7 @@ function avatarSvg(id) {
         err.hidden = true;
         const sess = { role: builtin.role, client: builtin.client, locked: builtin.locked, theme: builtin.theme, email: builtin.email, displayName: builtin.displayName || '' };
         saveSession(sess, remember);
-        enterPortalForSession(sess);
-        showToast('Signed in');
+        beginPortalTransition(sess, 'Signed in');
         return;
       }
 
@@ -2599,8 +2618,7 @@ function avatarSvg(id) {
         err.hidden = true;
         const sess = { role: 'custom', client: 'custom_' + custom.id, locked: true, theme: 'obsidian', email: custom.email, customAccount: custom };
         saveSession(sess, remember);
-        enterPortalForSession(sess);
-        showToast('Welcome back, ' + custom.fullName.split(/\s+/)[0]);
+        beginPortalTransition(sess, 'Welcome back, ' + custom.fullName.split(/\s+/)[0]);
         return;
       }
 
@@ -2610,10 +2628,9 @@ function avatarSvg(id) {
   }
 
   if ($('auth-form-signup')) {
-    $('auth-form-signup').addEventListener('submit', async (e) => {
+    $('auth-form-signup').addEventListener('submit', (e) => {
       e.preventDefault();
       const err = $('signup-error');
-      const btn = $('signup-submit');
       const fullName = ($('signup-name').value || '').trim();
       const businessName = ($('signup-business').value || '').trim();
       const website = ($('signup-website').value || '').trim();
@@ -2639,9 +2656,6 @@ function avatarSvg(id) {
       }
 
       err.hidden = true;
-      btn.disabled = true;
-      const origLabel = btn.textContent;
-      btn.textContent = 'Creating Account...';
 
       const acc = {
         id: 'u' + Date.now().toString(36),
@@ -2659,11 +2673,12 @@ function avatarSvg(id) {
       existing.push(acc);
       saveCustomAccounts(existing);
 
-      // Route the new-account lead to the centralized support inbox (non-blocking 3s timeout)
+      // Route the new-account lead to the centralized support inbox.
+      // Fired before the portal transition and aborted after 3s so a slow inbox never blocks sign-in.
       try {
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = ctrl ? setTimeout(() => ctrl.abort(), 3000) : null;
-        await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(WEBS_SUPPORT_CONFIG.email), {
+        if (ctrl) setTimeout(() => ctrl.abort(), 3000);
+        fetch('https://formsubmit.co/ajax/' + encodeURIComponent(WEBS_SUPPORT_CONFIG.email), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           signal: ctrl ? ctrl.signal : undefined,
@@ -2680,16 +2695,11 @@ function avatarSvg(id) {
             signed_up_at: new Date().toISOString()
           })
         }).catch(() => {});
-        if (timer) clearTimeout(timer);
       } catch (ex) {}
-
-      btn.disabled = false;
-      btn.textContent = origLabel;
 
       const sess = { role: 'custom', client: 'custom_' + acc.id, locked: true, theme: 'obsidian', email: acc.email, customAccount: acc };
       saveSession(sess, true);
-      enterPortalForSession(sess);
-      showToast('Account created — welcome to Webs');
+      beginPortalTransition(sess, 'Account created — welcome to Webs');
     });
   }
 
