@@ -1102,3 +1102,8 @@ body {
 /* Direct Support: subscribers-only lock */
 .action-card.locked { opacity: 0.92; }
 .action-card.locked .action-sub { color: var(--text-3); }
+
+/* 90-day guarantee: only Premium Plus & Titanium */
+.pkg-line.pkg-guarantee { margin-top: 3px; font-style: italic; opacity: .85; }
+.guarantee-callout { margin: 2px 0 18px; padding: 12px 14px; border: 1px solid var(--border, #E2E8F0); border-radius: 12px; }
+.guarantee-title { font-size: 13px; letter-spacing: .02em; margin-bottom: 4px; }
