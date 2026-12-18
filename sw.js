@@ -1,9 +1,9 @@
-const CACHE = 'webs-v13';
+const CACHE = 'webs-v14';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
+  './styles.css?v=14',
+  './app.js?v=14',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',

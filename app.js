@@ -151,7 +151,10 @@
     }
   };
 
-  let currentTheme = localStorage.getItem('webs_theme') || (localStorage.getItem('webs_client') ? 'obsidian' : 'crimson');
+  // Brand palette follows the client view; the only user choice is Light / Dark (webs_mode).
+  let currentTheme = 'crimson';
+  let currentMode = 'light';
+  try { currentMode = localStorage.getItem('webs_mode') === 'dark' ? 'dark' : 'light'; } catch (e) {}
   let currentClient = localStorage.getItem('webs_client') || 'awtar';
   if (!CLIENTS[currentClient]) currentClient = 'awtar';
   if (LOCKED) {
@@ -223,15 +226,33 @@
   }
 
   function applyTheme(theme) {
-    if (!THEME_COLORS[theme]) theme = 'obsidian';
+    if (!THEME_COLORS[theme]) theme = 'crimson';
     currentTheme = theme;
     document.documentElement.setAttribute('data-theme', theme);
-    $('meta-theme-color').setAttribute('content', THEME_COLORS[theme]);
-    if (!LOCKED) localStorage.setItem('webs_theme', theme);
-    document.querySelectorAll('[data-set-theme]').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.setTheme === theme);
+    applyMode(currentMode);
+  }
+
+  function applyMode(mode) {
+    currentMode = mode === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-mode', currentMode);
+    $('meta-theme-color').setAttribute('content', currentMode === 'dark' ? '#0E1014' : (THEME_COLORS[currentTheme] || '#F6F7F9'));
+    try { localStorage.setItem('webs_mode', currentMode); } catch (e) {}
+    document.querySelectorAll('[data-set-mode]').forEach((btn) => {
+      const on = btn.dataset.setMode === currentMode;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
+
+  document.querySelectorAll('[data-set-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.setMode === currentMode) return;
+      applyMode(btn.dataset.setMode);
+    });
+  });
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'webs_mode') applyMode(e.newValue);
+  });
 
   function applyClient(key) {
     if (!CLIENTS[key]) key = 'awtar';
@@ -240,6 +261,7 @@
     const c = CLIENTS[key];
 
     $('greeting').textContent = c.greeting;
+    if ($('side-client-name')) $('side-client-name').textContent = (c.name || ({ bd: 'Black Diamond', awtar: 'Awtar Music Institute', ceo: 'CEO Mode' }[key] || '')) + ' · ' + c.domain;
     $('status-text').textContent = c.status;
     $('status-dot').classList.toggle('warn', key === 'ceo');
 
@@ -263,7 +285,7 @@
     $('m-uptime').textContent = c.uptime;
     $('edits-domain-sub').textContent = c.domain;
     renderEditPages(c);
-    $('preview-title').textContent = c.previewTitle;
+    if ($('preview-title')) $('preview-title').textContent = c.previewTitle;
     $('win-wa').textContent = c.wa;
     $('win-calls').textContent = c.calls;
     $('win-visits').textContent = c.visits;
@@ -274,8 +296,9 @@
     $('toggle-pass-btn').textContent = 'Reveal Password';
 
     if ($('ceo-home-banner')) $('ceo-home-banner').style.display = key === 'ceo' ? 'block' : 'none';
-    if ($('ceo-queue-section')) $('ceo-queue-section').style.display = key === 'ceo' ? 'block' : 'none';
+    if ($('ceo-queue-section')) $('ceo-queue-section').style.display = key === 'ceo' ? '' : 'none';
     $('vault-tab-label').textContent = key === 'ceo' ? 'CEO GO' : 'Vault';
+    document.querySelectorAll('.side-vault-label').forEach((el) => { el.textContent = key === 'ceo' ? 'CEO GO' : 'Vault'; });
     renderSupport();
 
     $('home-updates').innerHTML = c.updates.map((u) =>
@@ -389,14 +412,6 @@
     });
   });
 
-  document.querySelectorAll('[data-set-theme]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (LOCKED) return;
-      applyTheme(btn.dataset.setTheme);
-      showToast('Theme updated');
-    });
-  });
-
   document.querySelectorAll('[data-set-client]').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (LOCKED) return;
@@ -413,14 +428,6 @@
   });
 
   // Edits & Approvals segmented control
-  document.querySelectorAll('[data-edit-tab]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const mode = btn.dataset.editTab;
-      document.querySelectorAll('[data-edit-tab]').forEach((b) => b.classList.toggle('active', b === btn));
-      $('edit-panel-request').style.display = mode === 'request' ? 'block' : 'none';
-      $('edit-panel-approve').style.display = mode === 'approve' ? 'block' : 'none';
-    });
-  });
 
   $('page-pills').addEventListener('click', (e) => {
     const pill = e.target.closest('.choice-pill');
@@ -435,33 +442,24 @@
     if (f) showToast('Photo attached');
   });
 
-  $('voice-btn').addEventListener('click', () => {
-    showToast('Voice note ready — send via WhatsApp');
-  });
-
   $('send-edit-btn').addEventListener('click', () => {
     const p = selectedEditPage();
     const page = p.label;
+    const c = CLIENTS[currentClient];
+    const clientName = c.name || ({ bd: 'Black Diamond', awtar: 'Awtar Music Institute', ceo: 'CEO Mode' }[currentClient] || c.domain);
     const note = $('edit-note').value.trim() || 'Requested standard update';
-    $('req-status-badge').textContent = 'Sent · Working on it';
-    showToast('Edit request sent for ' + page);
-    const msg = encodeURIComponent('Website Edit (' + CLIENTS[currentClient].domain + ' · ' + page + ' · ' + p.url + '): ' + note);
-    const waUrl = 'https://wa.me/971542779840?text=' + msg;
+    const photo = $('photo-input').files && $('photo-input').files.length > 0;
+    let text = 'Webs — Edit Request\nClient: ' + clientName + '\nPage: ' + page + '\nLink: ' + p.url + '\nRequest: ' + note;
+    if (photo) text += '\n(Photo ready to attach in WhatsApp)';
+    const waUrl = 'https://wa.me/971542779840?text=' + encodeURIComponent(text);
     $('send-edit-btn').dataset.waUrl = waUrl;
+    $('req-status-badge').textContent = 'Sent · Working on it';
     if ($('edit-sent-summary')) $('edit-sent-summary').textContent = 'Request: ' + page + ' · ' + prettyUrl(p.url);
+    showToast('Opening WhatsApp to send your request');
+    window.open(waUrl, '_blank', 'noopener');
   });
 
-  $('approve-live-btn').addEventListener('click', () => {
-    $('approve-status-badge').textContent = 'Approved ✓';
-    $('approve-status-badge').classList.add('ok');
-    showToast('Approved — queued to publish live');
-  });
 
-  $('tweak-btn').addEventListener('click', () => {
-    document.querySelector('[data-edit-tab="request"]').click();
-    $('edit-note').focus();
-    showToast('Describe your tweak below');
-  });
 
   // Payment Copy buttons
   async function copyText(text, label) {
@@ -582,8 +580,43 @@
     });
   }
 
+  // Desktop sidebar (>= 900px): mirror the bottom tab bar; move Light/Dark toggle + CEO View switcher into the sidebar.
+  (function setupDesktopSidebar() {
+    const sideNav = $('side-nav');
+    const tabbar = document.querySelector('.tabbar');
+    if (sideNav && tabbar) {
+      tabbar.querySelectorAll('.tab-btn').forEach((btn) => {
+        const clone = btn.cloneNode(true);
+        clone.classList.add('side-link');
+        const lbl = clone.querySelector('#vault-tab-label');
+        if (lbl) { lbl.removeAttribute('id'); lbl.classList.add('side-vault-label'); }
+        sideNav.appendChild(clone);
+      });
+      sideNav.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+    }
+    const mq = window.matchMedia('(min-width: 900px)');
+    const place = () => {
+      const toggle = $('mode-toggle');
+      const pill = $('open-switcher');
+      const right = document.querySelector('.topbar-right');
+      const slot = $('side-controls');
+      if (mq.matches) {
+        if (toggle && slot) slot.appendChild(toggle);
+        if (pill && slot) slot.appendChild(pill);
+      } else if (right) {
+        if (toggle) right.insertBefore(toggle, pill && pill.parentElement === right ? pill : null);
+        if (pill) right.appendChild(pill);
+      }
+    };
+    place();
+    if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
+  })();
+
   // Init
-  applyTheme(currentTheme);
   applyClient(currentClient);
+  applyTheme(LOCKED ? LOCKED.theme : (CLIENT_THEME[currentClient] || 'crimson'));
+  applyMode(currentMode);
   runLoader();
 })();
