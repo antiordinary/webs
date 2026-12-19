@@ -1,4 +1,4 @@
-/* webs-v31 — English (ltr) and Arabic (rtl). Brand, domains, codes, mail and phone stay as written. */
+/* webs-v32 — English (ltr) and Arabic (rtl). Brand, domains, codes, mail and phone stay as written. */
 (function () {
   var AR = {
     'Your empire. Our wire.': 'الطوب عليك، والأسلاك علينا',
@@ -323,6 +323,8 @@
     'Age not added yet': 'لم يُضف العمر',
     'Website Manager': 'مدير الموقع',
     'Open live website': 'فتح الموقع',
+    'Visit website': 'زيارة الموقع',
+    'زيارة الموقع': 'زيارة الموقع',
     'Refresh Webs': 'تحديث Webs',
     'Go to Home': 'إلى الرئيسية',
     'Account': 'الحساب',

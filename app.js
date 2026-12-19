@@ -697,7 +697,7 @@
 
   function loadLiveMetrics() {
     if (!window.fetch) return;
-    fetch('./data/live-metrics.json?v=31', { cache: 'no-store' })
+    fetch('./data/live-metrics.json?v=32', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
       .then((d) => {
         if (d && d.clients && d.updatedAt) {
@@ -759,6 +759,7 @@
       logo.style.display = 'none';
       if (logoLink) logoLink.style.display = 'none';
     }
+    updateSiteLinks();
     logo.classList.toggle('invert-light', Boolean(c.invertOnLight));
     logo.classList.toggle('gb-logo', key === 'gb');
     logo.classList.toggle('bd-logo', key === 'bd' || key === 'ceo');
@@ -922,19 +923,42 @@
   });
   window.addEventListener('focus', updateGreeting);
 
-  // Client logo opens the client's live website
-  const LIVE_SITES = {
-    awtar: 'https://awtarmusic.ae/',
-    bd: 'https://blackdiamond.ae/',
-    gb: 'https://goldenballoon.ae/',
-    ceo: 'https://blackdiamond.ae/'
-  };
+  // Client logo opens the active client's own live website
+  const LIVE_SITES = {};
+
+  function liveSiteHost(client) {
+    const c = client || CLIENTS[currentClient] || {};
+    const raw = String(c.liveUrl || c.website || c.domain || '').trim();
+    if (!raw || raw === '#' || /starting from scratch/i.test(raw)) return '';
+    return raw.replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+  }
+
+  function liveSiteUrl(client) {
+    const host = liveSiteHost(client);
+    if (!host || host.indexOf('.') === -1) return '';
+    return 'https://' + host;
+  }
+
+  function visitSiteLabel(client) {
+    const host = liveSiteHost(client);
+    const ar = window.websLang && window.websLang() === 'ar';
+    if (ar) return 'زيارة الموقع';
+    return host ? ('Visit ' + host) : 'Visit website';
+  }
 
   function updateSiteLinks() {
-    const url = LIVE_SITES[currentClient] || LIVE_SITES.awtar;
+    const c = CLIENTS[currentClient] || {};
+    const url = liveSiteUrl(c);
+    const label = visitSiteLabel(c);
     ['client-logo-link'].forEach((id) => {
       const a = $(id);
-      if (a) a.href = url;
+      if (!a) return;
+      if (url) a.href = url;
+      else a.removeAttribute('href');
+      a.setAttribute('title', label);
+      a.setAttribute('aria-label', label);
+      a.setAttribute('rel', 'noopener noreferrer');
+      a.setAttribute('target', '_blank');
     });
   }
 
@@ -1170,7 +1194,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=31').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=32').catch(() => {});
     });
   }
 
@@ -2603,6 +2627,7 @@ function avatarSvg(id) {
     GREET_NAMES[key] = firstName;
     CLIENT_THEME[key] = 'obsidian';
     LIVE_SITES[key] = fullUrl;
+    CLIENTS[key].liveUrl = fullUrl === '#' ? '' : fullUrl;
     CURRENT_PLAN[key] = null;
     return key;
   }
