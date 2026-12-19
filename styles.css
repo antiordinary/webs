@@ -3965,30 +3965,10 @@ html[data-mode="dark"] .theme-toggle .icon-sun { display: none; }
 
 .home-hero { overflow: hidden; }
 .chart-wrap { overflow: hidden; margin: 12px 0 0; }
-.chart-dot { left: calc(100% - 22px); top: 66px; }
 .chart-wrap svg { display: block; width: 100%; max-width: 100%; height: 88px; overflow: hidden; }
-.horizon-spark { display: none !important; }
-.horizon-spark-safe {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #D1FAE5;
-  box-shadow: 0 0 0 3px #22C58B, 0 0 14px 5px rgba(34, 197, 139, 0.35);
-  left: 22%;
-  bottom: 18%;
-  transform: translate(-50%, 50%);
-  animation: horizon-safe 16s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
-  pointer-events: none;
-}
-@keyframes horizon-safe {
-  0% { left: 20%; bottom: 14%; }
-  50% { left: 50%; bottom: 30%; }
-  100% { left: 80%; bottom: 14%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .horizon-spark-safe { animation: none; left: 46%; bottom: 20%; }
-}
+/* Decorative emerald spark sat in card gaps on mobile. Status dots and the logo dot stay. */
+.horizon-spark,
+.horizon-spark-safe { display: none !important; }
 
 html.arrival-boot .loader { display: none !important; }
 html.arrival-boot, html.arrival-boot body { background: #f7f6f2; }
@@ -4399,4 +4379,38 @@ html[dir="rtl"] #home-growth { text-align: end; }
 html[dir="rtl"] .chart-wrap { direction: ltr; }
 .addon-price .num, .arrival-pct, .num {
   font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* ===================== webs-v31: stable mobile header, chart endpoint, Arabic runs ===================== */
+@media (max-width: 899px) {
+  #topbar,
+  body:not([data-screen="home"]) #topbar {
+    flex-shrink: 0;
+    flex-grow: 0;
+    min-height: 60px;
+    height: auto;
+    align-items: center;
+  }
+}
+html[dir="rtl"] .ar-run {
+  font-family: "Cairo", sans-serif !important;
+  font-style: normal;
+  font-weight: 400;
+  font-variant-numeric: normal;
+  font-feature-settings: normal;
+  letter-spacing: 0;
+}
+html[dir="rtl"] .live-chip .num,
+html[dir="rtl"] .timeline-title .num,
+html[dir="rtl"] .timeline-sub .num,
+html[dir="rtl"] .updates-item-title .num,
+html[dir="rtl"] .updates-item-sub .num,
+html[dir="rtl"] .pkg-guarantee .num,
+html[dir="rtl"] .win-note .num,
+html[dir="rtl"] .ar-run .num {
+  font-family: Inter, sans-serif !important;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
