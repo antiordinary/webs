@@ -424,6 +424,52 @@
     return { gsc: c.gsc || { connected: false }, live: live, host: host, all: c.live || {} };
   }
 
+  function daysLeftPhrase(n) {
+    const v = Math.abs(Number(n));
+    if (!window.websLang || window.websLang() !== 'ar') return 'days left';
+    if (v === 1) return 'يوم متبقٍ';
+    if (v === 2) return 'يومان متبقيان';
+    if (v >= 3 && v <= 10) return 'أيام متبقية';
+    return 'يوماً متبقياً';
+  }
+  function daysLeftHtml(n) {
+    const words = (window.websLang && window.websLang() === 'ar')
+      ? '<span class="ar-run">' + daysLeftPhrase(n) + '</span>'
+      : daysLeftPhrase(n);
+    return '<span class="num">' + n + '</span> ' + words;
+  }
+  function updateTitleHtml(it) {
+    return esc(it.title || '') + (it.titleNum ? ' — <span class="num">' + esc(it.titleNum) + '</span>' : '');
+  }
+  function updateSubHtml(it) {
+    return it.subHtml != null ? it.subHtml : esc(it.sub || '');
+  }
+
+  // SVG elements have no offsetLeft/offsetTop — reading them yields NaN and the
+  // inline position is dropped, leaving the dot on the CSS fallback.
+  function pinChartDot() {
+    const wrap = $('chart-wrap');
+    const dot = $('chart-dot');
+    if (!wrap || !dot) return false;
+    const svg = wrap.querySelector('svg');
+    if (!svg || !svg.getBoundingClientRect) return false;
+    const wr = wrap.getBoundingClientRect();
+    const sr = svg.getBoundingClientRect();
+    if (!(sr.width > 0) || !(sr.height > 0)) return false;
+    const vb = svg.viewBox && svg.viewBox.baseVal;
+    const vw = vb && vb.width ? vb.width : 320;
+    const vh = vb && vb.height ? vb.height : 88;
+    const x = parseFloat(dot.dataset.x);
+    const y = parseFloat(dot.dataset.y);
+    if (!isFinite(x) || !isFinite(y)) return false;
+    const left = (sr.left - wr.left) + (x / vw) * sr.width;
+    const top = (sr.top - wr.top) + (y / vh) * sr.height;
+    if (!isFinite(left) || !isFinite(top)) return false;
+    dot.style.left = left + 'px';
+    dot.style.top = top + 'px';
+    return true;
+  }
+
   function drawRealChart(series) {
     const line = $('chart-line'), area = $('chart-area'), dot = $('chart-dot');
     if (!line || !area) return;
@@ -445,18 +491,9 @@
     if (dot) {
       dot.dataset.x = pts[pts.length - 1][0].toFixed(1);
       dot.dataset.y = pts[pts.length - 1][1].toFixed(1);
-      const pin = () => {
-        const svg = $('chart-wrap') && $('chart-wrap').querySelector('svg');
-        if (!svg || !svg.clientWidth) return;
-        const x = parseFloat(dot.dataset.x);
-        const yv = parseFloat(dot.dataset.y);
-        dot.style.left = (svg.offsetLeft + (x / 320) * svg.clientWidth) + 'px';
-        dot.style.top = (svg.offsetTop + (yv / 88) * svg.clientHeight) + 'px';
-      };
       let tries = 0;
       const tick = () => {
-        pin();
-        if (!dot.style.left && tries++ < 30) requestAnimationFrame(tick);
+        if (!pinChartDot() && tries++ < 30) requestAnimationFrame(tick);
       };
       tick();
     }
@@ -518,8 +555,8 @@
       if (live) {
         const ssl = live.ssl || {};
         html += '<span class="live-chip"><span class="live-chip-dot"></span>' + esc(m.host) + ' · HTTP ' + esc(live.httpStatus) + (live.reachable ? ' · Live' : '') + '</span>';
-        if (live.ttfbMsMedian != null) html += '<span class="live-chip">Response <span class="num">' + num(live.ttfbMsMedian) + ' ms</span></span>';
-        if (ssl.expiresAtDubai) html += '<span class="live-chip">SSL valid until <span class="num">' + esc(fmtDayYear(ssl.expiresAtDubai)) + '</span>' + (ssl.daysRemaining != null ? ' · <span class="num">' + ssl.daysRemaining + ' days left</span>' : '') + '</span>';
+        if (live.ttfbMsMedian != null) html += '<span class="live-chip">' + tr('Response') + ' <span class="num">' + num(live.ttfbMsMedian) + ' ms</span></span>';
+        if (ssl.expiresAtDubai) html += '<span class="live-chip">' + tr('SSL valid until') + ' <span class="num">' + esc(fmtDayYear(ssl.expiresAtDubai)) + '</span>' + (ssl.daysRemaining != null ? ' · ' + daysLeftHtml(ssl.daysRemaining) : '') + '</span>';
       }
       if (key === 'awtar' && m.all['awtarmusic.com'] && m.all['awtarmusic.com'].sslValidForHost === false) {
         html += '<span class="live-chip warn">awtarmusic.com · SSL certificate mismatch, redirects to another site</span>';
@@ -547,7 +584,10 @@
       if (live) {
         r.push(['Live status', live.reachable ? 'HTTP ' + live.httpStatus + ' · Live' : 'Not reachable over HTTPS']);
         if (live.ttfbMsMedian != null) r.push(['Server response time', num(live.ttfbMsMedian) + ' ms']);
-        if (live.ssl && live.ssl.expiresAtDubai) r.push(['SSL certificate', 'Valid until ' + fmtDayYear(live.ssl.expiresAtDubai) + (live.ssl.daysRemaining != null ? '<br><span class="win-note">' + live.ssl.daysRemaining + ' days left</span>' : '')]);
+        if (live.ssl && live.ssl.expiresAtDubai) {
+          const until = (window.websLang && window.websLang() === 'ar') ? '<span class="ar-run">' + tr('Valid until') + '</span>' : tr('Valid until');
+          r.push(['SSL certificate', until + ' <span class="num">' + esc(fmtDayYear(live.ssl.expiresAtDubai)) + '</span>' + (live.ssl.daysRemaining != null ? '<br><span class="win-note">' + daysLeftHtml(live.ssl.daysRemaining) + '</span>' : '')]);
+        }
       }
       r.push(['Last verified check', stamp]);
       rows.innerHTML = r.map((x) => '<div class="kv-row"><span class="kv-key">' + esc(x[0]) + '</span><span class="num kv-val">' + x[1] + '</span></div>').join('');
@@ -559,7 +599,13 @@
       $('vault-ssl-status').textContent = live ? (ok ? 'Valid · HTTPS secured' : 'Needs attention') : '—';
       $('vault-ssl-status').style.color = ok ? 'var(--ok)' : 'var(--warn)';
     }
-    if ($('vault-ssl-expiry')) $('vault-ssl-expiry').textContent = live && live.ssl && live.ssl.expiresAtDubai ? fmtDayYear(live.ssl.expiresAtDubai) + (live.ssl.daysRemaining != null ? ' · ' + live.ssl.daysRemaining + ' days left' : '') : '—';
+    if ($('vault-ssl-expiry')) {
+      if (live && live.ssl && live.ssl.expiresAtDubai) {
+        let expiry = '<span class="num">' + esc(fmtDayYear(live.ssl.expiresAtDubai)) + '</span>';
+        if (live.ssl.daysRemaining != null) expiry += ' · ' + daysLeftHtml(live.ssl.daysRemaining);
+        $('vault-ssl-expiry').innerHTML = expiry;
+      } else $('vault-ssl-expiry').textContent = '—';
+    }
     if ($('vault-live-status')) $('vault-live-status').textContent = live ? ('HTTP ' + live.httpStatus + (live.reachable ? ' · Live' : ' · Not reachable') + (live.ttfbMsMedian != null ? ' · ' + num(live.ttfbMsMedian) + ' ms' : '')) : '—';
     if ($('vault-live-check')) $('vault-live-check').textContent = stamp;
     if ($('ceo-live-summary')) {
@@ -575,7 +621,7 @@
     if (hu) {
       hu.innerHTML = realUpdates(key).slice(0, 4).map((u) =>
         '<div class="timeline-item">' +
-          '<div><div class="timeline-title">' + esc(u.title) + '</div><div class="timeline-sub">' + esc(u.sub) + '</div></div>' +
+          '<div><div class="timeline-title">' + updateTitleHtml(u) + '</div><div class="timeline-sub">' + updateSubHtml(u) + '</div></div>' +
           '<span class="num timeline-date">' + esc(u.time) + '</span>' +
         '</div>'
       ).join('');
@@ -620,8 +666,9 @@
     if (live) {
       const ssl = live.ssl || {};
       items.push({
-        title: 'Live HTTP & SSL check verified — ' + stamp,
-        sub: m.host + ' · HTTP ' + live.httpStatus + (live.reachable ? ' · Live' : ' · Not reachable') + (live.ttfbMsMedian != null ? ' · ' + num(live.ttfbMsMedian) + ' ms response' : '') + (ssl.expiresAtDubai ? ' · SSL valid until ' + fmtDayYear(ssl.expiresAtDubai) : ''),
+        title: tr('Live HTTP & SSL check verified'),
+        titleNum: stamp,
+        subHtml: esc(m.host) + ' · HTTP <span class="num">' + esc(String(live.httpStatus)) + '</span>' + (live.reachable ? ' · Live' : ' · Not reachable') + (live.ttfbMsMedian != null ? ' · <span class="num">' + num(live.ttfbMsMedian) + ' ms</span>' + ((window.websLang && window.websLang() === 'ar') ? '' : ' response') : '') + (ssl.expiresAtDubai ? ' · ' + tr('SSL valid until') + ' <span class="num">' + esc(fmtDayYear(ssl.expiresAtDubai)) + '</span>' : ''),
         time: short, kind: live.reachable ? 'ok' : 'info'
       });
     }
@@ -650,7 +697,7 @@
 
   function loadLiveMetrics() {
     if (!window.fetch) return;
-    fetch('./data/live-metrics.json?v=30', { cache: 'no-store' })
+    fetch('./data/live-metrics.json?v=31', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
       .then((d) => {
         if (d && d.clients && d.updatedAt) {
@@ -1123,7 +1170,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=30').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=31').catch(() => {});
     });
   }
 
@@ -1787,15 +1834,7 @@ function avatarSvg(id) {
     function clearStyles(list) {
       list.forEach(([el]) => { el.style.opacity = ''; el.style.transform = ''; });
     }
-    function placeDot() {
-      const w = $('chart-wrap'), d = $('chart-dot');
-      if (!w || !d) return;
-      const s = w.querySelector('svg');
-      const x = parseFloat(d.dataset.x || '302');
-      const yv = parseFloat(d.dataset.y || '66');
-      d.style.left = (s.offsetLeft + (x / 320) * s.clientWidth) + 'px';
-      d.style.top = (s.offsetTop + (yv / 88) * s.clientHeight) + 'px';
-    }
+    function placeDot() { pinChartDot(); }
     function finish() {
       cancelAnimationFrame(raf);
       clearStyles(items());
@@ -1854,6 +1893,10 @@ function avatarSvg(id) {
     const loader = $('loader');
     let started = false;
     const start = () => { if (started) return; started = true; finish(); placeDot(); };
+    if (window.ResizeObserver) {
+      const svg = $('chart-wrap') && $('chart-wrap').querySelector('svg');
+      if (svg) new ResizeObserver(() => placeDot()).observe(svg);
+    }
     if (loader && !loader.classList.contains('hidden')) {
       const mo = new MutationObserver(() => { if (loader.classList.contains('hidden')) { mo.disconnect(); start(); } });
       mo.observe(loader, { attributes: true, attributeFilter: ['class'] });
@@ -2431,7 +2474,7 @@ function avatarSvg(id) {
       feed.innerHTML = items.map((it) =>
         '<div class="updates-item">' +
           '<div class="updates-item-left"><span class="updates-item-dot ' + (it.kind === 'info' ? 'info' : '') + '"></span>' +
-          '<div><div class="updates-item-title">' + esc(it.title) + '</div><div class="updates-item-sub">' + esc(it.sub) + '</div></div></div>' +
+          '<div><div class="updates-item-title">' + updateTitleHtml(it) + '</div><div class="updates-item-sub">' + updateSubHtml(it) + '</div></div></div>' +
           '<span class="num updates-item-time">' + esc(it.time) + '</span>' +
         '</div>'
       ).join('');

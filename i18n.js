@@ -1,4 +1,4 @@
-/* webs-v30 — English (ltr) and Arabic (rtl). Brand, domains, codes, mail and phone stay as written. */
+/* webs-v31 — English (ltr) and Arabic (rtl). Brand, domains, codes, mail and phone stay as written. */
 (function () {
   var AR = {
     'Your empire. Our wire.': 'الطوب عليك، والأسلاك علينا',
@@ -341,7 +341,12 @@
     'Server response time': 'زمن استجابة الخادم',
     'SSL certificate': 'شهادة SSL',
     'Last verified check': 'آخر فحص موثّق',
-    'days left': 'يوماً متبقياً',
+    'Response': 'الاستجابة',
+    'days left': 'يوم متبقٍ',
+    'SSL valid until': 'شهادة SSL صالحة حتى',
+    'Valid until': 'صالحة حتى',
+    'Live HTTP & SSL check verified': 'تم التحقق المباشر من HTTP و SSL',
+    'Includes 90-day progress guarantee': 'يشمل ضمان التطوير لمدة <span class="num">90</span> يوماً',
     ' · Live': ' · مباشر',
     ' · Not reachable': ' · غير متاح'
   };
