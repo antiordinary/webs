@@ -4233,6 +4233,44 @@ html[data-mode="dark"] .arrival-track { background: rgba(244, 239, 230, 0.16); }
   font-variant-numeric: lining-nums tabular-nums;
 }
 .studio-card .studio-inquire { margin-top: auto; width: 100%; }
+.studio-price:last-of-type { margin-bottom: 18px; }
+.studio-suite { margin-top: 8px; }
+.suite-kicker { margin-bottom: 8px; }
+.suite-list {
+  list-style: none;
+  margin: 18px 0 20px;
+  padding: 0;
+  counter-reset: suite;
+  border-top: 1px solid var(--border);
+}
+.suite-list li {
+  counter-increment: suite;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.suite-list li::before {
+  content: counter(suite);
+  flex: none;
+  min-width: 1.1em;
+  font-family: Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--text-3);
+}
+@media (min-width: 900px) {
+  .suite-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+}
 @media (min-width: 900px) {
   .studio-grid {
     display: grid;
