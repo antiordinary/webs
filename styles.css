@@ -3959,7 +3959,7 @@ html[data-mode="dark"] .theme-toggle .icon-sun { display: none; }
   #topbar { display: none !important; }
   .loader-word .webs-name { font-size: 52px; }
   .loader-word .webs-by { font-size: 17px; }
-  #screen-packages > .addon-label,
+  #screen-packages > .studio-wrap,
   #screen-packages > .addon-card { grid-column: 1 / -1; }
 }
 
@@ -4177,6 +4177,71 @@ html[data-mode="dark"] .arrival-track { background: rgba(244, 239, 230, 0.16); }
 }
 #appearance-section, #language-section { margin-top: 18px; }
 
+.studio-wrap { margin-top: 28px; }
+.studio-head { margin-bottom: 14px; }
+.studio-lead {
+  margin: 6px 0 0;
+  max-width: 36em;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+.studio-grid { display: flex; flex-direction: column; gap: 14px; }
+.studio-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 22px 20px 20px;
+  border-radius: 16px;
+}
+.studio-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--text);
+}
+.studio-featured .studio-title { font-size: 28px; }
+.studio-sub {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+.studio-meta {
+  margin: 16px 0 18px;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: var(--text-3);
+}
+.studio-price { margin: 16px 0 0; }
+.studio-price .num {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.studio-extra {
+  margin: 4px 0 18px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-3);
+}
+.studio-extra .num {
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.studio-card .studio-inquire { margin-top: auto; width: 100%; }
+@media (min-width: 900px) {
+  .studio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+  .studio-featured { grid-column: 1 / -1; }
+}
 .addon-label { margin-top: 26px; }
 .addon-card {
   padding: 26px 22px 22px;

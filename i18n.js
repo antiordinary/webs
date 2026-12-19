@@ -76,20 +76,35 @@
     'one-time': 'دفعة واحدة',
     '/ mo': '/ شهر',
     '/ month': '/ شهرياً',
-    'Add-Ons': 'الإضافات',
+    'Studio': 'الاستوديو',
+    'Bespoke digital craft, built to order.': 'أعمال رقمية مصممة خصيصاً لعلامتك.',
     'Bespoke Proposals': 'العروض التجارية',
     'Branded, interactive client quotes designed to close deals.': 'عروض أسعار رقمية بهويتك، مصممة لإغلاق الصفقات.',
     'Monthly Portal Add-On': 'إضافة الباقة الشهرية',
-    'Up to 3 proposals / month': 'حتى 3 عروض شهرياً',
-    'Up to 5 proposals / month': 'حتى 5 عروض شهرياً',
-    'Up to 10 proposals / month': 'حتى 10 عروض شهرياً',
+    'Up to 3 / month': 'حتى 3 شهرياً',
+    'Up to 5 / month': 'حتى 5 شهرياً',
+    'Up to 10 / month': 'حتى 10 شهرياً',
     '+AED 925 / month': '+AED 925 / شهرياً',
     '+AED 725 / month': '+AED 725 / شهرياً',
     '+AED 500 / month': '+AED 500 / شهرياً',
-    'Preferred tier': 'سعر تفضيلي',
-    'One-Time Branded Proposal Template': 'قالب عروض مخصص لمرة واحدة',
+    'Preferred rate': 'سعر تفضيلي',
+    'One-Time Branded Template': 'قالب مخصص لمرة واحدة',
     '+AED 1,499 one-time': '+AED 1,499 لمرة واحدة',
     '+AED 1,899 one-time': '+AED 1,899 لمرة واحدة',
+    'Inquire': 'استفسر الآن',
+    'By inquiry': 'عند الطلب',
+    'Company Portfolio': 'ملف تعريفي للشركة',
+    'AED 1,599 · Up to 9 custom pages': 'AED 1,599 · حتى 9 صفحات مخصصة',
+    'studio.pages': 'الصفحات الإضافية: <span class="num">AED 175</span> / صفحة',
+    'Up to 9 custom pages, tailored end-to-end to fit your business.': 'حتى 9 صفحات مخصصة، مصممة بالكامل لتليق بأعمالك.',
+    'Brand Mockup Studio': 'نماذج العرض الاحترافية',
+    'Editable, photorealistic mockup templates for signage, packaging, storefronts & stationery.': 'قوالب عرض واقعية وقابلة للتعديل للوحات والتغليف والواجهات والمطبوعات.',
+    'Digital Executive Cards': 'بطاقات الأعمال الرقمية',
+    'One-tap vCard and private showcase hosted on your own domain.': 'بطاقة أعمال رقمية بلمسة واحدة وصفحة تعريفية خاصة على نطاقك.',
+    'Booking & Inquiry Flows': 'أنظمة الحجز والطلبات',
+    'Branded appointment booking, instant WhatsApp intake & automated review links.': 'حجز مواعيد بهويتك، استقبال طلبات عبر واتساب، وروابط تقييم تلقائية.',
+    'Digital Identity & Launch Kits': 'هوية الإطلاق الرقمي',
+    'Unified LinkedIn, WhatsApp, Google Maps & branded email headers and signatures.': 'هوية موحدة للينكدإن وواتساب وخرائط جوجل وترويسات وتواقيع البريد الإلكتروني.',
     'addon.standard': 'القياسية',
     'addon.standardPlus': 'القياسية بلس',
     'addon.titanium': 'تيتانيوم',
@@ -394,11 +409,14 @@
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    var addon = document.getElementById('addon-request');
-    if (addon) {
-      var msg = t('Hello Webs Customer Service, I would like to request the Bespoke Proposals add-on.');
-      addon.href = 'https://wa.me/971508850506?text=' + encodeURIComponent(msg);
-    }
+    document.querySelectorAll('.studio-inquire').forEach(function (a) {
+      var name = ar ? a.getAttribute('data-studio-ar') : a.getAttribute('data-studio-en');
+      if (!name) return;
+      var msg = ar
+        ? ('مرحباً Webs Customer Service، أود الاستفسار عن ' + name + '.')
+        : ('Hello Webs Customer Service, I would like to inquire about ' + name + '.');
+      a.href = 'https://wa.me/971508850506?text=' + encodeURIComponent(msg);
+    });
   }
 
   function setLang(next) {
