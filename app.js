@@ -1,5 +1,6 @@
 (() => {
-  // webs-v29: client-facing support routing. Change the number or email here only.
+  const tr = (s, vars) => (window.websT ? window.websT(s, vars) : s);
+  // webs-v30: client-facing support routing. Change the number or email here only.
   const WEBS_SUPPORT_CONFIG = {
     whatsappNumber: '971508850506',
     whatsappDisplay: '+971 50 885 0506',
@@ -311,7 +312,7 @@
     const open = supportUnlocked();
     a.classList.toggle('locked', !open);
     a.querySelector('svg').outerHTML = open ? CHAT_ICON : LOCK_ICON;
-    $('support-sub').textContent = c.isOnboarding ? 'Onboarding · Direct WhatsApp' : (open ? 'Subscribers · Active Plan' : 'Care Plan Required');
+    $('support-sub').textContent = tr(c.isOnboarding ? 'Onboarding · Direct WhatsApp' : (open ? 'Subscribers · Active Plan' : 'Care Plan Required'));
     if (open) {
       a.setAttribute('href', SUPPORT_WA);
       a.setAttribute('target', '_blank');
@@ -332,7 +333,7 @@
 
   function showToast(msg) {
     const t = $('toast');
-    t.textContent = msg;
+    t.textContent = tr(msg);
     t.classList.add('show');
     clearTimeout(t._timer);
     t._timer = setTimeout(() => t.classList.remove('show'), 2400);
@@ -365,6 +366,10 @@
       applyMode(btn.dataset.setMode);
     });
   });
+  document.querySelectorAll('[data-toggle-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => applyMode(currentMode === 'dark' ? 'light' : 'dark'));
+  });
+  if ($('brand-home')) $('brand-home').addEventListener('click', () => switchTab('home'));
   window.addEventListener('storage', (e) => {
     if (e.key === 'webs_mode') applyMode(e.newValue);
   });
@@ -422,18 +427,39 @@
   function drawRealChart(series) {
     const line = $('chart-line'), area = $('chart-area'), dot = $('chart-dot');
     if (!line || !area) return;
-    const W = 320, base = 80, top = 10;
+    const W = 320, H = 88, inset = 18, base = 66, top = 18;
     let pts = [];
     if (series && series.length) {
       const max = Math.max.apply(null, series.map((d) => d.impressions)) || 1;
-      pts = series.map((d, i) => [series.length === 1 ? W : (i / (series.length - 1)) * W, base - (d.impressions / max) * (base - top)]);
+      const inner = W - inset * 2;
+      pts = series.map((d, i) => {
+        const x = series.length === 1 ? W / 2 : inset + (i / (series.length - 1)) * inner;
+        return [x, base - (d.impressions / max) * (base - top)];
+      });
     } else {
-      pts = [[0, base], [W, base]]; // honest flat 0 baseline: Search Console not connected
+      pts = [[inset, base], [W - inset, base]];
     }
     const path = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
     line.setAttribute('d', path);
-    area.setAttribute('d', path + ' L' + W + ' 88 L0 88 Z');
-    if (dot) dot.dataset.y = pts[pts.length - 1][1].toFixed(1);
+    area.setAttribute('d', path + ' L' + (W - inset) + ' ' + H + ' L' + inset + ' ' + H + ' Z');
+    if (dot) {
+      dot.dataset.x = pts[pts.length - 1][0].toFixed(1);
+      dot.dataset.y = pts[pts.length - 1][1].toFixed(1);
+      const pin = () => {
+        const svg = $('chart-wrap') && $('chart-wrap').querySelector('svg');
+        if (!svg || !svg.clientWidth) return;
+        const x = parseFloat(dot.dataset.x);
+        const yv = parseFloat(dot.dataset.y);
+        dot.style.left = (svg.offsetLeft + (x / 320) * svg.clientWidth) + 'px';
+        dot.style.top = (svg.offsetTop + (yv / 88) * svg.clientHeight) + 'px';
+      };
+      let tries = 0;
+      const tick = () => {
+        pin();
+        if (!dot.style.left && tries++ < 30) requestAnimationFrame(tick);
+      };
+      tick();
+    }
   }
 
   function renderRealMetrics(key) {
@@ -446,9 +472,9 @@
     $('home-domain').textContent = m.host;
     const badge = $('home-live-badge');
     if (badge) {
-      if (live && live.reachable && live.httpStatus === 200) { badge.textContent = 'HTTP 200 · Live'; badge.classList.add('ok'); badge.classList.remove('warn'); }
-      else if (live) { badge.textContent = live.httpStatus ? 'HTTP ' + live.httpStatus : 'Not reachable'; badge.classList.remove('ok'); badge.classList.add('warn'); }
-      else badge.textContent = 'Status not checked';
+      if (live && live.reachable && live.httpStatus === 200) { badge.textContent = tr('HTTP 200 · Live'); badge.classList.add('ok'); badge.classList.remove('warn'); }
+      else if (live) { badge.textContent = live.httpStatus ? ('HTTP ' + live.httpStatus) : tr('Not reachable'); badge.classList.remove('ok'); badge.classList.add('warn'); }
+      else badge.textContent = tr('Status not checked');
     }
 
     // Traffic label + growth
@@ -460,8 +486,8 @@
       gr.style.color = (ch.impressionsPct || 0) >= 0 ? 'var(--ok)' : 'var(--warn)';
       gr.title = 'Impressions vs previous 28 days';
     } else {
-      tl.textContent = 'Organic search · Google Search Console';
-      gr.textContent = 'Search Console not connected yet';
+      tl.textContent = tr('Organic search · Google Search Console');
+      gr.textContent = tr('Search Console not connected yet');
       gr.style.color = 'var(--text-3)';
       gr.style.fontSize = '12px';
     }
@@ -472,8 +498,8 @@
     const cap = $('chart-caption');
     if (cap) {
       cap.textContent = connected
-        ? 'Daily impressions from Google Search Console · clicks ' + num(g.last28Days.clicks) + ' (' + pct((g.changeVsPrevious28Days || {}).clicksPct || 0) + ' vs previous 28 days)'
-        : 'Connect Google Search Console to stream daily organic visits';
+        ? tr('Daily impressions from Google Search Console · clicks {n} ({d} vs previous 28 days)', { n: num(g.last28Days.clicks), d: pct((g.changeVsPrevious28Days || {}).clicksPct || 0) })
+        : tr('Connect Google Search Console to stream daily organic visits');
       cap.hidden = false;
     }
 
@@ -481,9 +507,9 @@
     $('m-leads').textContent = connected ? num(g.last28Days.clicks) : '0';
     $('m-visits').textContent = connected ? num(g.last28Days.impressions) : '0';
     $('m-uptime').textContent = live && live.ttfbMsMedian != null ? num(live.ttfbMsMedian) + ' ms' : '—';
-    if ($('m-leads-lbl')) $('m-leads-lbl').textContent = connected ? 'Organic clicks · 28 days' : 'Organic clicks · not connected';
-    if ($('m-visits-lbl')) $('m-visits-lbl').textContent = connected ? 'Impressions · 28 days' : 'Impressions · not connected';
-    if ($('m-uptime-lbl')) $('m-uptime-lbl').textContent = 'Server response';
+    if ($('m-leads-lbl')) $('m-leads-lbl').textContent = tr(connected ? 'Organic clicks · 28 days' : 'Organic clicks · not connected');
+    if ($('m-visits-lbl')) $('m-visits-lbl').textContent = tr(connected ? 'Impressions · 28 days' : 'Impressions · not connected');
+    if ($('m-uptime-lbl')) $('m-uptime-lbl').textContent = tr('Server response');
 
     // Live strip: HTTP, speed, SSL
     const strip = $('live-strip');
@@ -624,7 +650,7 @@
 
   function loadLiveMetrics() {
     if (!window.fetch) return;
-    fetch('./data/live-metrics.json?v=29', { cache: 'no-store' })
+    fetch('./data/live-metrics.json?v=30', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
       .then((d) => {
         if (d && d.clients && d.updatedAt) {
@@ -672,7 +698,7 @@
     renderAccountButtons();
     renderSocial();
     if ($('topnav-client')) $('topnav-client').textContent = (c.name || ({ bd: 'Black Diamond', awtar: 'Awtar Music Institute', ceo: 'CEO Mode' }[key] || '')) + ' · ' + c.domain;
-    $('status-text').textContent = c.status;
+    $('status-text').textContent = tr(c.status);
     $('status-dot').classList.toggle('warn', key === 'ceo');
 
     const logo = $('client-logo');
@@ -742,12 +768,12 @@
     $('vault-email').textContent = c.email;
     passVisible = false;
     $('vault-pass').textContent = '••••••••••••';
-    $('toggle-pass-btn').textContent = 'Reveal Password';
+    $('toggle-pass-btn').textContent = tr('Reveal Password');
 
     if ($('ceo-home-banner')) $('ceo-home-banner').style.display = key === 'ceo' ? 'block' : 'none';
     if ($('ceo-queue-section')) $('ceo-queue-section').style.display = key === 'ceo' ? '' : 'none';
-    $('vault-tab-label').textContent = key === 'ceo' ? 'CEO GO' : 'Vault';
-    document.querySelectorAll('.topnav-vault-label').forEach((el) => { el.textContent = key === 'ceo' ? 'CEO GO' : 'Vault'; });
+    $('vault-tab-label').textContent = tr(key === 'ceo' ? 'CEO GO' : 'Vault');
+    document.querySelectorAll('.topnav-vault-label').forEach((el) => { el.textContent = tr(key === 'ceo' ? 'CEO GO' : 'Vault'); });
     renderSupport();
 
     document.querySelectorAll('[data-set-client]').forEach((btn) => {
@@ -765,6 +791,8 @@
     document.querySelectorAll('.tab-btn').forEach((b) => {
       b.classList.toggle('active', b.dataset.tab === tab);
     });
+    const shell = document.querySelector('.app-shell');
+    if (shell && shell.scrollTo) shell.scrollTo({ top: 0, behavior: 'instant' });
     window.scrollTo({ top: 0, behavior: 'instant' });
     document.body.setAttribute('data-screen', target ? tab : 'home');
   }
@@ -836,8 +864,8 @@
   function updateGreeting() {
     const el = $('greeting');
     if (!el) return;
-    const name = displayName();
-    const text = 'Welcome back, ' + name;
+    const name = window.websName ? window.websName(displayName()) : displayName();
+    const text = tr('Welcome back, {name}', { name: name });
     if (el.textContent !== text) el.textContent = text;
   }
 
@@ -1095,7 +1123,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=29').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=30').catch(() => {});
     });
   }
 
@@ -1746,7 +1774,7 @@ function avatarSvg(id) {
     }
     function items() {
       const list = [];
-      const greet = document.querySelector('.topbar-left');
+      const greet = document.querySelector('.home-hello');
       if (greet) list.push([greet, 0.0]);
       const blocks = [home.querySelector('.home-hero'), ...home.querySelectorAll('.action-card'),
         home.querySelector('.home-updates-head'), home.querySelector('.home-updates'),
@@ -1763,9 +1791,10 @@ function avatarSvg(id) {
       const w = $('chart-wrap'), d = $('chart-dot');
       if (!w || !d) return;
       const s = w.querySelector('svg');
-      d.style.left = s.clientWidth + 'px';
-      const yv = parseFloat(d.dataset.y || '80');
-      d.style.top = (yv / 88 * s.clientHeight) + 'px';
+      const x = parseFloat(d.dataset.x || '302');
+      const yv = parseFloat(d.dataset.y || '66');
+      d.style.left = (s.offsetLeft + (x / 320) * s.clientWidth) + 'px';
+      d.style.top = (s.offsetTop + (yv / 88) * s.clientHeight) + 'px';
     }
     function finish() {
       cancelAnimationFrame(raf);
@@ -2628,15 +2657,57 @@ function avatarSvg(id) {
   }
 
   // Cover the screen first, then build the portal underneath so the dashboard never flashes.
+  function runArrival(opts) {
+    const el = $('arrival');
+    if (!el) return;
+    const loader = $('loader');
+    if (loader) { loader.classList.add('hidden'); loader.classList.remove('play'); }
+    const name = window.websName ? window.websName(displayName()) : displayName();
+    if ($('arrival-hello')) $('arrival-hello').textContent = name ? tr('Welcome back, {name}', { name: name }) : tr('Welcome back');
+    if ($('arrival-tag')) $('arrival-tag').textContent = tr('Your empire. Our wire.');
+    el.hidden = false;
+    el.classList.remove('fade-out');
+    const fill = $('arrival-fill');
+    const pct = $('arrival-pct');
+    if (fill) fill.style.width = '0%';
+    if (pct) pct.textContent = '0%';
+    void el.offsetWidth;
+    const t0 = performance.now();
+    const DUR = 1000;
+    let skipped = false;
+    function finish() {
+      if (skipped) return;
+      skipped = true;
+      el.classList.add('fade-out');
+      setTimeout(() => {
+        el.hidden = true;
+        el.classList.remove('fade-out');
+        document.documentElement.classList.remove('arrival-boot');
+        if (opts && typeof opts.onDone === 'function') opts.onDone();
+      }, 320);
+    }
+    function frame(now) {
+      if (skipped) return;
+      const p = Math.min(1, (now - t0) / DUR);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const n = Math.round(eased * 100);
+      if (pct) pct.textContent = n + '%';
+      if (fill) fill.style.width = n + '%';
+      if (p < 1) requestAnimationFrame(frame);
+      else setTimeout(finish, 80);
+    }
+    requestAnimationFrame(frame);
+    el.onclick = finish;
+  }
+
   function beginPortalTransition(session, toastMsg, opts) {
-    runLoader(1000, {
-      brief: true,
+    enterPortalForSession(session);
+    runArrival({
       onDone: function () {
         if (toastMsg) showToast(toastMsg);
         if (opts && opts.offerFaceId && typeof maybeOfferFaceId === 'function') maybeOfferFaceId();
       }
     });
-    enterPortalForSession(session);
   }
 
   function setAuthTab(tab) {
@@ -3459,5 +3530,16 @@ function avatarSvg(id) {
     }
   }
   applySupportLinks();
-  runLoader();
+  window.websRerender = function () {
+    try {
+      if (!document.body.classList.contains('auth-active')) applyClient(currentClient);
+      applyRoleChrome();
+      if (window.websLocalize) window.websLocalize(document.body);
+    } catch (e) {}
+  };
+  if (document.documentElement.classList.contains('arrival-boot') && !document.body.classList.contains('auth-active')) runArrival();
+  else {
+    document.documentElement.classList.remove('arrival-boot');
+    runLoader();
+  }
 })();

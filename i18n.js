@@ -1,0 +1,446 @@
+/* webs-v30 — English (ltr) and Arabic (rtl). Brand, domains, codes, mail and phone stay as written. */
+(function () {
+  var AR = {
+    'Your empire. Our wire.': 'الطوب عليك، والأسلاك علينا',
+    'Sign In': 'تسجيل الدخول',
+    'Create Account': 'إنشاء حساب',
+    'Sign in with Face ID': 'الدخول بـ Face ID',
+    'Email or Username': 'البريد أو اسم المستخدم',
+    'Password': 'كلمة المرور',
+    'Stay signed in': 'البقاء متصلاً',
+    'Forgot password?': 'نسيت كلمة المرور؟',
+    'Full Name': 'الاسم الكامل',
+    'Business Name': 'اسم النشاط',
+    'Website URL': 'عنوان الموقع',
+    '(optional)': '(اختياري)',
+    'Email': 'البريد',
+    'WhatsApp Number': 'رقم WhatsApp',
+    'Package Interest': 'الباقة المناسبة',
+    'Not sure yet — advise me': 'لست متأكداً بعد — أرشِدوا لي',
+    'Privacy': 'الخصوصية',
+    'Terms': 'الشروط',
+    'Light': 'فاتح',
+    'Dark': 'داكن',
+    'Appearance': 'المظهر',
+    'Language': 'اللغة',
+    'Welcome back, {name}': 'مرحباً بعودتك، {name}',
+    'Welcome back': 'مرحباً بعودتك',
+    'Team Member': 'عضو الفريق',
+    'All systems running smoothly': 'كل الأنظمة تعمل بسلاسة',
+    'Care Plan Paused': 'خطة العناية متوقفة',
+    'View': 'عرض',
+    'Home': 'الرئيسية',
+    'Edits': 'التعديلات',
+    'Billing': 'الفوترة',
+    'Vault': 'الخزينة',
+    'CEO GO': 'اعتماد',
+    'Packages': 'الباقات',
+    'Request an Edit': 'طلب تعديل',
+    'Text, photos or prices': 'نص أو صور أو أسعار',
+    'Direct Support': 'الدعم المباشر',
+    'WhatsApp priority line': 'خط WhatsApp المباشر',
+    'Subscribers · Active Plan': 'للمشتركين · خطة نشطة',
+    'Care Plan Required': 'تتطلب خطة عناية',
+    'Onboarding · Direct WhatsApp': 'تهيئة · WhatsApp مباشر',
+    'Recent updates': 'آخر التحديثات',
+    'Live log': 'السجل المباشر',
+    'Recent Updates': 'آخر التحديثات',
+    'Monthly Win Summary': 'ملخص النتائج',
+    'Verified Site Summary': 'ملخص الموقع الموثّق',
+    'Active Care Plan': 'خطة العناية الحالية',
+    'Plans →': 'الباقات ‹',
+    'Tap any plan to see the details.': 'اختر أي باقة لعرض التفاصيل.',
+    'Standard': 'القياسي',
+    'Monthly': 'الشهري',
+    'Free Up': 'تجربة مجانية',
+    'Start Up': 'تأسيس',
+    'Add Up': 'تطوير',
+    'Premium': 'المتقدّم',
+    'Premium Plus': 'المتقدّم الموسّع',
+    'Titanium': 'الرائد',
+    '7-Day Free Trial': 'تجربة 7 أيام',
+    'Creation from Scratch': 'بناء من البداية',
+    'Existing Website Upgrade': 'ترقية موقع قائم',
+    'Current Plan': 'الخطة الحالية',
+    'Flagship': 'الرائد',
+    'Try Webs & see your portal live for': 'جرّب Webs وشاهد بوابتك مباشرة لمدة',
+    'days — no commitment.': 'أيام، بلا التزام.',
+    'Full custom website from scratch, with full ownership.': 'موقع مخصّص بالكامل، مع ملكية كاملة.',
+    'Your website already exists — we redesign it and handle all IT needs.': 'موقعك قائم — نعيد تصميمه ونتولى كل احتياجاته التقنية.',
+    'Essential technical care & Friday support.': 'عناية تقنية أساسية ودعم يوم الجمعة.',
+    'Weekly checks, monthly edits & Google growth.': 'مراجعات أسبوعية وتعديلات شهرية ونمو على Google.',
+    'Daily care, unlimited edits & lead tracking.': 'عناية يومية وتعديلات غير محدودة وتتبع للعملاء.',
+    'Complete digital presence managed A to Z.': 'حضور رقمي متكامل يُدار من الألف إلى الياء.',
+    'Contract & Ownership Terms': 'العقد والملكية',
+    'Sign & Save Agreement PDF': 'توقيع الاتفاقية وحفظ PDF',
+    'one-time': 'دفعة واحدة',
+    '/ mo': '/ شهر',
+    '/ month': '/ شهرياً',
+    'Add-Ons': 'الإضافات',
+    'Bespoke Proposals': 'العروض التجارية',
+    'Branded, interactive client quotes designed to close deals.': 'عروض أسعار رقمية بهويتك، مصممة لإغلاق الصفقات.',
+    'Monthly Portal Add-On': 'إضافة الباقة الشهرية',
+    'Up to 3 proposals / month': 'حتى 3 عروض شهرياً',
+    'Up to 5 proposals / month': 'حتى 5 عروض شهرياً',
+    'Up to 10 proposals / month': 'حتى 10 عروض شهرياً',
+    '+AED 925 / month': '+AED 925 / شهرياً',
+    '+AED 725 / month': '+AED 725 / شهرياً',
+    '+AED 500 / month': '+AED 500 / شهرياً',
+    'Preferred tier': 'سعر تفضيلي',
+    'One-Time Branded Proposal Template': 'قالب عروض مخصص لمرة واحدة',
+    '+AED 1,499 one-time': '+AED 1,499 لمرة واحدة',
+    '+AED 1,899 one-time': '+AED 1,899 لمرة واحدة',
+    'addon.standard': 'القياسية',
+    'addon.standardPlus': 'القياسية بلس',
+    'addon.titanium': 'تيتانيوم',
+    'addon.startup': 'ستارت أب',
+    'addon.addup': 'أد أب',
+    'Branded interactive proposal layout in your identity': 'تصميم عرض تجاري تفاعلي بهوية علامتك',
+    'Shareable client link & print-ready PDF export': 'رابط مشاركة للعميل وتصدير PDF جاهز للطباعة',
+    'Bilingual English & Arabic support': 'دعم كامل باللغتين العربية والإنجليزية',
+    'Request add-on': 'اطلب الإضافة',
+    'Which page?': 'أي صفحة؟',
+    'What should we change?': 'ما الذي نغيّره؟',
+    'Attach photo': 'إرفاق صورة',
+    'Add photo': 'إضافة صورة',
+    'Photo attached ✓': 'أُرفقت الصورة ✓',
+    'Homepage': 'الصفحة الرئيسية',
+    'About Us': 'من نحن',
+    'Services': 'الخدمات',
+    'Vision': 'الرؤية',
+    'Gallery': 'المعرض',
+    'Blog': 'المدوّنة',
+    'Contact Us': 'تواصل معنا',
+    'Contact': 'تواصل',
+    'Instruments': 'الآلات',
+    'Classes': 'الدروس',
+    'Our Teachers': 'معلّمونا',
+    'Portfolio': 'الأعمال',
+    'Our Expertise': 'خبرتنا',
+    'Courses': 'الدورات',
+    'Undo': 'تراجع',
+    'Clear': 'مسح',
+    'Remove photo': 'إزالة الصورة',
+    'Save': 'حفظ',
+    'Send Request →': 'إرسال الطلب ‹',
+    'Request Status': 'حالة الطلب',
+    'Received': 'تم الاستلام',
+    'Working on it': 'قيد العمل',
+    'Live': 'مباشر',
+    'Sent · Working on it': 'أُرسل · قيد العمل',
+    'Review everything included in your plan before you transfer or upgrade.': 'راجع ما تشمله خطتك قبل التحويل أو الترقية.',
+    'Current Invoice': 'الفاتورة الحالية',
+    'Active': 'نشطة',
+    'Paid': 'مدفوعة',
+    'Paused': 'متوقفة',
+    'Due date': 'تاريخ الاستحقاق',
+    'Care Trial': 'تجربة العناية',
+    'Status': 'الحالة',
+    "What's Included in Your Plan": 'ما تشمله خطتك',
+    'Bank Transfer Details': 'بيانات التحويل البنكي',
+    'Bank': 'البنك',
+    'Account Name': 'اسم الحساب',
+    'Account Number': 'رقم الحساب',
+    'Copy IBAN': 'نسخ IBAN',
+    'Request a Payment Link →': 'طلب رابط دفع ‹',
+    'Service & Payment Agreement': 'اتفاقية الخدمة والدفع',
+    'Review, auto-fill from your Trade Licence, sign and save your Webs agreement.': 'راجع الاتفاقية، وعبّئها من الرخصة التجارية، ثم وقّع واحفظ.',
+    'Official Records': 'السجلات الرسمية',
+    'Signed Agreements Archive': 'أرشيف الاتفاقيات الموقّعة',
+    'CEO Approval Queue': 'قائمة اعتماد الإدارة',
+    'One tap to publish client previews live.': 'لمسة واحدة لنشر معاينات العملاء.',
+    'Private · CEO': 'خاص · الإدارة',
+    'Client approved': 'اعتمده العميل',
+    'Awaiting your GO': 'بانتظار اعتمادك',
+    'CEO Managed · Flagship': 'بإدارة مباشرة · الرائد',
+    'Preview': 'معاينة',
+    'GO · Publish': 'اعتماد · نشر',
+    'Ownership Vault': 'خزينة الملكية',
+    'Everything here belongs to you.': 'كل ما هنا ملكك.',
+    'Client Owned': 'ملك للعميل',
+    '100% Client Owned': 'ملكية العميل 100%',
+    'Domain & SSL Certificate': 'النطاق وشهادة SSL',
+    'Domain': 'النطاق',
+    'SSL Status': 'حالة SSL',
+    'SSL Valid Until': 'SSL سارية حتى',
+    'Valid · HTTPS secured': 'سارية · HTTPS مؤمّن',
+    'Needs attention': 'تحتاج متابعة',
+    'Business Email Credentials': 'بيانات البريد',
+    'Mailbox': 'صندوق البريد',
+    'Reveal Password': 'إظهار كلمة المرور',
+    'Hide Password': 'إخفاء كلمة المرور',
+    'Copy Email Login': 'نسخ بيانات الدخول',
+    'Live Server Status': 'حالة الخادم',
+    'Live Status': 'حالة البث',
+    'Last Live Check': 'آخر فحص',
+    'Download Full Site Backup': 'تنزيل نسخة الموقع',
+    'Social & Account Logins': 'حسابات التواصل',
+    'Optional. Save them here and come back whenever you need them.': 'اختياري. احفظها هنا وعد إليها متى شئت.',
+    'Not added yet': 'لم تُضف بعد',
+    'Add': 'إضافة',
+    'Edit': 'تعديل',
+    'Show': 'إظهار',
+    'Hide': 'إخفاء',
+    'Copy': 'نسخ',
+    'Delete': 'حذف',
+    'Cancel': 'إلغاء',
+    'Username': 'اسم المستخدم',
+    'Add Custom Account': 'إضافة حساب',
+    'Your Profile': 'ملفك',
+    'Support View': 'عرض الدعم',
+    'Account': 'الحساب',
+    'Display Name': 'الاسم الظاهر',
+    'Age': 'العمر',
+    'Profile Picture': 'صورة الملف',
+    'Upload Photo': 'رفع صورة',
+    'Or choose a character': 'أو اختر شخصية',
+    'Boys': 'أولاد',
+    'Girls': 'بنات',
+    'Team Access': 'وصول الفريق',
+    'Add an employee to manage your website': 'أضف موظفاً لإدارة موقعك',
+    'People on this website': 'فريق هذا الموقع',
+    'Employee Name': 'اسم الموظف',
+    'Role / Title': 'المسمّى',
+    'Requested Username': 'اسم المستخدم المطلوب',
+    'Requested Password': 'كلمة المرور المطلوبة',
+    'Generate Password': 'توليد كلمة مرور',
+    'Website Only (Home, Edits, Vault)': 'الموقع فقط (الرئيسية، التعديلات، الخزينة)',
+    'Full Access (includes Billing & Packages)': 'وصول كامل (يشمل الفوترة والباقات)',
+    'Full Access': 'وصول كامل',
+    'Website Only': 'الموقع فقط',
+    'Request Employee Account': 'طلب حساب موظف',
+    'Pending Approval': 'بانتظار الموافقة',
+    'Security & Recovery': 'الأمان والاستعادة',
+    'Trusted Recovery Email': 'بريد الاستعادة الموثوق',
+    'Save Recovery Email': 'حفظ بريد الاستعادة',
+    'Change Password': 'تغيير كلمة المرور',
+    'Current Password': 'كلمة المرور الحالية',
+    'New Password': 'كلمة المرور الجديدة',
+    'Confirm New Password': 'تأكيد كلمة المرور',
+    'Update Password': 'تحديث كلمة المرور',
+    'Enable Face ID Sign-In': 'تفعيل الدخول بـ Face ID',
+    'Face ID Sign-In is on': 'الدخول بـ Face ID مُفعّل',
+    'Sign Out': 'تسجيل الخروج',
+    'Close': 'إغلاق',
+    'Done': 'تم',
+    'Refresh': 'تحديث',
+    'Thank you for your patience': 'شكراً لصبرك',
+    'Our team will get back to you as soon as possible.': 'سيعود إليك الفريق في أقرب وقت.',
+    'Password Recovery': 'استعادة كلمة المرور',
+    'Username': 'اسم المستخدم',
+    'Send Reset Request': 'إرسال طلب الاستعادة',
+    'Message Webs on WhatsApp': 'مراسلة Webs على WhatsApp',
+    'Back to Sign In': 'العودة لتسجيل الدخول',
+    'Privacy Policy': 'سياسة الخصوصية',
+    'Who we are': 'من نحن',
+    'The service': 'الخدمة',
+    'Accounts': 'الحسابات',
+    'Acceptable use': 'الاستخدام المقبول',
+    'Plans and payment': 'الخطط والدفع',
+    'Changes': 'التعديلات',
+    'Contact': 'تواصل',
+    'Sign in faster next time': 'دخول أسرع في المرة القادمة',
+    'Not now': 'ليس الآن',
+    'Organic search · Google Search Console': 'البحث العضوي · Google Search Console',
+    'Search Console not connected yet': 'Search Console غير متصل بعد',
+    'Connect Google Search Console to stream daily organic visits': 'اربط Google Search Console لعرض الزيارات العضوية اليومية',
+    'Organic clicks · 28 days': 'نقرات عضوية · 28 يوماً',
+    'Organic clicks · not connected': 'نقرات عضوية · غير متصل',
+    'Impressions · 28 days': 'مرات الظهور · 28 يوماً',
+    'Impressions · not connected': 'مرات الظهور · غير متصل',
+    'Server response': 'استجابة الخادم',
+    'HTTP 200 · Live': 'HTTP 200 · مباشر',
+    'Status not checked': 'لم يُفحص الوضع',
+    'Not reachable': 'غير متاح',
+    'Checking live status…': 'جارٍ فحص البث…',
+    'Client View': 'عرض العميل',
+    'Switch Client / Role': 'تبديل العميل',
+    'CEO Mode': 'وضع الإدارة',
+    'Subscribed client': 'عميل مشترك',
+    'Not subscribed': 'غير مشترك',
+    'Trial Active': 'التجربة سارية',
+    'Preview Post-Trial Lock': 'معاينة قفل ما بعد التجربة',
+    'Pull latest updates': 'جلب آخر التحديثات',
+    'Webs Team': 'فريق Webs',
+    'Terms & Conditions': 'الشروط والأحكام',
+    'Customer Service': 'خدمة العملاء',
+    'Direct Line': 'الخط المباشر',
+    'Ownership': 'الملكية',
+    'Paused · Resume anytime': 'متوقفة · يمكن استئنافها',
+    'Internal · CEO Managed': 'داخلي · بإدارة مباشرة',
+    'Switched view': 'تم تبديل العرض',
+    'Refreshing Webs...': 'جارٍ تحديث Webs...',
+    'Photo attached': 'أُرفقت الصورة',
+    'Account saved ✓': 'حُفظ الحساب ✓',
+    'Signed out': 'تم تسجيل الخروج',
+    'Request sent': 'أُرسل الطلب',
+    'Password updated': 'تم تحديث كلمة المرور',
+    'Recovery email saved': 'حُفظ بريد الاستعادة',
+    'Could not save — storage is full': 'تعذّر الحفظ — المساحة ممتلئة',
+    'Please enter your email or username and password.': 'أدخل البريد أو اسم المستخدم وكلمة المرور.',
+    'Invalid email/username or password. Please check your credentials and try again.': 'البريد أو كلمة المرور غير صحيحة.',
+    'Please complete all required fields.': 'أكمل الحقول المطلوبة.',
+    'Please enter a valid email address.': 'أدخل بريداً صالحاً.',
+    'Password must be at least 6 characters.': 'كلمة المرور لا تقل عن 6 أحرف.',
+    'Hello Webs Customer Service, I would like to request the Bespoke Proposals add-on.': 'مرحباً Webs Customer Service، أود طلب إضافة العروض التجارية.',
+    'Target:': 'الصفحة:',
+    'Age not added yet': 'لم يُضف العمر',
+    'Website Manager': 'مدير الموقع',
+    'Open live website': 'فتح الموقع',
+    'Refresh Webs': 'تحديث Webs',
+    'Go to Home': 'إلى الرئيسية',
+    'Account': 'الحساب',
+    'Switch client view': 'تبديل عرض العميل',
+    'Show password': 'إظهار كلمة المرور',
+    'Close Account': 'إغلاق الحساب',
+    'Loading Webs': 'جارٍ فتح Webs',
+    'Opening Webs': 'جارٍ فتح Webs',
+    'Sign In or Create Account': 'تسجيل الدخول أو إنشاء حساب',
+    'Main navigation': 'التنقل الرئيسي',
+    'Organic clicks · 28 days': 'نقرات عضوية · 28 يوماً',
+    'Search impressions · 28 days': 'مرات الظهور · 28 يوماً',
+    'Google Search Console': 'Google Search Console',
+    'Not connected yet': 'غير متصل بعد',
+    'Live status': 'حالة البث',
+    'Server response time': 'زمن استجابة الخادم',
+    'SSL certificate': 'شهادة SSL',
+    'Last verified check': 'آخر فحص موثّق',
+    'days left': 'يوماً متبقياً',
+    ' · Live': ' · مباشر',
+    ' · Not reachable': ' · غير متاح'
+  };
+
+  var NAMES = { Amir: 'أمير', Hassan: 'حسن', Farah: 'فرح', Ali: 'علي' };
+
+  function lang() {
+    try { return localStorage.getItem('webs_lang') === 'ar' ? 'ar' : 'en'; }
+    catch (e) { return 'en'; }
+  }
+
+  function t(key, vars) {
+    var s = key == null ? '' : String(key);
+    if (lang() === 'ar' && Object.prototype.hasOwnProperty.call(AR, s)) s = AR[s];
+    if (vars) {
+      Object.keys(vars).forEach(function (k) {
+        s = s.split('{' + k + '}').join(vars[k] == null ? '' : String(vars[k]));
+      });
+    }
+    return s;
+  }
+
+  function nameOf(n) {
+    if (lang() === 'ar' && NAMES[n]) return NAMES[n];
+    return n;
+  }
+
+  function applyAttrs(root) {
+    var ar = lang() === 'ar';
+    root.querySelectorAll('[placeholder], [aria-label], [title]').forEach(function (el) {
+      if (el.closest('[data-no-i18n]')) return;
+      ['placeholder', 'aria-label', 'title'].forEach(function (attr) {
+        var store = 'data-i18n-src-' + attr;
+        if (!el.hasAttribute(store) && el.hasAttribute(attr)) el.setAttribute(store, el.getAttribute(attr));
+        var key = el.getAttribute(store);
+        if (!key) return;
+        var next = ar && AR[key] ? AR[key] : key;
+        if (el.getAttribute(attr) !== next) el.setAttribute(attr, next);
+      });
+    });
+  }
+
+  function localize(root) {
+    if (!root) return;
+    var ar = lang() === 'ar';
+    document.documentElement.lang = ar ? 'ar' : 'en';
+    document.documentElement.dir = ar ? 'rtl' : 'ltr';
+    if (document.body) document.body.classList.toggle('lang-ar', ar);
+
+    root.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (!el.dataset.i18nEn) el.dataset.i18nEn = el.innerHTML;
+      var val = ar && AR[key] ? AR[key] : el.dataset.i18nEn;
+      if (el.hasAttribute('data-i18n-html')) {
+        if (el.innerHTML !== val) el.innerHTML = val;
+      } else if (el.textContent !== val) el.textContent = val;
+    });
+
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        var p = node.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        var tag = p.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') return NodeFilter.FILTER_REJECT;
+        if (p.closest('svg, [data-no-i18n], [data-i18n]')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      if (node.__i18nKey == null) {
+        var raw = node.nodeValue;
+        var key = raw.trim();
+        if (!key || key.indexOf('{') !== -1 || !Object.prototype.hasOwnProperty.call(AR, key)) return;
+        node.__i18nKey = key;
+        node.__i18nRaw = raw;
+      }
+      if (!node.__i18nKey) return;
+      var next = node.__i18nRaw.replace(node.__i18nKey, ar ? AR[node.__i18nKey] : node.__i18nKey);
+      if (node.nodeValue !== next) node.nodeValue = next;
+    });
+    applyAttrs(root);
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      var on = b.getAttribute('data-set-lang') === (ar ? 'ar' : 'en');
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var addon = document.getElementById('addon-request');
+    if (addon) {
+      var msg = t('Hello Webs Customer Service, I would like to request the Bespoke Proposals add-on.');
+      addon.href = 'https://wa.me/971508850506?text=' + encodeURIComponent(msg);
+    }
+  }
+
+  function setLang(next) {
+    var v = next === 'ar' ? 'ar' : 'en';
+    try { localStorage.setItem('webs_lang', v); } catch (e) {}
+    localize(document.body);
+    if (typeof window.websRerender === 'function') window.websRerender();
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-set-lang]');
+    if (!b) return;
+    e.preventDefault();
+    setLang(b.getAttribute('data-set-lang'));
+  });
+
+  var scheduled = false;
+  var applying = false;
+  var mo = new MutationObserver(function () {
+    if (applying || scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(function () {
+      scheduled = false;
+      applying = true;
+      try { localize(document.body); } finally { applying = false; }
+    });
+  });
+
+  window.websT = t;
+  window.websLang = lang;
+  window.websName = nameOf;
+  window.websSetLang = setLang;
+  window.websLocalize = function (root) {
+    applying = true;
+    try { localize(root || document.body); } catch (e) {} finally { applying = false; }
+  };
+
+  function boot() {
+    applying = true;
+    try { localize(document.body); } catch (e) {} finally { applying = false; }
+    mo.observe(document.body, { subtree: true, childList: true, characterData: true });
+  }
+  if (document.body) boot();
+  else document.addEventListener('DOMContentLoaded', boot);
+})();
