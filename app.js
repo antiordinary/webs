@@ -87,11 +87,17 @@
   function isStaffSession() {
     return !!(activeSession && activeSession.role === 'staff');
   }
+  function isCeoMaster() {
+    return !!(activeSession && activeSession.role === 'ceo' && !activeSession.locked);
+  }
+  let ceoPreviewView = 'ceo';
   function isEmployeeSession() {
-    return !!(activeSession && activeSession.role === 'employee');
+    if (activeSession && activeSession.role === 'employee') return true;
+    return isCeoMaster() && ceoPreviewView === 'employee';
   }
   function isTeamLimited() {
-    return isEmployeeSession() && !activeSession.allowBilling;
+    if (isCeoMaster()) return false;
+    return isEmployeeSession() && activeSession && !activeSession.allowBilling;
   }
 
   const CLIENTS = {
@@ -695,7 +701,7 @@
 
   function loadLiveMetrics() {
     if (!window.fetch) return;
-    fetch('./data/live-metrics.json?v=36', { cache: 'no-store' })
+    fetch('./data/live-metrics.json?v=37', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
       .then((d) => {
         if (d && d.clients && d.updatedAt) {
@@ -730,8 +736,9 @@
   }
 
   function applyClient(key) {
-    if (isEmployeeSession()) key = activeSession.client;
+    if (isEmployeeSession() && !isCeoMaster()) key = activeSession.client;
     else if (isStaffSession() && key === 'ceo') key = 'awtar';
+    else if (isCeoMaster() && ceoPreviewView !== 'ceo' && key === 'ceo') key = 'awtar';
     if (!CLIENTS[key]) key = 'awtar';
     currentClient = key;
     if (!LOCKED) localStorage.setItem('webs_client', key);
@@ -818,8 +825,9 @@
     $('vault-pass').textContent = '••••••••••••';
     $('toggle-pass-btn').textContent = tr('Reveal Password');
 
-    if ($('ceo-home-banner')) $('ceo-home-banner').style.display = key === 'ceo' ? 'block' : 'none';
-    if ($('ceo-queue-section')) $('ceo-queue-section').style.display = key === 'ceo' ? '' : 'none';
+    const showCeoChrome = key === 'ceo' && (!isCeoMaster() || ceoPreviewView === 'ceo');
+    if ($('ceo-home-banner')) $('ceo-home-banner').style.display = showCeoChrome ? 'block' : 'none';
+    if ($('ceo-queue-section')) $('ceo-queue-section').style.display = showCeoChrome ? '' : 'none';
     $('vault-tab-label').textContent = tr(key === 'ceo' ? 'CEO GO' : 'Vault');
     document.querySelectorAll('.topnav-vault-label').forEach((el) => { el.textContent = tr(key === 'ceo' ? 'CEO GO' : 'Vault'); });
     renderSupport();
@@ -1007,6 +1015,13 @@
       closeAllSheets();
       openSheet('switcher-sheet');
     });
+    if ($('ceo-switch-btn')) {
+      $('ceo-switch-btn').addEventListener('click', () => {
+        if (!isCeoMaster()) return;
+        closeAllSheets();
+        openSheet('switcher-sheet');
+      });
+    }
   }
 
   document.querySelectorAll('[data-open-sheet]').forEach((el) => {
@@ -1030,9 +1045,24 @@
     btn.addEventListener('click', () => {
       if (isClientLocked()) return;
       if (isStaffSession() && btn.dataset.setClient === 'ceo') return;
+      if (isCeoMaster() && ceoPreviewView !== 'ceo' && btn.dataset.setClient === 'ceo') return;
       applyClient(btn.dataset.setClient);
       const t = CLIENT_THEME[btn.dataset.setClient];
       if (t) applyTheme(t);
+      syncCeoSwitchBar();
+      showToast('Switched view');
+    });
+  });
+
+  document.querySelectorAll('[data-set-view]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!isCeoMaster()) return;
+      const view = btn.dataset.setView;
+      if (view !== 'ceo' && view !== 'client' && view !== 'employee') return;
+      ceoPreviewView = view;
+      if (view !== 'ceo' && currentClient === 'ceo') applyClient('awtar');
+      else applyClient(currentClient);
+      applyRoleChrome();
       showToast('Switched view');
     });
   });
@@ -1206,7 +1236,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=36').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=37').catch(() => {});
     });
   }
 
@@ -2681,6 +2711,29 @@ function avatarSvg(id) {
     applyMode(currentMode);
   }
 
+  function ceoViewLabel() {
+    if (ceoPreviewView === 'client') return tr('Client');
+    if (ceoPreviewView === 'employee') return tr('Employee');
+    return tr('CEO');
+  }
+
+  function syncCeoSwitchBar() {
+    const master = isCeoMaster();
+    document.body.classList.toggle('ceo-master', master);
+    const bar = $('ceo-switch-bar');
+    if (bar) bar.hidden = !master;
+    if (!master) return;
+    const c = CLIENTS[currentClient] || {};
+    const clientLabel = currentClient === 'ceo' ? 'CEO Mode' : (typeof clientShortName === 'function' ? clientShortName(currentClient, c) : (c.name || 'Awtar'));
+    if ($('ceo-switch-client')) $('ceo-switch-client').textContent = clientLabel;
+    if ($('ceo-switch-role')) $('ceo-switch-role').textContent = ceoViewLabel();
+    document.querySelectorAll('[data-set-view]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.setView === ceoPreviewView);
+    });
+    const ceoPill = document.querySelector('[data-set-client="ceo"]');
+    if (ceoPill) ceoPill.hidden = ceoPreviewView !== 'ceo';
+  }
+
   function applyRoleChrome() {
     const staff = isStaffSession();
     document.body.classList.toggle('staff-session', staff);
@@ -2690,6 +2743,7 @@ function avatarSvg(id) {
     if (pill) pill.textContent = staff ? 'Support View' : 'View switcher';
     const pillBtn = $('open-switcher');
     if (pillBtn) pillBtn.setAttribute('aria-label', staff ? 'Support View — switch client portal' : 'Switch client view');
+    syncCeoSwitchBar();
     const kicker = $('acct-kicker');
     if (kicker) kicker.textContent = staff ? 'Support View' : 'Your Profile';
     const roleLine = $('acct-role-label');
@@ -2716,7 +2770,7 @@ function avatarSvg(id) {
       if (!btn.dataset.defaultLabel) btn.dataset.defaultLabel = btn.textContent.trim();
       const key = btn.dataset.setClient;
       if (key === 'ceo') {
-        btn.hidden = staff;
+        btn.hidden = staff || (isCeoMaster() && ceoPreviewView !== 'ceo');
         return;
       }
       btn.textContent = (staff && staffLabels[key]) ? staffLabels[key] : btn.dataset.defaultLabel;
@@ -2754,7 +2808,9 @@ function avatarSvg(id) {
       : (session.theme || CLIENT_THEME[targetClient] || 'obsidian');
     applyTheme(theme);
     applyMode(currentMode);
+    if (session.role !== 'ceo') ceoPreviewView = 'ceo';
     applyRoleChrome();
+    applyAccessChrome();
   }
 
   // Cover the screen first, then build the portal underneath so the dashboard never flashes.
@@ -2765,13 +2821,10 @@ function avatarSvg(id) {
     if (loader) { loader.classList.add('hidden'); loader.classList.remove('play'); }
     const name = window.websName ? window.websName(displayName()) : displayName();
     if ($('arrival-hello')) $('arrival-hello').textContent = name ? tr('Welcome back, {name}', { name: name }) : tr('Welcome back');
-    if ($('arrival-tag')) $('arrival-tag').textContent = tr('Your empire. Our wire.');
     el.hidden = false;
     el.classList.remove('fade-out');
     const fill = $('arrival-fill');
-    const pct = $('arrival-pct');
     if (fill) fill.style.width = '0%';
-    if (pct) pct.textContent = '0%';
     void el.offsetWidth;
     const t0 = performance.now();
     const DUR = 1000;
@@ -2792,7 +2845,6 @@ function avatarSvg(id) {
       const p = Math.min(1, (now - t0) / DUR);
       const eased = 1 - Math.pow(1 - p, 3);
       const n = Math.round(eased * 100);
-      if (pct) pct.textContent = n + '%';
       if (fill) fill.style.width = n + '%';
       if (p < 1) requestAnimationFrame(frame);
       else setTimeout(finish, 80);
@@ -2948,7 +3000,12 @@ function avatarSvg(id) {
     const employee = isEmployeeSession();
     const limited = isTeamLimited();
     const brandOnly = isWebsBrandOnly();
+    document.body.classList.toggle('ceo-master', isCeoMaster());
+    document.body.classList.toggle('ceo-preview-client', isCeoMaster() && ceoPreviewView === 'client');
+    document.body.classList.toggle('ceo-preview-employee', isCeoMaster() && ceoPreviewView === 'employee');
     document.body.classList.toggle('employee-session', employee);
+    const switchBar = $('ceo-switch-bar');
+    if (switchBar) switchBar.hidden = !isCeoMaster();
     document.body.classList.toggle('team-website-only', limited);
     document.body.classList.toggle('webs-brand-only', brandOnly);
     const pill = $('team-pill');
@@ -3595,6 +3652,7 @@ function avatarSvg(id) {
     $('acct-signout').addEventListener('click', () => {
       closeAllSheets();
       saveSession(null, false);
+      ceoPreviewView = 'ceo';
       applyAccessChrome();
       if ($('faceid-prompt')) $('faceid-prompt').hidden = true;
       if ($('legal-modal')) $('legal-modal').hidden = true;
