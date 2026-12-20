@@ -1,4 +1,4 @@
-/* webs-v32 — English (ltr) and Arabic (rtl). Brand, domains, codes, mail and phone stay as written. */
+/* webs-v33 — English (ltr) and Arabic (rtl). Brand, domains, codes, mail and phone stay as written. */
 (function () {
   var AR = {
     'Your empire. Our wire.': 'الطوب عليك، والأسلاك علينا',
@@ -23,6 +23,10 @@
     'Dark': 'داكن',
     'Appearance': 'المظهر',
     'Language': 'اللغة',
+    'Menu': 'القائمة',
+    'Theme': 'المظهر',
+    'Notifications': 'الإشعارات',
+    'View switcher': 'تبديل العرض',
     'Welcome back, {name}': 'مرحباً بعودتك، {name}',
     'Welcome back': 'مرحباً بعودتك',
     'Team Member': 'عضو الفريق',
