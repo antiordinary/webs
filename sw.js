@@ -1,26 +1,29 @@
-const CACHE_NAME = 'webs-v36';
+const CACHE_NAME = 'webs-v37';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=36',
-  './i18n.js?v=36',
-  './app.js?v=36',
-  './manifest.json?v=36',
-  './favicon.ico?v=36',
-  './favicon-32.png?v=36',
-  './apple-touch-icon.png?v=36',
-  './assets/webs-icon-curved-192.png?v=36',
-  './assets/webs-icon-curved-512.png?v=36',
-  './assets/webs-logo-curved-256.png?v=36',
-  './assets/icon-maskable-512.png?v=36',
-  './assets/icon-180.png?v=36',
-  './assets/icon-192.png?v=36',
-  './assets/icon-512.png?v=36',
+  './styles.css?v=37',
+  './i18n.js?v=37',
+  './app.js?v=37',
+  './manifest.json?v=37',
+  './favicon.ico?v=37',
+  './favicon-32.png?v=37',
+  './apple-touch-icon.png?v=37',
+  './assets/webs-icon-curved-192.png?v=37',
+  './assets/webs-icon-curved-512.png?v=37',
+  './assets/webs-logo-curved-256.png?v=37',
+  './assets/webs-mark-obsidian.png?v=37',
+  './assets/webs-mark-ivory.png?v=37',
+  './assets/webs-mark-ivory-512.png?v=37',
+  './assets/icon-maskable-512.png?v=37',
+  './assets/icon-180.png?v=37',
+  './assets/icon-192.png?v=37',
+  './assets/icon-512.png?v=37',
   './assets/black-diamond-logo.svg',
   './assets/black-diamond-logo-dark.svg',
   './assets/awtar-emblem.png',
   './assets/gb-logo.png',
-  './data/live-metrics.json?v=36'
+  './data/live-metrics.json?v=37'
 ];
 
 self.addEventListener('install', (event) => {

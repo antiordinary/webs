@@ -8,17 +8,18 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Webs">
-  <link rel="manifest" href="./manifest.json?v=36">
-  <link rel="icon" href="./favicon.ico?v=36" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=36">
-  <link rel="icon" type="image/png" sizes="192x192" href="./assets/webs-icon-curved-192.png?v=36">
-  <link rel="icon" type="image/png" sizes="512x512" href="./assets/webs-icon-curved-512.png?v=36">
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=36">
-  <link rel="preload" as="image" href="./assets/webs-icon-curved-512.png?v=36">
+  <link rel="manifest" href="./manifest.json?v=37">
+  <link rel="icon" href="./favicon.ico?v=37" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=37">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/webs-icon-curved-192.png?v=37">
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/webs-icon-curved-512.png?v=37">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=37">
+  <link rel="preload" as="image" href="./assets/webs-mark-obsidian.png?v=37">
+  <link rel="preload" as="image" href="./assets/webs-mark-ivory.png?v=37">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=36">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=37">
   <script>
     /* Apply saved Light / Dark and language before first paint */
     try {
@@ -37,17 +38,17 @@
   </script>
 </head>
 <body>
-  <!-- Webs curved W splash: always-lit emerald glass sphere, brief hold after hydrate -->
+  <!-- Webs quiet-luxury splash: floating W + emerald orb, brief hold after hydrate -->
   <div class="loader" id="loader" role="status" aria-label="Loading Webs">
     <div class="loader-stage">
       <div class="webs-live-icon loader-icon" aria-hidden="true">
-        <img src="./assets/webs-icon-curved-512.png?v=36" alt="" width="512" height="512" decoding="sync" fetchpriority="high">
+        <img class="webs-mark-img webs-mark-obsidian" src="./assets/webs-mark-obsidian.png?v=37" alt="" width="594" height="512" decoding="sync" fetchpriority="high">
+        <img class="webs-mark-img webs-mark-ivory" src="./assets/webs-mark-ivory-512.png?v=37" alt="" width="594" height="512" decoding="sync">
         <span class="webs-live-glow"></span>
       </div>
       <div class="loader-word">
         <span class="webs-wordmark" data-no-i18n><span class="webs-by">by</span><span class="webs-name">Webs</span></span>
       </div>
-      <div class="loader-tagline">Your empire. Our wire.</div>
     </div>
   </div>
   <script>
@@ -84,31 +85,22 @@
     </svg>
   </div>
 
-  <!-- Post-login: Ivory Editorial Monogram. One by/Webs lockup, no second wordmark. -->
+  <!-- Post-login arrival: same quiet splash language as the loader -->
   <div class="arrival" id="arrival" hidden role="status" aria-label="Opening Webs">
-    <div class="arrival-frame" aria-hidden="true">
-      <i class="arrival-tick tl"></i><i class="arrival-tick tr"></i>
-      <i class="arrival-tick bl"></i><i class="arrival-tick br"></i>
-    </div>
-    <div class="arrival-top">
-      <span class="webs-wordmark arrival-mark" data-no-i18n><span class="webs-by">by</span><span class="webs-name">Webs</span></span>
-    </div>
-    <div class="arrival-center">
-      <div class="arrival-orbit" aria-hidden="true">
-        <div class="webs-live-icon arrival-icon">
-          <img src="./assets/webs-icon-curved-512.png?v=36" alt="" width="512" height="512" decoding="sync" fetchpriority="high">
-          <span class="webs-live-glow"></span>
-        </div>
+    <div class="arrival-stage">
+      <div class="webs-live-icon arrival-icon" aria-hidden="true">
+        <img class="webs-mark-img webs-mark-obsidian" src="./assets/webs-mark-obsidian.png?v=37" alt="" width="594" height="512" decoding="sync" fetchpriority="high">
+        <img class="webs-mark-img webs-mark-ivory" src="./assets/webs-mark-ivory-512.png?v=37" alt="" width="594" height="512" decoding="sync">
+        <span class="webs-live-glow"></span>
+      </div>
+      <div class="arrival-word">
+        <span class="webs-wordmark arrival-mark" data-no-i18n><span class="webs-by">by</span><span class="webs-name">Webs</span></span>
       </div>
       <h1 class="serif arrival-hello" id="arrival-hello">Welcome back</h1>
-      <span class="arrival-rule" aria-hidden="true"></span>
-      <p class="arrival-tag" id="arrival-tag">Your empire. Our wire.</p>
       <div class="arrival-progress">
         <div class="arrival-track"><span class="arrival-fill" id="arrival-fill"></span></div>
-        <span class="num arrival-pct" id="arrival-pct">0%</span>
       </div>
     </div>
-    <div class="arrival-foot" data-no-i18n>bywebs.co</div>
   </div>
 
 
@@ -129,7 +121,7 @@
       <header class="auth-brand">
         <div class="auth-globe" aria-hidden="true">
           <div class="webs-live-icon auth-icon">
-            <img src="./assets/webs-logo-curved-256.png?v=36" alt="" width="256" height="256" decoding="sync">
+            <img src="./assets/webs-logo-curved-256.png?v=37" alt="" width="256" height="256" decoding="sync">
             <span class="webs-live-glow"></span>
           </div>
         </div>
@@ -243,7 +235,7 @@
   <header class="topnav" id="topnav" aria-label="Webs top navigation">
     <div class="topnav-inner">
       <div class="topnav-brand">
-        <button class="topnav-home" id="topnav-home" type="button" title="Go to Home" aria-label="by Webs" data-no-i18n><svg class="topnav-icon topnav-globe" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3.9" stroke-linecap="round"><circle cx="32" cy="32" r="22"/><ellipse cx="32" cy="32" rx="9" ry="22"/><line x1="10" y1="32" x2="54" y2="32"/></g><circle cx="41" cy="32" r="4.6" fill="#10B981"/></svg></button>
+        <button class="topnav-home" id="topnav-home" type="button" title="Go to Home" aria-label="by Webs" data-no-i18n><img class="topnav-icon topnav-mark" src="./assets/webs-mark-ivory.png?v=37" alt="" width="34" height="29" decoding="sync"></button>
       </div>
       <nav class="topnav-tabs" id="topnav-tabs" aria-label="Main navigation"></nav>
       <div class="topnav-controls" id="topnav-controls"></div>
@@ -254,11 +246,11 @@
   <div class="app-shell">
     <header class="topbar" id="topbar">
       <button class="brand-lockup" id="brand-home" type="button" data-no-i18n aria-label="by Webs">
-        <svg class="brand-globe" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><circle cx="32" cy="32" r="22"/><ellipse cx="32" cy="32" rx="9" ry="22"/><line x1="10" y1="32" x2="54" y2="32"/></g><circle cx="41" cy="32" r="3.3" fill="#10B981"/></svg>
+        <img class="brand-mark" src="./assets/webs-mark-ivory.png?v=37" alt="" width="34" height="29" decoding="sync">
       </button>
       <div class="topbar-right">
         <span class="webs-mark" id="webs-mark" hidden>
-          <svg class="webs-mark-globe" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3.9" stroke-linecap="round"><circle cx="32" cy="32" r="22"/><ellipse cx="32" cy="32" rx="9" ry="22"/><line x1="10" y1="32" x2="54" y2="32"/></g><circle cx="41" cy="32" r="4.6" fill="#10B981"/></svg>
+          <img class="webs-mark-logo" src="./assets/webs-mark-ivory.png?v=37" alt="" width="26" height="22" decoding="sync">
           <span class="serif">Webs</span>
         </span>
         <a id="client-logo-link" class="client-site-pill" href="https://awtarmusic.ae" target="_blank" rel="noopener noreferrer" title="Visit awtarmusic.ae" aria-label="Visit awtarmusic.ae" data-no-i18n>
@@ -272,6 +264,18 @@
         </button>
       </div>
     </header>
+
+    <div class="ceo-switch-bar" id="ceo-switch-bar" hidden>
+      <button class="ceo-switch-btn" id="ceo-switch-btn" type="button" aria-haspopup="dialog" aria-controls="switcher-sheet" aria-label="Switch client and view">
+        <span class="ceo-switch-kicker">Switch</span>
+        <span class="ceo-switch-meta">
+          <span id="ceo-switch-client">Awtar</span>
+          <span class="ceo-switch-sep" aria-hidden="true">·</span>
+          <span id="ceo-switch-role">CEO</span>
+        </span>
+        <span class="ceo-switch-caret" aria-hidden="true">▾</span>
+      </button>
+    </div>
 
     <main class="main">
       <!-- SCREEN 1: HOME -->
@@ -999,7 +1003,14 @@
         <button class="btn sm" type="button" data-close-sheet>Done</button>
       </div>
 
-      <div class="section-label" id="switcher-section-label">Switch Client / Role</div>
+      <div class="section-label" id="switcher-view-label">View</div>
+      <div class="pill-row" id="switcher-view-row" style="margin-top:10px">
+        <button class="choice-pill active" type="button" data-set-view="ceo">CEO</button>
+        <button class="choice-pill" type="button" data-set-view="client">Client</button>
+        <button class="choice-pill" type="button" data-set-view="employee">Employee</button>
+      </div>
+
+      <div class="section-label" id="switcher-section-label" style="margin-top:18px">Switch Client / Role</div>
       <div class="pill-row" style="margin-top:10px">
         <button class="choice-pill active" type="button" data-set-client="bd">Hassan · Black Diamond</button>
         <button class="choice-pill" type="button" data-set-client="gb">Golden Balloon</button>
@@ -1548,7 +1559,7 @@
   <!-- webs-v20: Acceptance Proof Receipt -->
   <div class="ip-backdrop" id="ip-receipt" hidden role="dialog" aria-modal="true" aria-labelledby="ip-receipt-title">
     <div class="ip-modal ip-receipt-card" id="ip-receipt-card">
-      <div class="ip-receipt-brand"><img src="./assets/webs-logo-curved-256.png?v=36" alt=""><span class="serif">Webs</span></div>
+      <div class="ip-receipt-brand"><img src="./assets/webs-logo-curved-256.png?v=37" alt=""><span class="serif">Webs</span></div>
       <div class="pkg-kicker" style="text-align:center">Acceptance Proof Receipt</div>
       <div class="serif" id="ip-receipt-title" style="font-size:21px;text-align:center;margin-top:4px">Preview &amp; IP Protection Agreement</div>
       <dl class="ip-receipt-rows" id="ip-receipt-rows"></dl>
@@ -1681,7 +1692,7 @@
   <script>
     if (window.websMarkLiveIcons) window.websMarkLiveIcons();
   </script>
-  <script src="./i18n.js?v=36"></script>
-  <script src="./app.js?v=36"></script>
+  <script src="./i18n.js?v=37"></script>
+  <script src="./app.js?v=37"></script>
 </body>
 </html>
