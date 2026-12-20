@@ -21,96 +21,13 @@
     "awtarmusic": {
       "client": "Awtar",
       "domainsChecked": [
-        "awtarmusic.com",
         "awtarmusic.ae"
       ],
       "gsc": {
         "connected": false,
-        "note": "Neither awtarmusic.com nor awtarmusic.ae is a property in the connected Search Console account. No search numbers are reported."
+        "note": "awtarmusic.ae is not a property in the connected Search Console account. No search numbers are reported."
       },
       "live": {
-        "awtarmusic.com": {
-          "url": "https://awtarmusic.com/",
-          "httpStatus": 0,
-          "finalUrl": null,
-          "reachable": false,
-          "ttfbMsMedian": null,
-          "totalMsMedian": null,
-          "samples": [
-            {
-              "exit": 60,
-              "status": 0,
-              "finalUrl": "https://awtarmusic.com/",
-              "ttfbMs": 0,
-              "totalMs": 1021,
-              "error": "curl: (60) SSL: no alternative certificate subject name matches target hostname 'awtarmusic.com'"
-            },
-            {
-              "exit": 60,
-              "status": 0,
-              "finalUrl": "https://awtarmusic.com/",
-              "ttfbMs": 0,
-              "totalMs": 650,
-              "error": "curl: (60) SSL: no alternative certificate subject name matches target hostname 'awtarmusic.com'"
-            },
-            {
-              "exit": 60,
-              "status": 0,
-              "finalUrl": "https://awtarmusic.com/",
-              "ttfbMs": 0,
-              "totalMs": 707,
-              "error": "curl: (60) SSL: no alternative certificate subject name matches target hostname 'awtarmusic.com'"
-            }
-          ],
-          "ssl": {
-            "raw_ok": true,
-            "notAfterGMT": "Feb 21 20:42:18 2027 GMT",
-            "notBeforeGMT": "Nov 23 20:42:19 2026 GMT",
-            "issuer": "C=US, O=Let's Encrypt, CN=YR2",
-            "subject": "CN=www.kof.uwm.mybluehost.me",
-            "san": [
-              "cpanel.tenece.com",
-              "kof.uwm.mybluehost.me",
-              "mail.kof.uwm.mybluehost.me",
-              "tenece.com",
-              "webdisk.tenece.com",
-              "www.kof.uwm.mybluehost.me",
-              "www.tenece.com"
-            ],
-            "expiresAtUTC": "2027-02-21T20:42:18Z",
-            "expiresAtDubai": "2027-02-22T00:42:18+04:00",
-            "daysRemaining": 65,
-            "coversHostname": false
-          },
-          "sslValidForHost": false,
-          "insecureCheck": [
-            {
-              "exit": 0,
-              "status": 200,
-              "finalUrl": "https://tenece.com/",
-              "ttfbMs": 2878,
-              "totalMs": 3531,
-              "error": null
-            },
-            {
-              "exit": 0,
-              "status": 200,
-              "finalUrl": "https://tenece.com/",
-              "ttfbMs": 2447,
-              "totalMs": 3142,
-              "error": null
-            },
-            {
-              "exit": 0,
-              "status": 200,
-              "finalUrl": "https://tenece.com/",
-              "ttfbMs": 3241,
-              "totalMs": 4502,
-              "error": null
-            }
-          ],
-          "note": "HTTPS certificate does not cover awtarmusic.com (served cert is for www.kof.uwm.mybluehost.me / tenece.com). With certificate checks ignored, https://awtarmusic.com/ returns 301 to https://tenece.com/. Port 80 returns an empty reply. Browsers will show a security warning. The live Awtar site that responds correctly is https://awtarmusic.ae/ (title: Music Lessons Arjan, Dubai | Awtar Music Training Institute)."
-        },
         "awtarmusic.ae": {
           "url": "https://awtarmusic.ae/",
           "httpStatus": 200,
@@ -1002,7 +919,6 @@
     }
   },
   "notInSearchConsole": [
-    "awtarmusic.com",
     "awtarmusic.ae",
     "blackdiamond.ae"
   ]
