@@ -700,7 +700,7 @@
 
   function loadLiveMetrics() {
     if (!window.fetch) return;
-    fetch('./data/live-metrics.json?v=33', { cache: 'no-store' })
+    fetch('./data/live-metrics.json?v=34', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
       .then((d) => {
         if (d && d.clients && d.updatedAt) {
@@ -1212,7 +1212,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=33').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=34').catch(() => {});
     });
   }
 

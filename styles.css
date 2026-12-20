@@ -3870,14 +3870,13 @@ body.employee-session [data-set-client="ceo"] { display: none !important; }
 .auth-wordmark { display: flex; justify-content: center; }
 .auth-wordmark .webs-by { font-size: 15px; }
 .auth-wordmark .webs-name { font-size: 40px; }
-.topnav-home { gap: 10px; }
-.topnav-wordmark .webs-by { font-size: 12px; }
-.topnav-wordmark .webs-name { font-size: 22px; color: inherit; }
+.topnav-home { gap: 0; }
 
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  justify-content: center;
+  gap: 0;
   border: 0;
   background: none;
   padding: 0;
@@ -4454,16 +4453,6 @@ html[dir="rtl"] .ar-run .num {
   --obsidian-pill: rgba(255, 255, 255, 0.08);
 }
 
-.header-wordmark .webs-by {
-  font-size: 11.5px;
-  letter-spacing: 0.06em;
-  opacity: 0.7;
-}
-.header-wordmark .webs-name {
-  font-size: 22px;
-  color: var(--obsidian-ivory);
-}
-
 #topbar {
   position: sticky;
   top: 0;
@@ -4479,8 +4468,15 @@ html[dir="rtl"] .ar-run .num {
 html[data-mode="dark"] #topbar {
   border-bottom-color: var(--obsidian-hairline);
 }
-#topbar .brand-lockup { color: var(--obsidian-ivory); }
-#topbar .brand-globe { width: 26px; height: 26px; color: var(--obsidian-ivory); }
+#topbar .brand-lockup {
+  color: var(--obsidian-ivory);
+  width: 40px;
+  height: 40px;
+  padding: 6px;
+  margin-inline-start: 2px;
+  border-radius: 10px;
+}
+#topbar .brand-globe { width: 28px; height: 28px; color: var(--obsidian-ivory); }
 #topbar .topbar-right { gap: 8px; }
 #topbar .topbar-right #client-logo-link,
 .topnav-controls #client-logo-link {
@@ -4712,8 +4708,15 @@ html[data-mode="light"] .tabbar {
     height: 57px;
     max-width: 1180px;
   }
-  .topnav-home { color: var(--obsidian-ivory); }
-  .topnav-icon.topnav-globe { color: var(--obsidian-ivory); width: 26px; height: 26px; }
+  .topnav-home {
+    color: var(--obsidian-ivory);
+    width: 40px;
+    height: 40px;
+    padding: 6px !important;
+    margin-inline-start: 2px !important;
+    border-radius: 10px;
+  }
+  .topnav-icon.topnav-globe { color: var(--obsidian-ivory); width: 28px; height: 28px; }
   .topnav-tabs,
   .topnav-link { height: 57px; }
   .topnav-link {
@@ -4760,3 +4763,14 @@ html[data-mode="light"] .tabbar {
 html[dir="rtl"] .header-menu-row { text-align: start; }
 html[dir="rtl"] .action-card { text-align: start; }
 html[dir="rtl"] .client-pill-arrow { transform: scaleX(-1); }
+
+/* ===================== webs-v34: logo-only Executive Obsidian header ===================== */
+#topbar .brand-globe,
+.topnav-icon.topnav-globe {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html[dir="rtl"] #topbar .brand-lockup,
+html[dir="rtl"] .topnav-home {
+  margin-inline-start: 2px;
+}
