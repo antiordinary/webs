@@ -1,19 +1,19 @@
-const CACHE_NAME = 'webs-v33';
+const CACHE_NAME = 'webs-v34';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=33',
-  './i18n.js?v=33',
-  './app.js?v=33',
-  './manifest.json?v=33',
-  './assets/icon-180.png?v=33',
-  './assets/icon-192.png?v=33',
-  './assets/icon-512.png?v=33',
+  './styles.css?v=34',
+  './i18n.js?v=34',
+  './app.js?v=34',
+  './manifest.json?v=34',
+  './assets/icon-180.png?v=34',
+  './assets/icon-192.png?v=34',
+  './assets/icon-512.png?v=34',
   './assets/black-diamond-logo.svg',
   './assets/black-diamond-logo-dark.svg',
   './assets/awtar-emblem.png',
   './assets/gb-logo.png',
-  './data/live-metrics.json?v=33'
+  './data/live-metrics.json?v=34'
 ];
 
 self.addEventListener('install', (event) => {
