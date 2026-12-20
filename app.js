@@ -349,7 +349,10 @@
   function applyMode(mode) {
     currentMode = mode === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-mode', currentMode);
-    $('meta-theme-color').setAttribute('content', currentMode === 'dark' ? '#0E1014' : (THEME_COLORS[currentTheme] || '#F6F7F9'));
+    const authOn = document.body && document.body.classList.contains('auth-active');
+    $('meta-theme-color').setAttribute('content', authOn
+      ? (currentMode === 'dark' ? '#0E1014' : (THEME_COLORS[currentTheme] || '#F6F7F9'))
+      : '#141517');
     try { localStorage.setItem('webs_mode', currentMode); } catch (e) {}
     const bdLogo = $('client-logo');
     if (bdLogo && CLIENTS[currentClient]) bdLogo.src = bdLogoSrc(CLIENTS[currentClient].logo);
@@ -375,7 +378,7 @@
   });
 
   function bdLogoSrc(src) {
-    if (src && src.indexOf('black-diamond-logo') !== -1 && currentMode === 'dark') return './assets/black-diamond-logo-dark.svg';
+    if (src && src.indexOf('black-diamond-logo') !== -1) return './assets/black-diamond-logo-dark.svg';
     return src;
   }
 
@@ -697,7 +700,7 @@
 
   function loadLiveMetrics() {
     if (!window.fetch) return;
-    fetch('./data/live-metrics.json?v=32', { cache: 'no-store' })
+    fetch('./data/live-metrics.json?v=33', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
       .then((d) => {
         if (d && d.clients && d.updatedAt) {
@@ -764,6 +767,8 @@
     logo.classList.toggle('gb-logo', key === 'gb');
     logo.classList.toggle('bd-logo', key === 'bd' || key === 'ceo');
     logo.alt = c.name || 'Client logo';
+    const pillName = $('client-pill-name');
+    if (pillName) pillName.textContent = clientShortName(key, c);
     const trial = getTrialState(c);
     const locked = isTrialLocked();
     $('care-plan-name').innerHTML = c.careName || '01 Standard · <span class="num">AED 975</span>/mo';
@@ -852,6 +857,8 @@
 
   function closeAllSheets() {
     document.querySelectorAll('.sheet-backdrop').forEach((s) => s.classList.remove('open'));
+    const menuBtn = $('header-menu-btn');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
   }
 
   // Webs globe Loading Screen
@@ -926,6 +933,14 @@
   // Client logo opens the active client's own live website
   const LIVE_SITES = {};
 
+  function clientShortName(key, client) {
+    const c = client || CLIENTS[key] || {};
+    if (key === 'awtar') return 'Awtar';
+    if (key === 'bd' || key === 'ceo') return 'Black Diamond';
+    if (key === 'gb') return 'Golden Balloon';
+    return c.name || c.domain || 'Client';
+  }
+
   function liveSiteHost(client) {
     const c = client || CLIENTS[currentClient] || {};
     const raw = String(c.liveUrl || c.website || c.domain || '').trim();
@@ -994,7 +1009,10 @@
     }
     document.documentElement.setAttribute('data-portal', portalParam);
   } else {
-    $('open-switcher').addEventListener('click', () => openSheet('switcher-sheet'));
+    $('open-switcher').addEventListener('click', () => {
+      closeAllSheets();
+      openSheet('switcher-sheet');
+    });
   }
 
   document.querySelectorAll('[data-open-sheet]').forEach((el) => {
@@ -1194,7 +1212,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=32').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=33').catch(() => {});
     });
   }
 
@@ -1457,6 +1475,7 @@ function avatarSvg(id) {
   }
 
   function openAccount() {
+    closeAllSheets();
     buildAvatarPickers();
     const p = loadProfile();
     acctDraft = { avatar: p.avatar };
@@ -2507,20 +2526,38 @@ function avatarSvg(id) {
 
   function updateUpdatesDot() {
     const dot = $('updates-dot');
-    if (!dot) return;
     let seen = false;
     try { seen = localStorage.getItem('webs_updates_read_' + currentClient) === 'v22'; } catch (e) {}
-    dot.hidden = seen;
+    if (dot) dot.hidden = seen;
+    const menuDot = $('header-menu-dot');
+    if (menuDot) menuDot.hidden = seen;
   }
 
   function openUpdatesDrawer() {
     refreshUpdatesFeed();
     try { localStorage.setItem('webs_updates_read_' + currentClient, 'v22'); } catch (e) {}
     updateUpdatesDot();
+    closeAllSheets();
     openSheet('sheet-updates');
   }
 
   if ($('updates-btn')) $('updates-btn').addEventListener('click', openUpdatesDrawer);
+
+  if ($('header-menu-btn')) {
+    $('header-menu-btn').addEventListener('click', () => {
+      const open = $('sheet-header-menu') && $('sheet-header-menu').classList.contains('open');
+      closeAllSheets();
+      if (!open) {
+        openSheet('sheet-header-menu');
+        $('header-menu-btn').setAttribute('aria-expanded', 'true');
+      }
+    });
+  }
+  if ($('header-signout')) {
+    $('header-signout').addEventListener('click', () => {
+      if ($('acct-signout')) $('acct-signout').click();
+    });
+  }
 
   document.querySelectorAll('[data-trial-preview]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -2637,6 +2674,7 @@ function avatarSvg(id) {
     if (authEl) authEl.hidden = false;
     document.body.classList.add('auth-active');
     document.body.classList.remove('client-locked');
+    applyMode(currentMode);
     setAuthTab(defaultTab || 'signin');
     window.scrollTo({ top: 0, behavior: 'instant' });
     if (typeof refreshFaceIdUi === 'function') refreshFaceIdUi();
@@ -2646,6 +2684,7 @@ function avatarSvg(id) {
     const authEl = $('auth-screen');
     if (authEl) authEl.hidden = true;
     document.body.classList.remove('auth-active');
+    applyMode(currentMode);
   }
 
   function applyRoleChrome() {
@@ -2654,7 +2693,7 @@ function avatarSvg(id) {
     const title = $('switcher-title');
     if (title) title.textContent = staff ? 'Support View' : 'Client View';
     const pill = $('switcher-pill-label');
-    if (pill) pill.textContent = staff ? 'Support View' : 'View';
+    if (pill) pill.textContent = staff ? 'Support View' : 'View switcher';
     const pillBtn = $('open-switcher');
     if (pillBtn) pillBtn.setAttribute('aria-label', staff ? 'Support View — switch client portal' : 'Switch client view');
     const kicker = $('acct-kicker');
