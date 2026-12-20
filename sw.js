@@ -1,19 +1,26 @@
-const CACHE_NAME = 'webs-v35';
+const CACHE_NAME = 'webs-v36';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=35',
-  './i18n.js?v=35',
-  './app.js?v=35',
-  './manifest.json?v=35',
-  './assets/icon-180.png?v=35',
-  './assets/icon-192.png?v=35',
-  './assets/icon-512.png?v=35',
+  './styles.css?v=36',
+  './i18n.js?v=36',
+  './app.js?v=36',
+  './manifest.json?v=36',
+  './favicon.ico?v=36',
+  './favicon-32.png?v=36',
+  './apple-touch-icon.png?v=36',
+  './assets/webs-icon-curved-192.png?v=36',
+  './assets/webs-icon-curved-512.png?v=36',
+  './assets/webs-logo-curved-256.png?v=36',
+  './assets/icon-maskable-512.png?v=36',
+  './assets/icon-180.png?v=36',
+  './assets/icon-192.png?v=36',
+  './assets/icon-512.png?v=36',
   './assets/black-diamond-logo.svg',
   './assets/black-diamond-logo-dark.svg',
   './assets/awtar-emblem.png',
   './assets/gb-logo.png',
-  './data/live-metrics.json?v=35'
+  './data/live-metrics.json?v=36'
 ];
 
 self.addEventListener('install', (event) => {

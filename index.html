@@ -4,23 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>Webs — Client Portal</title>
-  <meta name="theme-color" content="#F6F7F9" id="meta-theme-color">
+  <meta name="theme-color" content="#ede9de" id="meta-theme-color">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Webs">
-  <link rel="manifest" href="./manifest.json?v=35">
-  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=35">
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png?v=35">
+  <link rel="manifest" href="./manifest.json?v=36">
+  <link rel="icon" href="./favicon.ico?v=36" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=36">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/webs-icon-curved-192.png?v=36">
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/webs-icon-curved-512.png?v=36">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=36">
+  <link rel="preload" as="image" href="./assets/webs-icon-curved-512.png?v=36">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=35">
+  <link rel="stylesheet" href="./styles.css?v=36">
   <script>
     /* Apply saved Light / Dark and language before first paint */
     try {
+      document.documentElement.classList.add('js-live-icon');
       var m = localStorage.getItem('webs_mode') === 'dark' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-mode', m);
       if (m === 'dark') document.getElementById('meta-theme-color').setAttribute('content', '#09090b');
+      else document.getElementById('meta-theme-color').setAttribute('content', '#ede9de');
       var lang = localStorage.getItem('webs_lang') === 'ar' ? 'ar' : 'en';
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -31,35 +37,29 @@
   </script>
 </head>
 <body>
-  <!-- Webs globe Loading Screen: pure GPU CSS draw, emerald pulse ring, smooth cross-fade (no choppy typing) -->
+  <!-- Webs curved W splash: always-lit emerald glass sphere, brief hold after hydrate -->
   <div class="loader" id="loader" role="status" aria-label="Loading Webs">
     <div class="loader-stage">
-      <svg class="loader-globe" viewBox="0 0 1024 1024" aria-hidden="true">
-        <defs>
-          <radialGradient id="loader-halo-grad">
-            <stop offset="0" stop-color="var(--ld-dot)" stop-opacity="0.48"/>
-            <stop offset="0.45" stop-color="var(--ld-dot)" stop-opacity="0.20"/>
-            <stop offset="1" stop-color="var(--ld-dot)" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <g class="loader-strokes" fill="none" stroke="var(--ld-stroke)" stroke-width="9" stroke-linecap="round">
-          <circle class="lg-outer" cx="512" cy="512" r="292" pathLength="1" transform="rotate(-90 512 512)"/>
-          <ellipse class="lg-meridian" cx="512" cy="512" rx="116" ry="292" pathLength="1" transform="rotate(180 512 512)"/>
-          <line class="lg-equator" x1="220" y1="512" x2="804" y2="512" pathLength="1"/>
-        </g>
-        <g class="loader-dot">
-          <circle class="loader-pulse-ring" cx="628" cy="512" r="34" fill="none" stroke="var(--ld-dot)" stroke-width="5"/>
-          <circle class="loader-halo" cx="628" cy="512" r="118" fill="url(#loader-halo-grad)"/>
-          <circle cx="628" cy="512" r="34" fill="var(--ld-bg)"/>
-          <circle cx="628" cy="512" r="24" fill="var(--ld-dot)"/>
-        </g>
-      </svg>
+      <div class="webs-live-icon loader-icon" aria-hidden="true">
+        <img src="./assets/webs-icon-curved-512.png?v=36" alt="" width="512" height="512" decoding="sync" fetchpriority="high">
+        <span class="webs-live-glow"></span>
+      </div>
       <div class="loader-word">
         <span class="webs-wordmark" data-no-i18n><span class="webs-by">by</span><span class="webs-name">Webs</span></span>
       </div>
       <div class="loader-tagline">Your empire. Our wire.</div>
     </div>
   </div>
+  <script>
+    window.websMarkLiveIcons = function () {
+      document.querySelectorAll('.webs-live-icon img').forEach(function (img) {
+        function ready() { if (img.parentNode) img.parentNode.classList.add('is-ready'); }
+        if (img.complete && img.naturalWidth) ready();
+        else img.addEventListener('load', ready);
+      });
+    };
+    window.websMarkLiveIcons();
+  </script>
 
   <!-- Option C: Architectural Horizon Arc & Always-On Emerald Spark (GPU-light, zero blur filter) -->
   <div class="horizon-bg" aria-hidden="true">
@@ -95,8 +95,10 @@
     </div>
     <div class="arrival-center">
       <div class="arrival-orbit" aria-hidden="true">
-        <svg class="arrival-ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="1" opacity="0.18"/><circle cx="60" cy="60" r="54" fill="none" stroke="#10b981" stroke-width="1" stroke-linecap="round" stroke-dasharray="120 220"/></svg>
-        <svg class="arrival-globe" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="32" cy="32" r="18"/><ellipse cx="32" cy="32" rx="7.2" ry="18"/><line x1="14" y1="32" x2="50" y2="32"/></g><circle cx="40.5" cy="32" r="2.15" fill="#10b981"/></svg>
+        <div class="webs-live-icon arrival-icon">
+          <img src="./assets/webs-icon-curved-512.png?v=36" alt="" width="512" height="512" decoding="sync" fetchpriority="high">
+          <span class="webs-live-glow"></span>
+        </div>
       </div>
       <h1 class="serif arrival-hello" id="arrival-hello">Welcome back</h1>
       <span class="arrival-rule" aria-hidden="true"></span>
@@ -126,15 +128,10 @@
     <div class="auth-wrap">
       <header class="auth-brand">
         <div class="auth-globe" aria-hidden="true">
-          <svg viewBox="0 0 120 120" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="60" cy="60" r="46"/>
-            <ellipse cx="60" cy="60" rx="22" ry="46"/>
-            <line x1="60" y1="14" x2="60" y2="106"/>
-            <line x1="14" y1="60" x2="106" y2="60"/>
-            <path d="M22 38 Q60 47 98 38"/>
-            <path d="M22 82 Q60 73 98 82"/>
-            <circle cx="94" cy="27" r="6" fill="#059669" stroke="none"/>
-          </svg>
+          <div class="webs-live-icon auth-icon">
+            <img src="./assets/webs-logo-curved-256.png?v=36" alt="" width="256" height="256" decoding="sync">
+            <span class="webs-live-glow"></span>
+          </div>
         </div>
         <h1 class="serif auth-wordmark"><span class="webs-wordmark" data-no-i18n><span class="webs-by">by</span><span class="webs-name">Webs</span></span></h1>
         <p class="auth-tagline">Your empire. Our wire.</p>
@@ -1551,7 +1548,7 @@
   <!-- webs-v20: Acceptance Proof Receipt -->
   <div class="ip-backdrop" id="ip-receipt" hidden role="dialog" aria-modal="true" aria-labelledby="ip-receipt-title">
     <div class="ip-modal ip-receipt-card" id="ip-receipt-card">
-      <div class="ip-receipt-brand"><img src="./icon-192.png?v=21" alt=""><span class="serif">Webs</span></div>
+      <div class="ip-receipt-brand"><img src="./assets/webs-logo-curved-256.png?v=36" alt=""><span class="serif">Webs</span></div>
       <div class="pkg-kicker" style="text-align:center">Acceptance Proof Receipt</div>
       <div class="serif" id="ip-receipt-title" style="font-size:21px;text-align:center;margin-top:4px">Preview &amp; IP Protection Agreement</div>
       <dl class="ip-receipt-rows" id="ip-receipt-rows"></dl>
@@ -1681,7 +1678,10 @@
   <!-- Printable A4 contract (print only) -->
   <div id="agr-print" aria-hidden="true"></div>
 
-  <script src="./i18n.js?v=35"></script>
-  <script src="./app.js?v=35"></script>
+  <script>
+    if (window.websMarkLiveIcons) window.websMarkLiveIcons();
+  </script>
+  <script src="./i18n.js?v=36"></script>
+  <script src="./app.js?v=36"></script>
 </body>
 </html>

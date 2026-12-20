@@ -695,7 +695,7 @@
 
   function loadLiveMetrics() {
     if (!window.fetch) return;
-    fetch('./data/live-metrics.json?v=35', { cache: 'no-store' })
+    fetch('./data/live-metrics.json?v=36', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
       .then((d) => {
         if (d && d.clients && d.updatedAt) {
@@ -856,9 +856,8 @@
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
   }
 
-  // Webs globe Loading Screen
-  // Boot: calm 3.6s hold (webs-v26) then the 0.6s fade into Sign In.
-  // After a valid Sign In or Create Account: the same globe/wordmark, compressed, held for 1.0s (webs-v29).
+  // Webs curved W Loading Screen
+  // Boot: brief hold after hydrate, then a clean fade into Sign In.
   // Tap anywhere to skip. The reveal is always the same cross-fade, with no fade-in flash.
   let loaderTimers = [];
 
@@ -870,7 +869,7 @@
   function runLoader(holdMs, opts) {
     const loader = $('loader');
     if (!loader) return;
-    const hold = typeof holdMs === 'number' ? holdMs : 3600;
+    const hold = typeof holdMs === 'number' ? holdMs : 780;
     const brief = !!(opts && opts.brief);
     loaderClearTimers();
     // Snap to full opacity before the swap underneath, so the dashboard never flashes through a fade-in.
@@ -1207,7 +1206,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=35').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=36').catch(() => {});
     });
   }
 
