@@ -4,36 +4,69 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>Webs — Client Portal</title>
-  <meta name="theme-color" content="#ede9de" id="meta-theme-color">
+  <meta name="theme-color" content="#065838" id="meta-theme-color">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Webs">
-  <link rel="manifest" href="./manifest.json?v=37">
-  <link rel="icon" href="./favicon.ico?v=37" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=37">
-  <link rel="icon" type="image/png" sizes="192x192" href="./assets/webs-icon-curved-192.png?v=37">
-  <link rel="icon" type="image/png" sizes="512x512" href="./assets/webs-icon-curved-512.png?v=37">
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=37">
-  <link rel="preload" as="image" href="./assets/webs-mark-obsidian.png?v=37">
-  <link rel="preload" as="image" href="./assets/webs-mark-ivory.png?v=37">
+  <link rel="manifest" href="./manifest.json?v=38">
+  <link rel="icon" href="./favicon.ico?v=38" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=38">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/webs-icon-curved-192.png?v=38">
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/webs-icon-curved-512.png?v=38">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=38">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=37">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="./styles.css?v=38">
   <script>
     /* Apply saved Light / Dark and language before first paint */
     try {
       document.documentElement.classList.add('js-live-icon');
       var m = localStorage.getItem('webs_mode') === 'dark' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-mode', m);
-      if (m === 'dark') document.getElementById('meta-theme-color').setAttribute('content', '#09090b');
-      else document.getElementById('meta-theme-color').setAttribute('content', '#ede9de');
+      var signedIn = !!(localStorage.getItem('webs_session') || location.search.indexOf('portal=') !== -1);
+      var theme = signedIn ? '#065838' : (m === 'dark' ? '#0E1014' : '#F7F5F0');
+      var metaTheme = document.getElementById('meta-theme-color');
+      if (metaTheme) metaTheme.setAttribute('content', theme);
       var lang = localStorage.getItem('webs_lang') === 'ar' ? 'ar' : 'en';
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      if (localStorage.getItem('webs_session') || location.search.indexOf('portal=') !== -1) {
-        document.documentElement.classList.add('arrival-boot');
-      }
+      if (signedIn) document.documentElement.classList.add('arrival-boot');
+      /* Preload only the splash mark for this mode. Never preload obsidian in Dark. */
+      var splashHref = m === 'dark' ? './assets/webs-mark-ivory-512.webp?v=38' : './assets/webs-mark-obsidian.webp?v=38';
+      var splashPre = document.createElement('link');
+      splashPre.rel = 'preload';
+      splashPre.as = 'image';
+      splashPre.type = 'image/webp';
+      splashPre.href = splashHref;
+      document.head.appendChild(splashPre);
+      window.websPaintSplashMarks = function (mode) {
+        var dark = mode === 'dark';
+        document.querySelectorAll('.webs-mark-obsidian').forEach(function (img) {
+          var pic = img.parentNode;
+          var source = pic && pic.querySelector ? pic.querySelector('source') : null;
+          if (dark) {
+            img.removeAttribute('src');
+            if (source) source.removeAttribute('srcset');
+          } else {
+            if (source) source.setAttribute('srcset', './assets/webs-mark-obsidian.webp?v=38');
+            img.src = './assets/webs-mark-obsidian.png?v=38';
+          }
+        });
+        document.querySelectorAll('.webs-live-icon .webs-mark-ivory').forEach(function (img) {
+          var pic = img.parentNode;
+          var source = pic && pic.querySelector ? pic.querySelector('source') : null;
+          if (dark) {
+            if (source) source.setAttribute('srcset', './assets/webs-mark-ivory-512.webp?v=38');
+            img.src = './assets/webs-mark-ivory-512.png?v=38';
+          } else {
+            img.removeAttribute('src');
+            if (source) source.removeAttribute('srcset');
+          }
+        });
+      };
     } catch (e) {}
   </script>
 </head>
@@ -42,8 +75,14 @@
   <div class="loader" id="loader" role="status" aria-label="Loading Webs">
     <div class="loader-stage">
       <div class="webs-live-icon loader-icon" aria-hidden="true">
-        <img class="webs-mark-img webs-mark-obsidian" src="./assets/webs-mark-obsidian.png?v=37" alt="" width="594" height="512" decoding="sync" fetchpriority="high">
-        <img class="webs-mark-img webs-mark-ivory" src="./assets/webs-mark-ivory-512.png?v=37" alt="" width="594" height="512" decoding="sync">
+        <picture class="webs-pic">
+          <source type="image/webp">
+          <img class="webs-mark-img webs-mark-obsidian" alt="" width="594" height="512" decoding="async" fetchpriority="high">
+        </picture>
+        <picture class="webs-pic">
+          <source type="image/webp">
+          <img class="webs-mark-img webs-mark-ivory" alt="" width="594" height="512" decoding="async">
+        </picture>
         <span class="webs-live-glow"></span>
       </div>
       <div class="loader-word">
@@ -54,11 +93,18 @@
   <script>
     window.websMarkLiveIcons = function () {
       document.querySelectorAll('.webs-live-icon img').forEach(function (img) {
-        function ready() { if (img.parentNode) img.parentNode.classList.add('is-ready'); }
+        function ready() {
+          var host = img.closest ? img.closest('.webs-live-icon') : img.parentNode;
+          if (host) host.classList.add('is-ready');
+        }
         if (img.complete && img.naturalWidth) ready();
         else img.addEventListener('load', ready);
       });
     };
+    try {
+      var bootMode = document.documentElement.getAttribute('data-mode') === 'dark' ? 'dark' : 'light';
+      if (window.websPaintSplashMarks) window.websPaintSplashMarks(bootMode);
+    } catch (e) {}
     window.websMarkLiveIcons();
   </script>
 
@@ -89,8 +135,14 @@
   <div class="arrival" id="arrival" hidden role="status" aria-label="Opening Webs">
     <div class="arrival-stage">
       <div class="webs-live-icon arrival-icon" aria-hidden="true">
-        <img class="webs-mark-img webs-mark-obsidian" src="./assets/webs-mark-obsidian.png?v=37" alt="" width="594" height="512" decoding="sync" fetchpriority="high">
-        <img class="webs-mark-img webs-mark-ivory" src="./assets/webs-mark-ivory-512.png?v=37" alt="" width="594" height="512" decoding="sync">
+        <picture class="webs-pic">
+          <source type="image/webp">
+          <img class="webs-mark-img webs-mark-obsidian" alt="" width="594" height="512" decoding="async" fetchpriority="high">
+        </picture>
+        <picture class="webs-pic">
+          <source type="image/webp">
+          <img class="webs-mark-img webs-mark-ivory" alt="" width="594" height="512" decoding="async">
+        </picture>
         <span class="webs-live-glow"></span>
       </div>
       <div class="arrival-word">
@@ -121,7 +173,7 @@
       <header class="auth-brand">
         <div class="auth-globe" aria-hidden="true">
           <div class="webs-live-icon auth-icon">
-            <img src="./assets/webs-logo-curved-256.png?v=37" alt="" width="256" height="256" decoding="sync">
+            <img src="./assets/webs-logo-curved-256.png?v=38" alt="" width="256" height="256" decoding="sync">
             <span class="webs-live-glow"></span>
           </div>
         </div>
@@ -235,7 +287,7 @@
   <header class="topnav" id="topnav" aria-label="Webs top navigation">
     <div class="topnav-inner">
       <div class="topnav-brand">
-        <button class="topnav-home" id="topnav-home" type="button" title="Go to Home" aria-label="by Webs" data-no-i18n><img class="topnav-icon topnav-mark" src="./assets/webs-mark-ivory.png?v=37" alt="" width="34" height="29" decoding="sync"></button>
+        <button class="topnav-home" id="topnav-home" type="button" title="Go to Home" aria-label="by Webs" data-no-i18n><picture class="webs-pic"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=38"><img class="topnav-icon topnav-mark" src="./assets/webs-mark-ivory.png?v=38" alt="" width="34" height="29" decoding="async"></picture></button>
       </div>
       <nav class="topnav-tabs" id="topnav-tabs" aria-label="Main navigation"></nav>
       <div class="topnav-controls" id="topnav-controls"></div>
@@ -246,15 +298,15 @@
   <div class="app-shell">
     <header class="topbar" id="topbar">
       <button class="brand-lockup" id="brand-home" type="button" data-no-i18n aria-label="by Webs">
-        <img class="brand-mark" src="./assets/webs-mark-ivory.png?v=37" alt="" width="34" height="29" decoding="sync">
+        <picture class="webs-pic"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=38"><img class="brand-mark" src="./assets/webs-mark-ivory.png?v=38" alt="" width="34" height="29" decoding="async"></picture>
       </button>
       <div class="topbar-right">
         <span class="webs-mark" id="webs-mark" hidden>
-          <img class="webs-mark-logo" src="./assets/webs-mark-ivory.png?v=37" alt="" width="26" height="22" decoding="sync">
+          <picture class="webs-pic"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=38"><img class="webs-mark-logo" src="./assets/webs-mark-ivory.png?v=38" alt="" width="26" height="22" decoding="async"></picture>
           <span class="serif">Webs</span>
         </span>
         <a id="client-logo-link" class="client-site-pill" href="https://awtarmusic.ae" target="_blank" rel="noopener noreferrer" title="Visit awtarmusic.ae" aria-label="Visit awtarmusic.ae" data-no-i18n>
-          <img id="client-logo" class="client-logo" src="./assets/awtar-emblem.png" alt="Client logo">
+          <img id="client-logo" class="client-logo" alt="Client logo" decoding="async">
           <span class="client-pill-name" id="client-pill-name">Awtar</span>
           <span class="client-pill-arrow" aria-hidden="true">↗</span>
         </a>
@@ -1559,7 +1611,7 @@
   <!-- webs-v20: Acceptance Proof Receipt -->
   <div class="ip-backdrop" id="ip-receipt" hidden role="dialog" aria-modal="true" aria-labelledby="ip-receipt-title">
     <div class="ip-modal ip-receipt-card" id="ip-receipt-card">
-      <div class="ip-receipt-brand"><img src="./assets/webs-logo-curved-256.png?v=37" alt=""><span class="serif">Webs</span></div>
+      <div class="ip-receipt-brand"><img src="./assets/webs-logo-curved-256.png?v=38" alt=""><span class="serif">Webs</span></div>
       <div class="pkg-kicker" style="text-align:center">Acceptance Proof Receipt</div>
       <div class="serif" id="ip-receipt-title" style="font-size:21px;text-align:center;margin-top:4px">Preview &amp; IP Protection Agreement</div>
       <dl class="ip-receipt-rows" id="ip-receipt-rows"></dl>
@@ -1690,9 +1742,13 @@
   <div id="agr-print" aria-hidden="true"></div>
 
   <script>
+    try {
+      var endMode = document.documentElement.getAttribute('data-mode') === 'dark' ? 'dark' : 'light';
+      if (window.websPaintSplashMarks) window.websPaintSplashMarks(endMode);
+    } catch (e) {}
     if (window.websMarkLiveIcons) window.websMarkLiveIcons();
   </script>
-  <script src="./i18n.js?v=37"></script>
-  <script src="./app.js?v=37"></script>
+  <script src="./i18n.js?v=38"></script>
+  <script src="./app.js?v=38"></script>
 </body>
 </html>
