@@ -1,29 +1,31 @@
-const CACHE_NAME = 'webs-v37';
+const CACHE_NAME = 'webs-v38';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=37',
-  './i18n.js?v=37',
-  './app.js?v=37',
-  './manifest.json?v=37',
-  './favicon.ico?v=37',
-  './favicon-32.png?v=37',
-  './apple-touch-icon.png?v=37',
-  './assets/webs-icon-curved-192.png?v=37',
-  './assets/webs-icon-curved-512.png?v=37',
-  './assets/webs-logo-curved-256.png?v=37',
-  './assets/webs-mark-obsidian.png?v=37',
-  './assets/webs-mark-ivory.png?v=37',
-  './assets/webs-mark-ivory-512.png?v=37',
-  './assets/icon-maskable-512.png?v=37',
-  './assets/icon-180.png?v=37',
-  './assets/icon-192.png?v=37',
-  './assets/icon-512.png?v=37',
+  './styles.css?v=38',
+  './i18n.js?v=38',
+  './app.js?v=38',
+  './manifest.json?v=38',
+  './favicon.ico?v=38',
+  './favicon-32.png?v=38',
+  './apple-touch-icon.png?v=38',
+  './assets/webs-icon-curved-192.png?v=38',
+  './assets/webs-icon-curved-512.png?v=38',
+  './assets/webs-logo-curved-256.png?v=38',
+  './assets/webs-mark-obsidian.png?v=38',
+  './assets/webs-mark-obsidian.webp?v=38',
+  './assets/webs-mark-ivory.png?v=38',
+  './assets/webs-mark-ivory.webp?v=38',
+  './assets/webs-mark-ivory-512.png?v=38',
+  './assets/webs-mark-ivory-512.webp?v=38',
+  './assets/icon-maskable-512.png?v=38',
+  './assets/icon-180.png?v=38',
+  './assets/icon-192.png?v=38',
+  './assets/icon-512.png?v=38',
   './assets/black-diamond-logo.svg',
   './assets/black-diamond-logo-dark.svg',
-  './assets/awtar-emblem.png',
   './assets/gb-logo.png',
-  './data/live-metrics.json?v=37'
+  './data/live-metrics.json?v=38'
 ];
 
 self.addEventListener('install', (event) => {
@@ -41,32 +43,64 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+function isHtmlRequest(request, url) {
+  return request.mode === 'navigate' ||
+    url.pathname.endsWith('/') ||
+    url.pathname.endsWith('/index.html') ||
+    url.pathname.endsWith('.html');
+}
+
+function isStaticAsset(url) {
+  return /\.(css|js|mjs|png|webp|jpg|jpeg|svg|ico|json|woff2?|webmanifest)$/i.test(url.pathname) ||
+    /[?&]v=38(?:&|$)/.test(url.search);
+}
+
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  const isSameOrigin = url.origin === self.location.origin;
-  const isCoreAsset =
-    event.request.mode === 'navigate' ||
-    /\.(html|css|js|json)$/i.test(url.pathname) ||
-    url.pathname.endsWith('/');
+  if (url.origin !== self.location.origin) return;
 
-  if (isSameOrigin && isCoreAsset) {
-    // Strictly Network-First for HTML/CSS/JS/manifest & navigations
+  if (isHtmlRequest(event.request, url)) {
+    // Stale-while-revalidate for HTML / navigations, with cache fallback.
     event.respondWith(
-      fetch(event.request, { cache: 'no-store' })
-        .then((res) => {
-          if (res && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
-          }
-          return res;
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(event.request).then((cached) => {
+          const networked = fetch(event.request)
+            .then((res) => {
+              if (res && res.status === 200) cache.put(event.request, res.clone()).catch(() => {});
+              return res;
+            })
+            .catch(() => cached || cache.match('./index.html'));
+          return cached || networked;
         })
-        .catch(() => caches.match(event.request).then((m) => m || caches.match('./index.html')))
+      )
     );
     return;
   }
 
-  // Network-First with cache fallback for images & other static assets
+  if (isStaticAsset(url)) {
+    // Cache-first for versioned CSS/JS/images/icons so repeat opens feel instant.
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        const networked = fetch(event.request)
+          .then((res) => {
+            if (res && res.status === 200 && (res.type === 'basic' || res.type === 'default')) {
+              const copy = res.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+            }
+            return res;
+          })
+          .catch(() => cached);
+        if (cached) {
+          event.waitUntil(networked.catch(() => {}));
+          return cached;
+        }
+        return networked;
+      })
+    );
+    return;
+  }
+
   event.respondWith(
     fetch(event.request)
       .then((res) => {

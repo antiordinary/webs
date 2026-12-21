@@ -144,7 +144,7 @@
       email: 'info@awtarmusic.com',
       pass: 'Unlocked after private client login',
       name: 'Awtar Music Institute',
-      logo: './assets/awtar-emblem.png',
+      logo: './assets/awtar-emblem.png?v=38',
       invertOnLight: false,
       subscribed: true,
       planKey: 'addup',
@@ -357,11 +357,14 @@
     document.documentElement.setAttribute('data-mode', currentMode);
     const authOn = document.body && document.body.classList.contains('auth-active');
     $('meta-theme-color').setAttribute('content', authOn
-      ? (currentMode === 'dark' ? '#0E1014' : (THEME_COLORS[currentTheme] || '#F6F7F9'))
-      : '#141517');
+      ? (currentMode === 'dark' ? '#0E1014' : (THEME_COLORS[currentTheme] || '#F7F5F0'))
+      : '#065838');
     try { localStorage.setItem('webs_mode', currentMode); } catch (e) {}
+    if (window.websPaintSplashMarks) window.websPaintSplashMarks(currentMode);
     const bdLogo = $('client-logo');
-    if (bdLogo && CLIENTS[currentClient]) bdLogo.src = bdLogoSrc(CLIENTS[currentClient].logo);
+    if (bdLogo && CLIENTS[currentClient] && !authOn && bdLogo.getAttribute('src')) {
+      bdLogo.src = bdLogoSrc(CLIENTS[currentClient].logo);
+    }
     document.querySelectorAll('[data-set-mode]').forEach((btn) => {
       const on = btn.dataset.setMode === currentMode;
       btn.classList.toggle('active', on);
@@ -701,7 +704,7 @@
 
   function loadLiveMetrics() {
     if (!window.fetch) return;
-    fetch('./data/live-metrics.json?v=37', { cache: 'no-store' })
+    fetch('./data/live-metrics.json?v=38', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
       .then((d) => {
         if (d && d.clients && d.updatedAt) {
@@ -755,14 +758,17 @@
 
     const logo = $('client-logo');
     const logoLink = $('client-logo-link');
-    if (c.logo) {
+    const authOn = document.body.classList.contains('auth-active');
+    if (c.logo && !authOn) {
       logo.src = bdLogoSrc(c.logo);
       logo.style.display = '';
       if (logoLink) logoLink.style.display = '';
-    } else {
+    } else if (!c.logo) {
       logo.removeAttribute('src');
       logo.style.display = 'none';
       if (logoLink) logoLink.style.display = 'none';
+    } else {
+      logo.removeAttribute('src');
     }
     updateSiteLinks();
     logo.classList.toggle('invert-light', Boolean(c.invertOnLight));
@@ -877,7 +883,7 @@
   function runLoader(holdMs, opts) {
     const loader = $('loader');
     if (!loader) return;
-    const hold = typeof holdMs === 'number' ? holdMs : 780;
+    const hold = typeof holdMs === 'number' ? holdMs : 200;
     const brief = !!(opts && opts.brief);
     loaderClearTimers();
     // Snap to full opacity before the swap underneath, so the dashboard never flashes through a fade-in.
@@ -899,7 +905,7 @@
         loader.classList.add('hidden');
         loader.classList.remove('play');
         if (opts && typeof opts.onDone === 'function') opts.onDone();
-      }, 640));
+      }, 200));
     }
 
     // Click / tap anywhere skips with the same smooth cross-fade
@@ -1236,7 +1242,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=37').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=38').catch(() => {});
     });
   }
 
@@ -2827,7 +2833,7 @@ function avatarSvg(id) {
     if (fill) fill.style.width = '0%';
     void el.offsetWidth;
     const t0 = performance.now();
-    const DUR = 1000;
+    const DUR = 220;
     let skipped = false;
     function finish() {
       if (skipped) return;
@@ -2838,7 +2844,7 @@ function avatarSvg(id) {
         el.classList.remove('fade-out');
         document.documentElement.classList.remove('arrival-boot');
         if (opts && typeof opts.onDone === 'function') opts.onDone();
-      }, 320);
+      }, 160);
     }
     function frame(now) {
       if (skipped) return;
@@ -3683,9 +3689,9 @@ function avatarSvg(id) {
     if (savedSess) {
       enterPortalForSession(savedSess);
     } else {
+      showAuthScreen('signin');
       applyClient(currentClient);
       applyTheme(CLIENT_THEME[currentClient] || 'crimson');
-      showAuthScreen('signin');
     }
   }
   applySupportLinks();
@@ -3699,6 +3705,17 @@ function avatarSvg(id) {
   if (document.documentElement.classList.contains('arrival-boot') && !document.body.classList.contains('auth-active')) runArrival();
   else {
     document.documentElement.classList.remove('arrival-boot');
-    runLoader();
+    let repeatOpen = false;
+    try { repeatOpen = localStorage.getItem('webs_opened') === '1'; } catch (e) {}
+    if (repeatOpen) {
+      const loader = $('loader');
+      if (loader) {
+        loader.classList.add('hidden');
+        loader.classList.remove('play', 'fade-out');
+      }
+    } else {
+      runLoader(200);
+    }
   }
+  try { localStorage.setItem('webs_opened', '1'); } catch (e) {}
 })();
