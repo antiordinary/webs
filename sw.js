@@ -1,31 +1,31 @@
-const CACHE_NAME = 'webs-v38';
+const CACHE_NAME = 'webs-v39';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=38',
-  './i18n.js?v=38',
-  './app.js?v=38',
-  './manifest.json?v=38',
-  './favicon.ico?v=38',
-  './favicon-32.png?v=38',
-  './apple-touch-icon.png?v=38',
-  './assets/webs-icon-curved-192.png?v=38',
-  './assets/webs-icon-curved-512.png?v=38',
-  './assets/webs-logo-curved-256.png?v=38',
-  './assets/webs-mark-obsidian.png?v=38',
-  './assets/webs-mark-obsidian.webp?v=38',
-  './assets/webs-mark-ivory.png?v=38',
-  './assets/webs-mark-ivory.webp?v=38',
-  './assets/webs-mark-ivory-512.png?v=38',
-  './assets/webs-mark-ivory-512.webp?v=38',
-  './assets/icon-maskable-512.png?v=38',
-  './assets/icon-180.png?v=38',
-  './assets/icon-192.png?v=38',
-  './assets/icon-512.png?v=38',
+  './styles.css?v=39',
+  './i18n.js?v=39',
+  './app.js?v=39',
+  './manifest.json?v=39',
+  './favicon.ico?v=39',
+  './favicon-32.png?v=39',
+  './apple-touch-icon.png?v=39',
+  './assets/webs-icon-curved-192.png?v=39',
+  './assets/webs-icon-curved-512.png?v=39',
+  './assets/webs-logo-curved-256.png?v=39',
+  './assets/webs-mark-obsidian.png?v=39',
+  './assets/webs-mark-obsidian.webp?v=39',
+  './assets/webs-mark-ivory.png?v=39',
+  './assets/webs-mark-ivory.webp?v=39',
+  './assets/webs-mark-ivory-512.png?v=39',
+  './assets/webs-mark-ivory-512.webp?v=39',
+  './assets/icon-maskable-512.png?v=39',
+  './assets/icon-180.png?v=39',
+  './assets/icon-192.png?v=39',
+  './assets/icon-512.png?v=39',
   './assets/black-diamond-logo.svg',
   './assets/black-diamond-logo-dark.svg',
   './assets/gb-logo.png',
-  './data/live-metrics.json?v=38'
+  './data/live-metrics.json?v=39'
 ];
 
 self.addEventListener('install', (event) => {
@@ -52,7 +52,7 @@ function isHtmlRequest(request, url) {
 
 function isStaticAsset(url) {
   return /\.(css|js|mjs|png|webp|jpg|jpeg|svg|ico|json|woff2?|webmanifest)$/i.test(url.pathname) ||
-    /[?&]v=38(?:&|$)/.test(url.search);
+    /[?&]v=39(?:&|$)/.test(url.search);
 }
 
 self.addEventListener('fetch', (event) => {

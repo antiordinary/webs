@@ -4914,7 +4914,7 @@ html[data-mode="dark"] .arrival-icon {
   border-radius: 8px;
 }
 
-/* ===================== webs-v38: merged W header, quiet splash, flush iPhone bar, CEO switch ===================== */
+/* ===================== webs-v39: merged W header, quiet splash, flush iPhone bar, CEO switch ===================== */
 html, body {
   min-height: 100%;
   min-height: 100dvh;
@@ -5350,4 +5350,264 @@ body:not(.auth-active)::after {
 .topnav-mark,
 .webs-mark-logo {
   filter: drop-shadow(0 0 5px rgba(3, 59, 34, 0.28));
+}
+
+/* ===================== webs-v39: Apple / iOS frosted header and tab bar ===================== */
+:root {
+  --ios-bar-light: rgba(255, 255, 255, 0.78);
+  --ios-bar-dark: rgba(28, 28, 30, 0.78);
+  --ios-hairline-light: rgba(60, 60, 67, 0.18);
+  --ios-hairline-dark: rgba(84, 84, 88, 0.65);
+  --ios-label-light: #1C1C1E;
+  --ios-label-dark: #F5F5F7;
+  --ios-muted-light: #8E8E93;
+  --ios-muted-dark: #8E8E93;
+  --ios-fill-light: rgba(120, 120, 128, 0.12);
+  --ios-fill-dark: rgba(120, 120, 128, 0.24);
+  --ios-chrome-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", sans-serif;
+  --emerald-bar: transparent;
+  --obsidian-bar: transparent;
+  --obsidian-ivory: #1C1C1E;
+  --obsidian-muted: #8E8E93;
+  --obsidian-champagne: #1C1C1E;
+  --obsidian-hairline: rgba(60, 60, 67, 0.18);
+  --obsidian-pill: rgba(120, 120, 128, 0.12);
+  --tab-bg: rgba(255, 255, 255, 0.78);
+}
+
+html[data-mode="dark"] {
+  --obsidian-ivory: #F5F5F7;
+  --obsidian-muted: #8E8E93;
+  --obsidian-champagne: #F5F5F7;
+  --obsidian-hairline: rgba(84, 84, 88, 0.65);
+  --obsidian-pill: rgba(120, 120, 128, 0.24);
+  --tab-bg: rgba(28, 28, 30, 0.78);
+}
+
+.chrome-mark-ivory { display: none !important; }
+html[data-mode="dark"] .chrome-mark-obsidian { display: none !important; }
+html[data-mode="dark"] .chrome-mark-ivory { display: contents !important; }
+
+.brand-mark,
+.topnav-mark,
+.webs-mark-logo {
+  filter: none;
+}
+
+#topbar,
+html[data-mode="dark"] #topbar,
+html[data-mode="light"] #topbar {
+  background: var(--ios-bar-light) !important;
+  color: var(--ios-label-light);
+  border-bottom: 0.5px solid var(--ios-hairline-light) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  font-family: var(--ios-chrome-font);
+}
+html[data-mode="dark"] #topbar,
+html[data-mode="dark"] #topbar.topbar {
+  background: var(--ios-bar-dark) !important;
+  color: var(--ios-label-dark);
+  border-bottom-color: var(--ios-hairline-dark) !important;
+}
+
+#topbar .brand-lockup,
+#topbar .header-menu-btn,
+#topbar .client-site-pill,
+html[data-mode="dark"] #topbar .brand-lockup,
+html[data-mode="dark"] #topbar .header-menu-btn,
+html[data-mode="dark"] #topbar .client-site-pill {
+  color: var(--ios-label-light);
+}
+html[data-mode="dark"] #topbar .brand-lockup,
+html[data-mode="dark"] #topbar .header-menu-btn,
+html[data-mode="dark"] #topbar .client-site-pill {
+  color: var(--ios-label-dark);
+}
+
+#topbar .header-menu-btn,
+html[data-mode="dark"] #topbar .header-menu-btn {
+  border: 0;
+  background: var(--ios-fill-light);
+  color: var(--ios-label-light);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+}
+html[data-mode="dark"] #topbar .header-menu-btn {
+  background: var(--ios-fill-dark);
+  color: var(--ios-label-dark);
+}
+#topbar .header-menu-btn:hover,
+#topbar .header-menu-btn[aria-expanded="true"] {
+  background: rgba(120, 120, 128, 0.20);
+}
+.header-menu-dot {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.92);
+}
+html[data-mode="dark"] .header-menu-dot {
+  box-shadow: 0 0 0 2px rgba(28, 28, 30, 0.92);
+}
+
+.client-site-pill,
+html[data-mode="dark"] .client-site-pill {
+  border: 0;
+  background: var(--ios-fill-light);
+  color: var(--ios-label-light);
+  height: 32px;
+  border-radius: 999px;
+}
+html[data-mode="dark"] .client-site-pill {
+  background: var(--ios-fill-dark);
+  color: var(--ios-label-dark);
+}
+.client-site-pill .client-logo {
+  background: transparent;
+}
+
+.tabbar,
+html[data-mode="dark"] .tabbar,
+html[data-mode="light"] .tabbar {
+  background: var(--ios-bar-light) !important;
+  border-top: 0.5px solid var(--ios-hairline-light) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  font-family: var(--ios-chrome-font);
+  padding: 4px 4px env(safe-area-inset-bottom, 0px) !important;
+}
+html[data-mode="dark"] .tabbar {
+  background: var(--ios-bar-dark) !important;
+  border-top-color: var(--ios-hairline-dark) !important;
+}
+.tab-btn {
+  color: var(--ios-muted-light);
+  min-height: 49px;
+  gap: 2px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.tab-btn svg { width: 22px; height: 22px; }
+.tab-btn.active,
+.tab-btn.active svg {
+  color: var(--ios-label-light);
+  stroke: var(--ios-label-light);
+}
+html[data-mode="dark"] .tab-btn { color: var(--ios-muted-dark); }
+html[data-mode="dark"] .tab-btn.active,
+html[data-mode="dark"] .tab-btn.active svg {
+  color: var(--ios-label-dark);
+  stroke: var(--ios-label-dark);
+}
+
+body:not(.auth-active)::after {
+  background: rgba(255, 255, 255, 0.92);
+}
+html[data-mode="dark"] body:not(.auth-active)::after {
+  background: rgba(28, 28, 30, 0.92);
+}
+
+.webs-footer {
+  border-top: 0.5px solid var(--ios-hairline-light);
+  font-family: var(--ios-chrome-font);
+  padding-top: 16px;
+}
+html[data-mode="dark"] .webs-footer {
+  border-top-color: var(--ios-hairline-dark);
+}
+.webs-footer-dot {
+  background: #8E8E93;
+  width: 5px;
+  height: 5px;
+}
+.webs-footer-link {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .tabbar,
+  #topbar,
+  .topnav {
+    backdrop-filter: saturate(180%) blur(20px) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  }
+  .tabbar {
+    background: var(--ios-bar-light) !important;
+  }
+  html[data-mode="dark"] .tabbar {
+    background: var(--ios-bar-dark) !important;
+  }
+}
+
+@media (min-width: 900px) {
+  .topnav,
+  html[data-mode="dark"] .topnav,
+  html[data-mode="light"] .topnav {
+    height: calc(52px + env(safe-area-inset-top, 0px));
+    padding-top: env(safe-area-inset-top, 0px);
+    background: var(--ios-bar-light) !important;
+    border-bottom: 0.5px solid var(--ios-hairline-light) !important;
+    color: var(--ios-label-light);
+    backdrop-filter: saturate(180%) blur(20px) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+    font-family: var(--ios-chrome-font);
+  }
+  html[data-mode="dark"] .topnav {
+    background: var(--ios-bar-dark) !important;
+    border-bottom-color: var(--ios-hairline-dark) !important;
+    color: var(--ios-label-dark);
+  }
+  .topnav-inner,
+  .topnav-tabs,
+  .topnav-link {
+    height: 52px;
+  }
+  .topnav-home,
+  .topnav-link:hover,
+  .topnav-link.active,
+  html[data-mode="dark"] .topnav-link.active,
+  html[data-mode="dark"] .topnav-link:hover {
+    color: var(--ios-label-light) !important;
+  }
+  html[data-mode="dark"] .topnav-home,
+  html[data-mode="dark"] .topnav-link.active,
+  html[data-mode="dark"] .topnav-link:hover {
+    color: var(--ios-label-dark) !important;
+  }
+  .topnav-link,
+  html[data-mode="dark"] .topnav-link {
+    color: var(--ios-muted-light) !important;
+    font-family: var(--ios-chrome-font);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  html[data-mode="dark"] .topnav-link {
+    color: var(--ios-muted-dark) !important;
+  }
+  .topnav-link.active {
+    font-weight: 600;
+  }
+  .topnav-link.active::after {
+    display: none;
+  }
+  .topnav-controls .header-menu-btn {
+    border: 0;
+    background: var(--ios-fill-light);
+    color: var(--ios-label-light);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+  }
+  html[data-mode="dark"] .topnav-controls .header-menu-btn {
+    background: var(--ios-fill-dark);
+    color: var(--ios-label-dark);
+  }
+  .topnav-controls .client-site-pill {
+    height: 32px;
+  }
 }
