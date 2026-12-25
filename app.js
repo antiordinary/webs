@@ -144,7 +144,7 @@
       email: 'info@awtarmusic.com',
       pass: 'Unlocked after private client login',
       name: 'Awtar Music Institute',
-      logo: './assets/awtar-emblem.png?v=38',
+      logo: './assets/awtar-emblem.png?v=39',
       invertOnLight: false,
       subscribed: true,
       planKey: 'addup',
@@ -358,7 +358,7 @@
     const authOn = document.body && document.body.classList.contains('auth-active');
     $('meta-theme-color').setAttribute('content', authOn
       ? (currentMode === 'dark' ? '#0E1014' : (THEME_COLORS[currentTheme] || '#F7F5F0'))
-      : '#065838');
+      : (currentMode === 'dark' ? '#1C1C1E' : '#F5F5F7'));
     try { localStorage.setItem('webs_mode', currentMode); } catch (e) {}
     if (window.websPaintSplashMarks) window.websPaintSplashMarks(currentMode);
     const bdLogo = $('client-logo');
@@ -704,7 +704,7 @@
 
   function loadLiveMetrics() {
     if (!window.fetch) return;
-    fetch('./data/live-metrics.json?v=38', { cache: 'no-store' })
+    fetch('./data/live-metrics.json?v=39', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
       .then((d) => {
         if (d && d.clients && d.updatedAt) {
@@ -1242,7 +1242,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=38').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=39').catch(() => {});
     });
   }
 

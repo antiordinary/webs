@@ -10,23 +10,23 @@
     "standalone"
   ],
   "orientation": "portrait",
-  "background_color": "#065838",
-  "theme_color": "#065838",
+  "background_color": "#F5F5F7",
+  "theme_color": "#F5F5F7",
   "icons": [
     {
-      "src": "./assets/webs-icon-curved-192.png?v=38",
+      "src": "./assets/webs-icon-curved-192.png?v=39",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./assets/webs-icon-curved-512.png?v=38",
+      "src": "./assets/webs-icon-curved-512.png?v=39",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./assets/icon-maskable-512.png?v=38",
+      "src": "./assets/icon-maskable-512.png?v=39",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

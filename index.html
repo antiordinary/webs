@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>Webs — Client Portal</title>
-  <meta name="theme-color" content="#065838" id="meta-theme-color">
+  <meta name="theme-color" content="#F5F5F7" id="meta-theme-color">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Webs">
-  <link rel="manifest" href="./manifest.json?v=38">
-  <link rel="icon" href="./favicon.ico?v=38" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=38">
-  <link rel="icon" type="image/png" sizes="192x192" href="./assets/webs-icon-curved-192.png?v=38">
-  <link rel="icon" type="image/png" sizes="512x512" href="./assets/webs-icon-curved-512.png?v=38">
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=38">
+  <link rel="manifest" href="./manifest.json?v=39">
+  <link rel="icon" href="./favicon.ico?v=39" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=39">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/webs-icon-curved-192.png?v=39">
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/webs-icon-curved-512.png?v=39">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=39">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="./styles.css?v=38">
+  <link rel="stylesheet" href="./styles.css?v=39">
   <script>
     /* Apply saved Light / Dark and language before first paint */
     try {
@@ -27,7 +27,7 @@
       var m = localStorage.getItem('webs_mode') === 'dark' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-mode', m);
       var signedIn = !!(localStorage.getItem('webs_session') || location.search.indexOf('portal=') !== -1);
-      var theme = signedIn ? '#065838' : (m === 'dark' ? '#0E1014' : '#F7F5F0');
+      var theme = signedIn ? (m === 'dark' ? '#1C1C1E' : '#F5F5F7') : (m === 'dark' ? '#0E1014' : '#F7F5F0');
       var metaTheme = document.getElementById('meta-theme-color');
       if (metaTheme) metaTheme.setAttribute('content', theme);
       var lang = localStorage.getItem('webs_lang') === 'ar' ? 'ar' : 'en';
@@ -35,7 +35,7 @@
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
       if (signedIn) document.documentElement.classList.add('arrival-boot');
       /* Preload only the splash mark for this mode. Never preload obsidian in Dark. */
-      var splashHref = m === 'dark' ? './assets/webs-mark-ivory-512.webp?v=38' : './assets/webs-mark-obsidian.webp?v=38';
+      var splashHref = m === 'dark' ? './assets/webs-mark-ivory-512.webp?v=39' : './assets/webs-mark-obsidian.webp?v=39';
       var splashPre = document.createElement('link');
       splashPre.rel = 'preload';
       splashPre.as = 'image';
@@ -51,16 +51,16 @@
             img.removeAttribute('src');
             if (source) source.removeAttribute('srcset');
           } else {
-            if (source) source.setAttribute('srcset', './assets/webs-mark-obsidian.webp?v=38');
-            img.src = './assets/webs-mark-obsidian.png?v=38';
+            if (source) source.setAttribute('srcset', './assets/webs-mark-obsidian.webp?v=39');
+            img.src = './assets/webs-mark-obsidian.png?v=39';
           }
         });
         document.querySelectorAll('.webs-live-icon .webs-mark-ivory').forEach(function (img) {
           var pic = img.parentNode;
           var source = pic && pic.querySelector ? pic.querySelector('source') : null;
           if (dark) {
-            if (source) source.setAttribute('srcset', './assets/webs-mark-ivory-512.webp?v=38');
-            img.src = './assets/webs-mark-ivory-512.png?v=38';
+            if (source) source.setAttribute('srcset', './assets/webs-mark-ivory-512.webp?v=39');
+            img.src = './assets/webs-mark-ivory-512.png?v=39';
           } else {
             img.removeAttribute('src');
             if (source) source.removeAttribute('srcset');
@@ -173,7 +173,7 @@
       <header class="auth-brand">
         <div class="auth-globe" aria-hidden="true">
           <div class="webs-live-icon auth-icon">
-            <img src="./assets/webs-logo-curved-256.png?v=38" alt="" width="256" height="256" decoding="sync">
+            <img src="./assets/webs-logo-curved-256.png?v=39" alt="" width="256" height="256" decoding="sync">
             <span class="webs-live-glow"></span>
           </div>
         </div>
@@ -283,11 +283,11 @@
     </div>
   </section>
 
-  <!-- Desktop Top Navigation Bar (>= 900px): Executive Obsidian, matching the mobile header -->
+  <!-- Desktop Top Navigation Bar (>= 900px): iOS frosted glass, matching the mobile header -->
   <header class="topnav" id="topnav" aria-label="Webs top navigation">
     <div class="topnav-inner">
       <div class="topnav-brand">
-        <button class="topnav-home" id="topnav-home" type="button" title="Go to Home" aria-label="by Webs" data-no-i18n><picture class="webs-pic"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=38"><img class="topnav-icon topnav-mark" src="./assets/webs-mark-ivory.png?v=38" alt="" width="34" height="29" decoding="async"></picture></button>
+        <button class="topnav-home" id="topnav-home" type="button" title="Go to Home" aria-label="by Webs" data-no-i18n><picture class="webs-pic chrome-mark chrome-mark-obsidian"><source type="image/webp" srcset="./assets/webs-mark-obsidian.webp?v=39"><img class="topnav-icon topnav-mark" src="./assets/webs-mark-obsidian.png?v=39" alt="" width="34" height="29" decoding="async"></picture><picture class="webs-pic chrome-mark chrome-mark-ivory"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=39"><img class="topnav-icon topnav-mark" src="./assets/webs-mark-ivory.png?v=39" alt="" width="34" height="29" decoding="async"></picture></button>
       </div>
       <nav class="topnav-tabs" id="topnav-tabs" aria-label="Main navigation"></nav>
       <div class="topnav-controls" id="topnav-controls"></div>
@@ -298,11 +298,11 @@
   <div class="app-shell">
     <header class="topbar" id="topbar">
       <button class="brand-lockup" id="brand-home" type="button" data-no-i18n aria-label="by Webs">
-        <picture class="webs-pic"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=38"><img class="brand-mark" src="./assets/webs-mark-ivory.png?v=38" alt="" width="34" height="29" decoding="async"></picture>
+        <picture class="webs-pic chrome-mark chrome-mark-obsidian"><source type="image/webp" srcset="./assets/webs-mark-obsidian.webp?v=39"><img class="brand-mark" src="./assets/webs-mark-obsidian.png?v=39" alt="" width="34" height="29" decoding="async"></picture><picture class="webs-pic chrome-mark chrome-mark-ivory"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=39"><img class="brand-mark" src="./assets/webs-mark-ivory.png?v=39" alt="" width="34" height="29" decoding="async"></picture>
       </button>
       <div class="topbar-right">
         <span class="webs-mark" id="webs-mark" hidden>
-          <picture class="webs-pic"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=38"><img class="webs-mark-logo" src="./assets/webs-mark-ivory.png?v=38" alt="" width="26" height="22" decoding="async"></picture>
+          <picture class="webs-pic chrome-mark chrome-mark-obsidian"><source type="image/webp" srcset="./assets/webs-mark-obsidian.webp?v=39"><img class="webs-mark-logo" src="./assets/webs-mark-obsidian.png?v=39" alt="" width="26" height="22" decoding="async"></picture><picture class="webs-pic chrome-mark chrome-mark-ivory"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=39"><img class="webs-mark-logo" src="./assets/webs-mark-ivory.png?v=39" alt="" width="26" height="22" decoding="async"></picture>
           <span class="serif">Webs</span>
         </span>
         <a id="client-logo-link" class="client-site-pill" href="https://awtarmusic.ae" target="_blank" rel="noopener noreferrer" title="Visit awtarmusic.ae" aria-label="Visit awtarmusic.ae" data-no-i18n>
@@ -1611,7 +1611,7 @@
   <!-- webs-v20: Acceptance Proof Receipt -->
   <div class="ip-backdrop" id="ip-receipt" hidden role="dialog" aria-modal="true" aria-labelledby="ip-receipt-title">
     <div class="ip-modal ip-receipt-card" id="ip-receipt-card">
-      <div class="ip-receipt-brand"><img src="./assets/webs-logo-curved-256.png?v=38" alt=""><span class="serif">Webs</span></div>
+      <div class="ip-receipt-brand"><img src="./assets/webs-logo-curved-256.png?v=39" alt=""><span class="serif">Webs</span></div>
       <div class="pkg-kicker" style="text-align:center">Acceptance Proof Receipt</div>
       <div class="serif" id="ip-receipt-title" style="font-size:21px;text-align:center;margin-top:4px">Preview &amp; IP Protection Agreement</div>
       <dl class="ip-receipt-rows" id="ip-receipt-rows"></dl>
@@ -1748,7 +1748,7 @@
     } catch (e) {}
     if (window.websMarkLiveIcons) window.websMarkLiveIcons();
   </script>
-  <script src="./i18n.js?v=38"></script>
-  <script src="./app.js?v=38"></script>
+  <script src="./i18n.js?v=39"></script>
+  <script src="./app.js?v=39"></script>
 </body>
 </html>
