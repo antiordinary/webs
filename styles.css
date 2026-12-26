@@ -1229,7 +1229,6 @@ html[data-mode="dark"] .live-log-dot { background: #22C55E; }
 .detail-list li:last-child { border-bottom: none; }
 .detail-list .chk { flex: none; margin-top: 3px; color: var(--accent); }
 .sheet-backdrop { background: rgba(15, 23, 42, 0.32); }
-.client-logo.gb-logo { height: 38px; max-width: 76px; }
 .client-logo.bd-logo { height: 46px; max-width: 72px; }
 
 /* Direct Support: subscribers-only lock */
@@ -1338,7 +1337,7 @@ html[data-mode="dark"][data-theme="crimson"] {
   --btn-bg: #9E2A3A;
   --btn-text: #FFFFFF;
 }
-/* Golden Balloon · Sage, Navy Green & Gold → gold + emerald on dark */
+/* Navy-gold accent tokens */
 html[data-mode="dark"][data-theme="navy-gold"] {
   --accent: #D9BC72;
   --accent-strong: #D9BC72;
@@ -1433,7 +1432,6 @@ html[data-mode="dark"] .sheet-backdrop { background: rgba(0, 0, 0, 0.62); }
   .greeting { font-size: 28px; }
   .status-line { font-size: 13.5px; }
   .client-logo { height: 42px; max-width: 84px; }
-  .client-logo.gb-logo { height: 46px; max-width: 92px; }
   .client-logo.bd-logo { height: 54px; max-width: 86px; }
   .main {
     width: 100%;
@@ -1851,7 +1849,6 @@ body:not([data-screen="home"]) .topbar { min-height: 0; }
   .topnav-controls .switcher-pill { order: 4; }
   .topnav-controls #client-logo-link { order: 5; margin-left: 4px; }
   .topnav-controls .client-logo { height: 34px; max-width: 70px; }
-  .topnav-controls .client-logo.gb-logo { height: 36px; max-width: 74px; }
   .topnav-controls .client-logo.bd-logo { height: 40px; max-width: 66px; }
 
   /* Page header under the top bar: greeting (Home only) */
@@ -2007,7 +2004,6 @@ html[data-mode="dark"] .client-logo, html[data-mode="dark"] .topnav-icon { backg
   .topnav-link.active::after { display: none; }
   .topnav-controls .topbar-right { gap: 8px; }
   .topnav-controls .client-logo { height: 28px; max-width: 60px; }
-  .topnav-controls .client-logo.gb-logo { height: 30px; max-width: 64px; }
   .topnav-controls .client-logo.bd-logo { height: 32px; max-width: 56px; }
 }
 
@@ -4426,7 +4422,6 @@ html[dir="rtl"] .chart-wrap { direction: ltr; }
   #topbar .topbar-right #client-logo-link { order: 10; margin-inline-start: 1px; }
   #topbar .switcher-pill { padding: 0 8px; }
   #topbar .client-logo { height: 28px; max-width: 48px; }
-  #topbar .client-logo.gb-logo { height: 28px; max-width: 50px; }
   #topbar .client-logo.bd-logo { height: 28px; max-width: 42px; }
 }
 @media (min-width: 900px) {
@@ -4522,8 +4517,7 @@ html[data-mode="dark"] #topbar {
   background: rgba(0, 0, 0, 0.28);
   flex: none;
 }
-.client-site-pill .client-logo.bd-logo,
-.client-site-pill .client-logo.gb-logo {
+.client-site-pill .client-logo.bd-logo {
   height: 22px;
   max-width: 22px;
 }
@@ -5624,7 +5618,7 @@ html[data-mode="dark"] .webs-footer {
   }
 }
 
-/* ===================== webs-v40: pre-launch iPhone, billing, RTL polish ===================== */
+/* ===================== webs-v41: pre-launch iPhone, billing, RTL polish ===================== */
 #edit-panel-request[hidden],
 #screen-edits.is-locked #edit-panel-request {
   display: none !important;

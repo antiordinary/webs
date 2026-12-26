@@ -1,4 +1,4 @@
-/* webs-v40 — English (ltr) and Arabic (rtl). Brand, domains, codes, mail and phone stay as written. */
+/* webs-v41 — English (ltr) and Arabic (rtl). Brand, domains, codes, mail and phone stay as written. */
 (function () {
   var AR = {
     'Your empire. Our wire.': 'الطوب عليك، والأسلاك علينا',
@@ -330,6 +330,17 @@
     'Could not save — storage is full': 'تعذّر الحفظ — المساحة ممتلئة',
     'Please enter your email or username and password.': 'أدخل البريد أو اسم المستخدم وكلمة المرور.',
     'Invalid email/username or password. Please check your credentials and try again.': 'البريد أو كلمة المرور غير صحيحة.',
+    'Could not reach Webs. Check your connection and try again.': 'تعذّر الوصول إلى Webs. تحقق من الاتصال وحاول مرة أخرى.',
+    'Could not open the portal. Please sign in again.': 'تعذّر فتح البوابة. سجّل الدخول مرة أخرى.',
+    'Could not create this account. Please try again.': 'تعذّر إنشاء هذا الحساب. حاول مرة أخرى.',
+    'Account created, but the portal could not be opened. Please sign in.': 'تم إنشاء الحساب، لكن تعذّر فتح البوابة. سجّل الدخول.',
+    'Signing in…': 'جارٍ تسجيل الدخول…',
+    'Creating account…': 'جارٍ إنشاء الحساب…',
+    'Could not save this edit request.': 'تعذّر حفظ طلب التعديل.',
+    'Could not record this acceptance.': 'تعذّر تسجيل هذه الموافقة.',
+    'Could not record this agreement.': 'تعذّر تسجيل هذه الاتفاقية.',
+    'Could not update the password.': 'تعذّر تحديث كلمة المرور.',
+    'Sign in with your password first': 'سجّل الدخول بكلمة المرور أولاً',
     'Please complete all required fields.': 'أكمل الحقول المطلوبة.',
     'Please enter a valid email address.': 'أدخل بريداً صالحاً.',
     'Password must be at least 6 characters.': 'كلمة المرور لا تقل عن 6 أحرف.',
