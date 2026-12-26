@@ -1168,8 +1168,9 @@ html[data-mode="dark"] .live-log-dot { background: #22C55E; }
 .toast {
   position: fixed;
   left: 50%;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
-  transform: translateX(-50%) translateY(16px);
+  top: calc(env(safe-area-inset-top, 0px) + 68px);
+  bottom: auto;
+  transform: translateX(-50%) translateY(-12px);
   background: var(--btn-bg);
   color: var(--btn-text);
   padding: 10px 16px;
@@ -1181,11 +1182,16 @@ html[data-mode="dark"] .live-log-dot { background: #22C55E; }
   transition: opacity 0.2s ease, transform 0.2s ease;
   z-index: 90;
   white-space: nowrap;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .toast.show {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+  cursor: pointer;
 }
 
 /* Calm package cards */
@@ -1467,6 +1473,8 @@ html[data-mode="dark"] .sheet-backdrop { background: rgba(0, 0, 0, 0.62); }
   #screen-edits > .page-title, #screen-edits > .page-sub { grid-column: 1 / -1; }
   #screen-edits > .segmented { display: none; }
     #screen-edits > #edit-panel-request { display: contents; }
+    #screen-edits.is-locked > #edit-panel-request,
+    #screen-edits > #edit-panel-request[hidden] { display: none !important; }
   #screen-edits #edit-panel-request > .card:not(.req-status-card) { grid-column: 1; grid-row: 3; }
   #screen-edits #send-edit-btn, #screen-edits #edit-panel-request > div[style*="text-align:center"] { grid-column: 1; }
   #screen-edits #edit-panel-request > .req-status-card { grid-column: 2; grid-row: 3; margin-top: 0 !important; }
@@ -2932,7 +2940,11 @@ html[data-mode="dark"] #screen-packages .pkg-card.tone-titanium .badge {
 /* webs-v24: Edits single centred column on desktop + Send Request centred exactly under Add photo */
 @media (min-width: 900px) {
   #screen-edits.active { display: block !important; }
-  #screen-edits > #edit-panel-request { display: block !important; }
+  #screen-edits > #edit-panel-request { display: block; }
+  #screen-edits.is-locked > #edit-panel-request,
+  #screen-edits > #edit-panel-request[hidden] {
+    display: none !important;
+  }
 }
 #edit-panel-request > #send-edit-btn { display: flex !important; margin-left: auto !important; margin-right: auto !important; justify-self: center; }
 
@@ -5610,4 +5622,78 @@ html[data-mode="dark"] .webs-footer {
   .topnav-controls .client-site-pill {
     height: 32px;
   }
+}
+
+/* ===================== webs-v40: pre-launch iPhone, billing, RTL polish ===================== */
+#edit-panel-request[hidden],
+#screen-edits.is-locked #edit-panel-request {
+  display: none !important;
+}
+
+@media (max-width: 899px) {
+  .app-shell {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 148px) !important;
+  }
+  #screen-pay,
+  #screen-vault {
+    padding-bottom: 48px;
+  }
+  .pay-bank-card,
+  .pay-bank-actions,
+  #screen-vault .btn-row,
+  #download-backup-btn {
+    margin-bottom: 12px;
+  }
+  .pay-bank-actions {
+    padding-bottom: 12px;
+  }
+  .toast {
+    top: calc(env(safe-area-inset-top, 0px) + 64px);
+  }
+}
+
+@media (min-width: 900px) {
+  .toast {
+    top: 84px;
+  }
+}
+
+#signup-website {
+  text-overflow: ellipsis;
+}
+#signup-website::placeholder {
+  font-size: 13px;
+}
+
+html[dir="rtl"] .ltr-run,
+html[dir="rtl"] .kv-val.num,
+html[dir="rtl"] #vault-domain,
+html[dir="rtl"] #vault-email,
+html[dir="rtl"] #vault-live-check,
+html[dir="rtl"] #vault-ssl-expiry,
+html[dir="rtl"] #edits-domain-sub,
+html[dir="rtl"] #topnav-client,
+html[dir="rtl"] .live-chip,
+html[dir="rtl"] .client-site-pill,
+html[dir="rtl"] [data-support-phone],
+html[dir="rtl"] [data-support-email],
+html[dir="rtl"] .auth-domain,
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[inputmode="url"],
+html[dir="rtl"] input[inputmode="numeric"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] .live-chip,
+html[dir="rtl"] .kv-val,
+html[dir="rtl"] .pkg-line,
+html[dir="rtl"] .trial-lock-sub,
+html[dir="rtl"] .page-sub {
+  overflow-wrap: anywhere;
+}
+html[dir="rtl"] .num,
+html[dir="rtl"] .ltr-run {
+  white-space: nowrap;
 }

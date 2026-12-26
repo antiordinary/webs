@@ -1,31 +1,31 @@
-const CACHE_NAME = 'webs-v39';
+const CACHE_NAME = 'webs-v40';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=39',
-  './i18n.js?v=39',
-  './app.js?v=39',
-  './manifest.json?v=39',
-  './favicon.ico?v=39',
-  './favicon-32.png?v=39',
-  './apple-touch-icon.png?v=39',
-  './assets/webs-icon-curved-192.png?v=39',
-  './assets/webs-icon-curved-512.png?v=39',
-  './assets/webs-logo-curved-256.png?v=39',
-  './assets/webs-mark-obsidian.png?v=39',
-  './assets/webs-mark-obsidian.webp?v=39',
-  './assets/webs-mark-ivory.png?v=39',
-  './assets/webs-mark-ivory.webp?v=39',
-  './assets/webs-mark-ivory-512.png?v=39',
-  './assets/webs-mark-ivory-512.webp?v=39',
-  './assets/icon-maskable-512.png?v=39',
-  './assets/icon-180.png?v=39',
-  './assets/icon-192.png?v=39',
-  './assets/icon-512.png?v=39',
+  './styles.css?v=40',
+  './i18n.js?v=40',
+  './app.js?v=40',
+  './manifest.json?v=40',
+  './favicon.ico?v=40',
+  './favicon-32.png?v=40',
+  './apple-touch-icon.png?v=40',
+  './assets/webs-icon-curved-192.png?v=40',
+  './assets/webs-icon-curved-512.png?v=40',
+  './assets/webs-logo-curved-256.png?v=40',
+  './assets/webs-mark-obsidian.png?v=40',
+  './assets/webs-mark-obsidian.webp?v=40',
+  './assets/webs-mark-ivory.png?v=40',
+  './assets/webs-mark-ivory.webp?v=40',
+  './assets/webs-mark-ivory-512.png?v=40',
+  './assets/webs-mark-ivory-512.webp?v=40',
+  './assets/icon-maskable-512.png?v=40',
+  './assets/icon-180.png?v=40',
+  './assets/icon-192.png?v=40',
+  './assets/icon-512.png?v=40',
   './assets/black-diamond-logo.svg',
   './assets/black-diamond-logo-dark.svg',
   './assets/gb-logo.png',
-  './data/live-metrics.json?v=39'
+  './data/live-metrics.json?v=40'
 ];
 
 self.addEventListener('install', (event) => {
@@ -52,7 +52,7 @@ function isHtmlRequest(request, url) {
 
 function isStaticAsset(url) {
   return /\.(css|js|mjs|png|webp|jpg|jpeg|svg|ico|json|woff2?|webmanifest)$/i.test(url.pathname) ||
-    /[?&]v=39(?:&|$)/.test(url.search);
+    /[?&]v=40(?:&|$)/.test(url.search);
 }
 
 self.addEventListener('fetch', (event) => {
@@ -61,19 +61,17 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (isHtmlRequest(event.request, url)) {
-    // Stale-while-revalidate for HTML / navigations, with cache fallback.
+    // Network-first for HTML / navigations so launch fixes appear on the first open.
     event.respondWith(
-      caches.open(CACHE_NAME).then((cache) =>
-        cache.match(event.request).then((cached) => {
-          const networked = fetch(event.request)
-            .then((res) => {
-              if (res && res.status === 200) cache.put(event.request, res.clone()).catch(() => {});
-              return res;
-            })
-            .catch(() => cached || cache.match('./index.html'));
-          return cached || networked;
+      fetch(event.request)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+          }
+          return res;
         })
-      )
+        .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
     );
     return;
   }
