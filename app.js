@@ -2586,17 +2586,22 @@ function avatarSvg(id) {
       if (token) headers.Authorization = 'Bearer ' + token;
     }
     let res;
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
     try {
       res = await fetch(WEBS_API_BASE + path, {
         method: options.method || 'GET',
         headers: headers,
         body: options.body != null ? JSON.stringify(options.body) : undefined,
         cache: 'no-store',
-        mode: 'cors'
+        mode: 'cors',
+        signal: ctrl ? ctrl.signal : undefined
       });
     } catch (e) {
+      if (timer) clearTimeout(timer);
       return { ok: false, status: 0, data: null, network: true };
     }
+    if (timer) clearTimeout(timer);
     let data = null;
     try { data = await res.json(); } catch (e) { data = null; }
     if (res.status === 401 && options.auth !== false && options.logoutOn401 !== false) {
