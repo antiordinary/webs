@@ -67,10 +67,9 @@
     navy: '#F6F5F2',
     ivory: '#F6F5F2',
     crimson: '#F6F5F2',
-    'navy-gold': '#F6F5F2'
   };
 
-  const CLIENT_THEME = { bd: 'obsidian', awtar: 'crimson', gb: 'navy-gold', ceo: 'ivory' };
+  const CLIENT_THEME = { bd: 'obsidian', awtar: 'crimson', ceo: 'ivory' };
 
   // Client portals always require a real signed-in session. URL query params never unlock access.
   const LOCKED = null;
@@ -94,129 +93,16 @@
     return isEmployeeSession() && activeSession && !activeSession.allowBilling;
   }
 
-  const CLIENTS = {
-    bd: {
-      greeting: 'Hello Hassan',
-      status: 'Care Plan Paused',
-      domain: 'blackdiamond.ae',
-      email: 'info@blackdiamond.ae',
-      editPages: [
-        { label: 'Home', url: 'https://blackdiamond.ae/#home' },
-        { label: 'About Us', url: 'https://blackdiamond.ae/#about-us' },
-        { label: 'Services', url: 'https://blackdiamond.ae/#services' },
-        { label: 'Vision', url: 'https://blackdiamond.ae/#vision-and-mission' },
-        { label: 'Gallery', url: 'https://blackdiamond.ae/#gallery' },
-        { label: 'Blog', url: 'https://blackdiamond.ae/#blog' },
-        { label: 'Contact Us', url: 'https://blackdiamond.ae/#contact-us' }
-      ],
-      pass: '',
-      logo: './assets/black-diamond-logo.svg',
-      invertOnLight: false,
-      subscribed: false,
-      careName: 'Paused',
-      careDesc: 'Care Plan Paused · Direct Support is available once the plan is active again.',
-      invoicePlan: 'Care Plan Paused',
-      previewTitle: 'Services showcase photo swap',
-      updates: [
-        { title: 'SSL & edge CDN verified', sub: 'Automated weekly speed audit passed (98/100)', date: 'Today' },
-        { title: 'Services showcase updated', sub: 'High-resolution mobile images optimized', date: '15 Dec' },
-        { title: 'Google Business synced', sub: 'Holiday working hours published', date: '11 Dec' }
-      ]
-    },
-    awtar: {
-      greeting: 'Hello Amir',
-      status: 'All systems running smoothly',
-      domain: 'awtarmusic.ae',
-      editPages: [
-        { label: 'Home', url: 'https://awtarmusic.ae/' },
-        { label: 'Instruments', url: 'https://awtarmusic.ae/instruments' },
-        { label: 'Classes', url: 'https://awtarmusic.ae/classes' },
-        { label: 'Our Teachers', url: 'https://awtarmusic.ae/teachers' },
-        { label: 'About Us', url: 'https://awtarmusic.ae/about' },
-        { label: 'Contact Us', url: 'https://awtarmusic.ae/contact' }
-      ],
-      email: 'info@awtarmusic.ae',
-      pass: '',
-      name: 'Awtar Music Institute',
-      logo: './assets/awtar-emblem.png?v=40',
-      invertOnLight: false,
-      subscribed: true,
-      planKey: 'addup',
-      trialStart: '2026-12-18',
-      trialEnd: '2026-12-25',
-      careName: 'Add Up · <span class="num">AED 3,000</span>',
-      invoicePlan: 'Add Up · AED 3,000',
-      invoiceAmount: 'AED 3,000',
-      invoiceStatus: 'Active',
-      previewTitle: 'Piano class fees & homepage banner',
-      updates: [
-        { title: 'Piano courses page preview ready', sub: 'Waiting for your one-tap approval in Edits', date: 'Today' },
-        { title: 'WhatsApp inquiry button speed', sub: 'Instant tap-to-chat verified on iOS & Android', date: '14 Dec' },
-        { title: 'Monthly bug & error scan', sub: '0 broken links · 0 console errors', date: '10 Dec' }
-      ]
-    },
-    gb: {
-      greeting: 'Hello Golden Balloon',
-      status: 'All systems running smoothly',
-      name: 'Golden Balloon',
-      domain: 'goldenballoon.ae',
-      editPages: [
-        { label: 'Home', url: 'https://goldenballoon.ae/' },
-        { label: 'Portfolio', url: 'https://goldenballoon.ae/portfolio/' },
-        { label: 'Services', url: 'https://goldenballoon.ae/our-services/' },
-        { label: 'Our Expertise', url: 'https://goldenballoon.ae/capabilities/' },
-        { label: 'About Us', url: 'https://goldenballoon.ae/about-us/' },
-        { label: 'Contact Us', url: 'https://goldenballoon.ae/contact-us/' }
-      ],
-      email: 'info@goldenballoon.ae',
-      pass: '',
-      logo: './assets/gb-logo.png',
-      invertOnLight: false,
-      subscribed: true,
-      previewTitle: 'Homepage refresh & portfolio update',
-      careName: 'CEO Managed · Flagship',
-      careDesc: 'Managed directly by you.',
-      invoicePlan: 'CEO Managed · Flagship',
-      invoiceAmount: '—',
-      updates: [
-        { title: 'Portfolio gallery refreshed', sub: 'New project photos optimized for mobile', date: 'Today' },
-        { title: 'Google Business synced', sub: 'Latest projects & hours published', date: '15 Dec' },
-        { title: 'Monthly bug & error scan', sub: '0 broken links · 0 console errors', date: '10 Dec' }
-      ]
-    },
-    ceo: {
-      greeting: 'Hello Ali',
-      status: '2 previews ready to publish',
-      domain: 'blackdiamond.ae',
-      editPages: [
-        { label: 'Home', url: 'https://blackdiamond.ae/#home' },
-        { label: 'About Us', url: 'https://blackdiamond.ae/#about-us' },
-        { label: 'Services', url: 'https://blackdiamond.ae/#services' },
-        { label: 'Vision', url: 'https://blackdiamond.ae/#vision-and-mission' },
-        { label: 'Gallery', url: 'https://blackdiamond.ae/#gallery' },
-        { label: 'Blog', url: 'https://blackdiamond.ae/#blog' },
-        { label: 'Contact Us', url: 'https://blackdiamond.ae/#contact-us' }
-      ],
-      email: 'info@bywebs.co',
-      pass: '',
-      logo: './assets/black-diamond-logo.svg',
-      invertOnLight: false,
-      subscribed: true,
-      previewTitle: 'Awtar & Black Diamond staging queue',
-      updates: [
-        { title: 'Awtar Music Institute approved', sub: 'Client approved · ready for your GO', date: 'Today' },
-        { title: 'Black Diamond showcase staged', sub: 'Photo swap built · awaiting your GO', date: 'Today' },
-        { title: 'All 3 client backups verified', sub: 'Daily snapshots stored safely', date: '04:00 AM' }
-      ]
-    }
-  };
+  let CLIENTS = {};
+  let PORTAL_EDIT_REQUESTS = [];
+  let PORTAL_AGREEMENTS = [];
+  let PORTAL_SIGNUPS = [];
 
   // Brand palette follows the client view; the only user choice is Light / Dark (webs_mode).
   let currentTheme = 'crimson';
   let currentMode = 'light';
   try { currentMode = localStorage.getItem('webs_mode') === 'dark' ? 'dark' : 'light'; } catch (e) {}
   let currentClient = localStorage.getItem('webs_client') || 'awtar';
-  if (!CLIENTS[currentClient]) currentClient = 'awtar';
   let passVisible = false;
   let ceoSupportPreviewLocked = false;
   let ceoTrialPreviewLocked = false;
@@ -275,10 +161,11 @@
   function esc(t) { return String(t).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
   function prettyUrl(u) { return u.replace(/^https?:\/\//, '').replace(/\/$/, ''); }
   function selectedEditPage() {
-    const pages = CLIENTS[currentClient].editPages || [];
+    const c = CLIENTS[currentClient] || {};
+    const pages = c.editPages || [];
     const active = document.querySelector('#page-pills .choice-pill.active');
     const i = active ? Number(active.dataset.idx) : 0;
-    return pages[i] || pages[0] || { label: 'Home', url: 'https://' + CLIENTS[currentClient].domain + '/' };
+    return pages[i] || pages[0] || { label: 'Home', url: 'https://' + (c.domain || '') + '/' };
   }
   function updateEditTarget() {
     const t = $('edit-target');
@@ -391,17 +278,13 @@
   }
 
 
-  // ===================== webs-v25: 100% real organic analytics + live HTTP/SSL =====================
-  // Verified snapshot (Google Search Console + live HTTP/SSL checks, 18 Dec 2026, 6:00 PM UTC+4).
-  // Used only if ./data/live-metrics.json cannot be loaded, so offline opens still show the same real data.
-  const LIVE_METRICS_SNAPSHOT = {"updatedAt":"2026-12-18T18:00:45+04:00","timezone":"Asia/Dubai (UTC+4)","source":{"searchConsole":"Google Search Console API via connected account, dataState=all","uptime":"curl from the production box, 3 samples per host, median TTFB","ssl":"openssl s_client"},"gscPropertiesFound":[{"siteUrl":"sc-domain:goldenballoon.ae","permissionLevel":"siteOwner"},{"siteUrl":"https://goldenballoon.ae/","permissionLevel":"siteOwner"}],"gscDateNote":"Search Console dates are Pacific Time. Data through 2026-12-16 is complete; metadata.firstIncompleteDate is 2026-12-17, so 17 and 18 Dec are partial and excluded from the 28-day comparison. Primary window = last 28 complete days (19 Nov-16 Dec 2026) vs previous 28 days (22 Oct-18 Nov 2026).","clients":{"awtarmusic":{"client":"Awtar","domainsChecked":["awtarmusic.ae"],"gsc":{"connected":false,"note":"awtarmusic.ae is not a property in the connected Search Console account. No search numbers are reported."},"live":{"awtarmusic.ae":{"url":"https://awtarmusic.ae/","httpStatus":200,"finalUrl":"https://awtarmusic.ae/","reachable":true,"ttfbMsMedian":184,"totalMsMedian":185,"samples":[{"exit":0,"status":200,"finalUrl":"https://awtarmusic.ae/","ttfbMs":192,"totalMs":192,"error":null},{"exit":0,"status":200,"finalUrl":"https://awtarmusic.ae/","ttfbMs":176,"totalMs":176,"error":null},{"exit":0,"status":200,"finalUrl":"https://awtarmusic.ae/","ttfbMs":184,"totalMs":185,"error":null}],"ssl":{"raw_ok":true,"notAfterGMT":"Feb 15 20:04:24 2027 GMT","notBeforeGMT":"Dec 17 21:04:25 2026 GMT","issuer":"C=US, O=Google Trust Services, CN=WE1","subject":"CN=awtarmusic.ae","san":["awtarmusic.ae"],"expiresAtUTC":"2027-02-15T20:04:24Z","expiresAtDubai":"2027-02-16T00:04:24+04:00","daysRemaining":59,"coversHostname":true},"sslValidForHost":true}}},"blackdiamond":{"client":"Black Diamond","domainsChecked":["blackdiamond.ae"],"gsc":{"connected":false,"note":"blackdiamond.ae is not a property in the connected Search Console account. No search numbers are reported."},"live":{"blackdiamond.ae":{"url":"https://blackdiamond.ae/","httpStatus":200,"finalUrl":"https://blackdiamond.ae/","reachable":true,"ttfbMsMedian":1590,"totalMsMedian":2053,"samples":[{"exit":0,"status":200,"finalUrl":"https://blackdiamond.ae/","ttfbMs":2125,"totalMs":2865,"error":null},{"exit":0,"status":200,"finalUrl":"https://blackdiamond.ae/","ttfbMs":1590,"totalMs":2053,"error":null},{"exit":0,"status":200,"finalUrl":"https://blackdiamond.ae/","ttfbMs":1089,"totalMs":1497,"error":null}],"ssl":{"raw_ok":true,"notAfterGMT":"Jan 31 12:56:16 2027 GMT","notBeforeGMT":"Nov  2 12:56:17 2026 GMT","issuer":"C=US, O=Let's Encrypt, CN=YE2","subject":"CN=blackdiamond.ae","san":["blackdiamond.ae","www.blackdiamond.ae"],"expiresAtUTC":"2027-01-31T12:56:16Z","expiresAtDubai":"2027-01-31T16:56:16+04:00","daysRemaining":43,"coversHostname":true},"sslValidForHost":true}}},"goldenballoon":{"client":"Golden Balloon","domainsChecked":["goldenballoon.ae"],"gsc":{"connected":true,"primaryProperty":"sc-domain:goldenballoon.ae","alsoPresent":"https://goldenballoon.ae/","last28Days":{"startDate":"2026-11-19","endDate":"2026-12-16","clicks":101,"impressions":4739,"ctr":0.021313,"position":18.69},"previous28DaysDomainProperty":{"startDate":"2026-10-22","endDate":"2026-11-18","clicks":61,"impressions":1255,"ctr":0.048606,"position":18.38},"previous28DaysUrlPrefixProperty":{"startDate":"2026-10-22","endDate":"2026-11-18","clicks":42,"impressions":1245,"ctr":0.033735,"position":18.51},"changeVsPrevious28Days":{"basis":"sc-domain:goldenballoon.ae","clicksPct":65.6,"impressionsPct":277.6,"ctrPct":-56.2,"positionChange":0.31},"changeVsPrevious28DaysUrlPrefixNote":{"basis":"https://goldenballoon.ae/ previous period had 42 clicks (domain property previous period had 61). Current period is identical (101 clicks, 4739 impressions) on both properties.","clicksPctIfUrlPrefixPrevious":140.5},"includingPartialRecentDays":{"last28CalendarDays":{"startDate":"2026-11-21","endDate":"2026-12-18","clicks":87,"impressions":5007,"ctr":0.017376,"position":18.1,"includesIncomplete":true},"previous28CalendarDays":{"startDate":"2026-10-24","endDate":"2026-11-20","clicks":77,"impressions":1437}},"dailySeriesComplete28":[{"date":"2026-11-19","clicks":6,"impressions":71,"ctr":0.084507,"position":27.3},{"date":"2026-11-20","clicks":10,"impressions":111,"ctr":0.09009,"position":25.1},{"date":"2026-11-21","clicks":6,"impressions":70,"ctr":0.085714,"position":19.39},{"date":"2026-11-22","clicks":6,"impressions":57,"ctr":0.105263,"position":23.35},{"date":"2026-11-23","clicks":4,"impressions":111,"ctr":0.036036,"position":17.09},{"date":"2026-11-24","clicks":5,"impressions":132,"ctr":0.037879,"position":21.18},{"date":"2026-11-25","clicks":4,"impressions":97,"ctr":0.041237,"position":19.05},{"date":"2026-11-26","clicks":7,"impressions":150,"ctr":0.046667,"position":17.86},{"date":"2026-11-27","clicks":0,"impressions":100,"ctr":0,"position":22.98},{"date":"2026-11-28","clicks":2,"impressions":87,"ctr":0.022989,"position":18.9},{"date":"2026-11-29","clicks":5,"impressions":117,"ctr":0.042735,"position":18.07},{"date":"2026-11-30","clicks":2,"impressions":132,"ctr":0.015152,"position":19.1},{"date":"2026-12-01","clicks":6,"impressions":142,"ctr":0.042254,"position":21.73},{"date":"2026-12-02","clicks":7,"impressions":122,"ctr":0.057377,"position":20.08},{"date":"2026-12-03","clicks":2,"impressions":178,"ctr":0.011236,"position":23.97},{"date":"2026-12-04","clicks":2,"impressions":188,"ctr":0.010638,"position":19.9},{"date":"2026-12-05","clicks":2,"impressions":181,"ctr":0.01105,"position":21.77},{"date":"2026-12-06","clicks":0,"impressions":143,"ctr":0,"position":21.83},{"date":"2026-12-07","clicks":1,"impressions":170,"ctr":0.005882,"position":14.9},{"date":"2026-12-08","clicks":4,"impressions":164,"ctr":0.02439,"position":16.49},{"date":"2026-12-09","clicks":2,"impressions":139,"ctr":0.014388,"position":14.58},{"date":"2026-12-10","clicks":2,"impressions":229,"ctr":0.008734,"position":21.45},{"date":"2026-12-11","clicks":2,"impressions":249,"ctr":0.008032,"position":17.61},{"date":"2026-12-12","clicks":1,"impressions":238,"ctr":0.004202,"position":20.39},{"date":"2026-12-13","clicks":2,"impressions":276,"ctr":0.007246,"position":17.39},{"date":"2026-12-14","clicks":5,"impressions":298,"ctr":0.016779,"position":16.2},{"date":"2026-12-15","clicks":4,"impressions":294,"ctr":0.013605,"position":13.57},{"date":"2026-12-16","clicks":2,"impressions":493,"ctr":0.004057,"position":15.64}],"dailySeriesAllAvailable":[{"date":"2026-10-24","clicks":2,"impressions":24,"ctr":0.083333,"position":4.33},{"date":"2026-10-25","clicks":1,"impressions":11,"ctr":0.090909,"position":29.73},{"date":"2026-10-26","clicks":0,"impressions":26,"ctr":0,"position":12},{"date":"2026-10-27","clicks":0,"impressions":35,"ctr":0,"position":17.74},{"date":"2026-10-28","clicks":0,"impressions":48,"ctr":0,"position":13.31},{"date":"2026-10-29","clicks":3,"impressions":42,"ctr":0.071429,"position":20.55},{"date":"2026-10-30","clicks":6,"impressions":46,"ctr":0.130435,"position":20.28},{"date":"2026-10-31","clicks":6,"impressions":51,"ctr":0.117647,"position":16.08},{"date":"2026-11-01","clicks":1,"impressions":52,"ctr":0.019231,"position":18.96},{"date":"2026-11-02","clicks":0,"impressions":32,"ctr":0,"position":10.94},{"date":"2026-11-03","clicks":0,"impressions":52,"ctr":0,"position":22.19},{"date":"2026-11-04","clicks":1,"impressions":62,"ctr":0.016129,"position":13.45},{"date":"2026-11-05","clicks":1,"impressions":47,"ctr":0.021277,"position":11.21},{"date":"2026-11-06","clicks":3,"impressions":31,"ctr":0.096774,"position":38.19},{"date":"2026-11-07","clicks":3,"impressions":44,"ctr":0.068182,"position":23.02},{"date":"2026-11-08","clicks":11,"impressions":47,"ctr":0.234043,"position":14.23},{"date":"2026-11-09","clicks":5,"impressions":54,"ctr":0.092593,"position":16.33},{"date":"2026-11-10","clicks":1,"impressions":47,"ctr":0.021277,"position":16.87},{"date":"2026-11-11","clicks":6,"impressions":33,"ctr":0.181818,"position":16.21},{"date":"2026-11-12","clicks":2,"impressions":61,"ctr":0.032787,"position":19.64},{"date":"2026-11-13","clicks":0,"impressions":62,"ctr":0,"position":30},{"date":"2026-11-14","clicks":4,"impressions":58,"ctr":0.068966,"position":20.4},{"date":"2026-11-15","clicks":1,"impressions":61,"ctr":0.016393,"position":20.43},{"date":"2026-11-16","clicks":0,"impressions":87,"ctr":0,"position":16.76},{"date":"2026-11-17","clicks":1,"impressions":73,"ctr":0.013699,"position":18.6},{"date":"2026-11-18","clicks":3,"impressions":69,"ctr":0.043478,"position":17.58},{"date":"2026-11-19","clicks":6,"impressions":71,"ctr":0.084507,"position":27.3},{"date":"2026-11-20","clicks":10,"impressions":111,"ctr":0.09009,"position":25.1},{"date":"2026-11-21","clicks":6,"impressions":70,"ctr":0.085714,"position":19.39},{"date":"2026-11-22","clicks":6,"impressions":57,"ctr":0.105263,"position":23.35},{"date":"2026-11-23","clicks":4,"impressions":111,"ctr":0.036036,"position":17.09},{"date":"2026-11-24","clicks":5,"impressions":132,"ctr":0.037879,"position":21.18},{"date":"2026-11-25","clicks":4,"impressions":97,"ctr":0.041237,"position":19.05},{"date":"2026-11-26","clicks":7,"impressions":150,"ctr":0.046667,"position":17.86},{"date":"2026-11-27","clicks":0,"impressions":100,"ctr":0,"position":22.98},{"date":"2026-11-28","clicks":2,"impressions":87,"ctr":0.022989,"position":18.9},{"date":"2026-11-29","clicks":5,"impressions":117,"ctr":0.042735,"position":18.07},{"date":"2026-11-30","clicks":2,"impressions":132,"ctr":0.015152,"position":19.1},{"date":"2026-12-01","clicks":6,"impressions":142,"ctr":0.042254,"position":21.73},{"date":"2026-12-02","clicks":7,"impressions":122,"ctr":0.057377,"position":20.08},{"date":"2026-12-03","clicks":2,"impressions":178,"ctr":0.011236,"position":23.97},{"date":"2026-12-04","clicks":2,"impressions":188,"ctr":0.010638,"position":19.9},{"date":"2026-12-05","clicks":2,"impressions":181,"ctr":0.01105,"position":21.77},{"date":"2026-12-06","clicks":0,"impressions":143,"ctr":0,"position":21.83},{"date":"2026-12-07","clicks":1,"impressions":170,"ctr":0.005882,"position":14.9},{"date":"2026-12-08","clicks":4,"impressions":164,"ctr":0.02439,"position":16.49},{"date":"2026-12-09","clicks":2,"impressions":139,"ctr":0.014388,"position":14.58},{"date":"2026-12-10","clicks":2,"impressions":229,"ctr":0.008734,"position":21.45},{"date":"2026-12-11","clicks":2,"impressions":249,"ctr":0.008032,"position":17.61},{"date":"2026-12-12","clicks":1,"impressions":238,"ctr":0.004202,"position":20.39},{"date":"2026-12-13","clicks":2,"impressions":276,"ctr":0.007246,"position":17.39},{"date":"2026-12-14","clicks":5,"impressions":298,"ctr":0.016779,"position":16.2},{"date":"2026-12-15","clicks":4,"impressions":294,"ctr":0.013605,"position":13.57},{"date":"2026-12-16","clicks":2,"impressions":493,"ctr":0.004057,"position":15.64},{"date":"2026-12-17","clicks":2,"impressions":435,"ctr":0.004598,"position":14.67},{"date":"2026-12-18","clicks":0,"impressions":15,"ctr":0,"position":27.07}],"topQueriesByClicks":[{"query":"golden balloon","clicks":4,"impressions":24,"ctr":0.166667,"position":11.75},{"query":"advertising balloon near me","clicks":1,"impressions":2,"ctr":0.5,"position":1.5},{"query":"event booths","clicks":1,"impressions":2,"ctr":0.5,"position":2.5},{"query":"golden ballon","clicks":1,"impressions":5,"ctr":0.2,"position":3.4},{"query":"promotion kiosk","clicks":1,"impressions":1,"ctr":1,"position":2}],"sitemap":{"path":"https://goldenballoon.ae/sitemap.xml","submittedUrls":25,"indexedReported":0,"warnings":0,"errors":0,"lastDownloaded":"2026-12-17T16:28:33+04:00"}},"live":{"goldenballoon.ae":{"url":"https://goldenballoon.ae/","httpStatus":200,"finalUrl":"https://goldenballoon.ae/","reachable":true,"ttfbMsMedian":879,"totalMsMedian":1193,"samples":[{"exit":0,"status":200,"finalUrl":"https://goldenballoon.ae/","ttfbMs":879,"totalMs":1193,"error":null},{"exit":0,"status":200,"finalUrl":"https://goldenballoon.ae/","ttfbMs":354,"totalMs":411,"error":null},{"exit":0,"status":200,"finalUrl":"https://goldenballoon.ae/","ttfbMs":1064,"totalMs":1381,"error":null}],"ssl":{"raw_ok":true,"notAfterGMT":"Mar  8 11:23:49 2027 GMT","notBeforeGMT":"Dec  8 11:23:50 2026 GMT","issuer":"C=US, O=Let's Encrypt, CN=YE1","subject":"CN=goldenballoon.ae","san":["goldenballoon.ae","www.goldenballoon.ae"],"expiresAtUTC":"2027-03-08T11:23:49Z","expiresAtDubai":"2027-03-08T15:23:49+04:00","daysRemaining":79,"coversHostname":true},"sslValidForHost":true}}}},"notInSearchConsole":["awtarmusic.ae","blackdiamond.ae"]};
-  let LIVE_METRICS = LIVE_METRICS_SNAPSHOT;
-  let LIVE_METRICS_SOURCE = 'snapshot';
-  const METRICS_KEY = { awtar: 'awtarmusic', bd: 'blackdiamond', gb: 'goldenballoon', ceo: 'blackdiamond' };
-  const METRICS_HOST = { awtar: 'awtarmusic.ae', bd: 'blackdiamond.ae', gb: 'goldenballoon.ae', ceo: 'blackdiamond.ae' };
+  // ===================== webs-v41: metrics come from authenticated bootstrap only =====================
+  let LIVE_METRICS = { updatedAt: '', timezone: '', clients: {} };
+  let LIVE_METRICS_SOURCE = 'bootstrap';
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   function fmtDubai(iso) {
+    if (!iso) return '';
     const d = new Date(iso);
     if (isNaN(d.getTime())) return '';
     const t = new Date(d.getTime() + 4 * 3600 * 1000); // Asia/Dubai = UTC+4
@@ -411,6 +294,7 @@
     return t.getUTCDate() + ' ' + MONTHS[t.getUTCMonth()] + ' ' + t.getUTCFullYear() + ', ' + h + ':' + String(t.getUTCMinutes()).padStart(2, '0') + ' ' + ap + ' UTC+4';
   }
   function fmtShortDate(iso) {
+    if (!iso) return '';
     const d = new Date(iso.length === 10 ? iso + 'T00:00:00Z' : iso);
     if (iso.length === 10) return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()];
     const t = new Date(d.getTime() + 4 * 3600 * 1000);
@@ -424,15 +308,15 @@
   function pct(n) { return (n > 0 ? '+' : '') + Number(n).toFixed(1) + '%'; }
 
   function metricsFor(key) {
-    const mk = METRICS_KEY[key];
-    if (!mk) {
-      const cl = CLIENTS[key] || {};
-      return { gsc: { connected: false }, live: null, host: cl.domain || 'Onboarding', all: {} };
+    const cl = CLIENTS[key] || {};
+    const host = cl.domain || '';
+    const lookup = key === 'ceo' ? (CLIENTS.bd ? 'bd' : (Object.keys((LIVE_METRICS && LIVE_METRICS.clients) || {})[0] || key)) : key;
+    const c = (LIVE_METRICS && LIVE_METRICS.clients && (LIVE_METRICS.clients[lookup] || LIVE_METRICS.clients[key])) || {};
+    let live = c.live || null;
+    if (live && typeof live === 'object' && live.httpStatus == null && live.reachable == null) {
+      live = (host && live[host]) || live[Object.keys(live)[0]] || null;
     }
-    const c = (LIVE_METRICS && LIVE_METRICS.clients && LIVE_METRICS.clients[mk]) || {};
-    const host = METRICS_HOST[key] || 'blackdiamond.ae';
-    const live = (c.live && c.live[host]) || null;
-    return { gsc: c.gsc || { connected: false }, live: live, host: host, all: c.live || {} };
+    return { gsc: c.gsc || { connected: false }, live: live, host: host || (c.domainsChecked && c.domainsChecked[0]) || '', all: (c.live && typeof c.live === 'object' ? c.live : {}) };
   }
 
   function daysLeftPhrase(n) {
@@ -517,7 +401,7 @@
     const stamp = fmtDubai(LIVE_METRICS.updatedAt);
 
     // Hero domain + live badge
-    $('home-domain').textContent = m.host;
+    if ($('home-domain')) $('home-domain').textContent = m.host;
     const badge = $('home-live-badge');
     if (badge) {
       if (live && live.reachable && live.httpStatus === 200) { badge.textContent = tr('HTTP 200 · Live'); badge.classList.add('ok'); badge.classList.remove('warn'); }
@@ -622,7 +506,7 @@
       liveLog.innerHTML = '<span class="live-log-dot" aria-hidden="true"></span>' + tr('Last verified') + ' · <span class="num">' + esc(day) + '</span>';
     }
     if ($('ceo-live-summary')) {
-      const parts = ['awtar', 'bd', 'gb'].map((k) => { const mm = metricsFor(k); return mm.host + ' ' + (mm.live ? 'HTTP ' + mm.live.httpStatus + (mm.live.reachable ? ' live' : ' not reachable') : 'not checked'); });
+      const parts = Object.keys(CLIENTS).filter((k) => k !== 'ceo').map((k) => { const mm = metricsFor(k); return mm.host + ' ' + (mm.live ? 'HTTP ' + mm.live.httpStatus + (mm.live.reachable ? ' live' : ' not reachable') : 'not checked'); });
       $('ceo-live-summary').textContent = 'Live check ' + stamp + ' · ' + parts.join(' · ');
     }
 
@@ -644,8 +528,9 @@
   function localEvents(key) {
     const out = [];
     const ck = key === 'ceo' ? null : key;
-    const keys = ck ? [ck] : ['awtar', 'bd', 'gb'];
-    const names = { awtar: 'Awtar', bd: 'Black Diamond', gb: 'Golden Balloon' };
+    const keys = ck ? [ck] : Object.keys(CLIENTS).filter((k) => k !== 'ceo');
+    const names = {};
+    keys.forEach((k) => { names[k] = (CLIENTS[k] && (CLIENTS[k].name || CLIENTS[k].domain)) || k; });
     keys.forEach((k) => {
       try {
         (JSON.parse(localStorage.getItem('webs_signed_agreements_' + k) || '[]') || []).forEach((a) => {
@@ -693,7 +578,7 @@
         time: short, kind: 'ok'
       });
       if (g.sitemap && g.sitemap.lastDownloaded) {
-        items.push({ title: 'Sitemap read by Google', sub: 'goldenballoon.ae/sitemap.xml · ' + g.sitemap.submittedUrls + ' URLs submitted · ' + g.sitemap.errors + ' errors', time: fmtShortDate(g.sitemap.lastDownloaded), kind: 'info' });
+        items.push({ title: 'Sitemap read by Google', sub: (g.sitemap.path || ((m.host || '') + '/sitemap.xml')) + ' · ' + g.sitemap.submittedUrls + ' URLs submitted · ' + g.sitemap.errors + ' errors', time: fmtShortDate(g.sitemap.lastDownloaded), kind: 'info' });
       }
     } else {
       items.push({ title: 'Google Search Console not connected yet', sub: m.host + ' · organic clicks and impressions will appear here once connected (shown as 0 until then)', time: short, kind: 'info' });
@@ -707,23 +592,11 @@
   }
 
   function loadLiveMetrics() {
-    if (!window.fetch) return;
-    fetch('./data/live-metrics.json?v=40', { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
-      .then((d) => {
-        if (d && d.clients && d.updatedAt) {
-          LIVE_METRICS = d;
-          LIVE_METRICS_SOURCE = 'file';
-          renderRealMetrics(currentClient);
-          const feed = $('updates-feed');
-          if (feed && $('sheet-updates') && $('sheet-updates').classList.contains('open')) refreshUpdatesFeed();
-        }
-      })
-      .catch(() => { LIVE_METRICS_SOURCE = 'snapshot'; });
+    renderRealMetrics(currentClient);
   }
 
   // Current Plan badge: placed dynamically on each client's actual active plan (never hardcoded).
-  const CURRENT_PLAN = { awtar: 'addup', gb: 'titanium', bd: null, ceo: null };
+  const CURRENT_PLAN = { awtar: 'addup', bd: null, ceo: null };
   function renderCurrentPlanBadge(key) {
     document.querySelectorAll('#screen-packages .pkg-card[data-open-sheet]').forEach((card) => {
       const row = card.querySelector('.pkg-row');
@@ -746,10 +619,14 @@
     if (isEmployeeSession() && !isCeoMaster()) key = activeSession.client;
     else if (isStaffSession() && key === 'ceo') key = 'awtar';
     else if (isCeoMaster() && ceoPreviewView !== 'ceo' && key === 'ceo') key = 'awtar';
-    if (!CLIENTS[key]) key = 'awtar';
+    if (!CLIENTS[key]) {
+      const fallback = Object.keys(CLIENTS).filter((k) => k !== 'ceo')[0] || Object.keys(CLIENTS)[0];
+      if (!fallback) return;
+      key = fallback;
+    }
     currentClient = key;
     if (!LOCKED) localStorage.setItem('webs_client', key);
-    const c = CLIENTS[key];
+    const c = CLIENTS[key] || {};
 
     updateGreeting();
     updateSiteLinks();
@@ -757,11 +634,12 @@
     renderAccountButtons();
     renderSocial();
     if ($('topnav-client')) $('topnav-client').textContent = (c.name || ({ bd: 'Black Diamond', awtar: 'Awtar Music Institute', ceo: 'CEO Mode' }[key] || '')) + ' · ' + c.domain;
-    $('status-text').textContent = tr(c.status);
-    $('status-dot').classList.toggle('warn', key === 'ceo');
+    if ($('status-text')) $('status-text').textContent = tr(c.status || '');
+    if ($('status-dot')) $('status-dot').classList.toggle('warn', key === 'ceo');
 
     const logo = $('client-logo');
     const logoLink = $('client-logo-link');
+    if (!logo) return;
     const authOn = document.body.classList.contains('auth-active');
     if (c.logo && !authOn) {
       logo.src = bdLogoSrc(c.logo);
@@ -776,7 +654,6 @@
     }
     updateSiteLinks();
     logo.classList.toggle('invert-light', Boolean(c.invertOnLight));
-    logo.classList.toggle('gb-logo', key === 'gb');
     logo.classList.toggle('bd-logo', key === 'bd' || key === 'ceo');
     logo.alt = c.name || 'Client logo';
     const pillName = $('client-pill-name');
@@ -799,7 +676,7 @@
         } else if (c.subscribed === false) {
           $('invoice-due-label').textContent = 'Status';
           $('invoice-due-val').textContent = 'Paused · Resume anytime';
-        } else if (key === 'gb' || key === 'ceo') {
+        } else if (key === 'ceo') {
           $('invoice-due-label').textContent = 'Billing';
           $('invoice-due-val').textContent = 'Internal · CEO Managed';
         } else {
@@ -810,7 +687,7 @@
       if ($('invoice-included-list')) {
         const items = c.planKey === 'addup' ? PLAN_DELIVERABLES.addup
           : (c.subscribed === false ? PLAN_DELIVERABLES.paused
-          : ((key === 'gb' || key === 'ceo') ? PLAN_DELIVERABLES.flagship : PLAN_DELIVERABLES.standard));
+          : (key === 'ceo' ? PLAN_DELIVERABLES.flagship : PLAN_DELIVERABLES.standard));
         const chkSvg = '<svg class="chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
         $('invoice-included-list').innerHTML = items.map((it) => '<li>' + chkSvg + '<span>' + esc(it) + '</span></li>').join('');
       }
@@ -926,7 +803,7 @@
   }
 
   // Live time-of-day greeting (user's local clock)
-  const GREET_NAMES = { bd: 'Hassan', awtar: 'Amir', gb: 'Golden Balloon', ceo: 'Ali' };
+  const GREET_NAMES = {};
 
   function timeGreeting(date) {
     const h = (date || new Date()).getHours();
@@ -955,10 +832,10 @@
 
   function clientShortName(key, client) {
     const c = client || CLIENTS[key] || {};
+    if (c.name) return c.name;
     if (key === 'awtar') return 'Awtar';
     if (key === 'bd' || key === 'ceo') return 'Black Diamond';
-    if (key === 'gb') return 'Golden Balloon';
-    return c.name || c.domain || 'Client';
+    return c.domain || 'Client';
   }
 
   function liveSiteHost(client) {
@@ -1026,16 +903,6 @@
       if (q) q.remove();
       const banner = $('ceo-home-banner');
       if (banner) banner.remove();
-    }
-    if (lockedClient && clientKey !== 'gb') {
-      document.querySelectorAll('[data-ceo-item="gb"], [data-set-client="gb"]').forEach((el) => el.remove());
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      const hits = [];
-      while (walker.nextNode()) {
-        if (/golden\s*balloon|goldenballoon/i.test(walker.currentNode.nodeValue)) hits.push(walker.currentNode);
-      }
-      hits.forEach((n) => { const el = n.parentElement; if (el) el.remove(); });
-      document.querySelectorAll('img[src*="gb-logo"], img[alt*="Golden Balloon"]').forEach((el) => el.remove());
     }
     if (lockedClient) {
       const aliWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -1140,13 +1007,28 @@
     if (f) { showToast('Photo attached'); openMarkup(f); } else closeMarkup();
   });
 
-  $('send-edit-btn').addEventListener('click', () => {
+  $('send-edit-btn').addEventListener('click', async () => {
     const p = selectedEditPage();
     const page = p.label;
-    const c = CLIENTS[currentClient];
+    const c = CLIENTS[currentClient] || {};
     const clientName = c.name || ({ bd: 'Black Diamond', awtar: 'Awtar Music Institute', ceo: 'CEO Mode' }[currentClient] || c.domain);
     const note = $('edit-note').value.trim() || 'Requested standard update';
     const photo = $('photo-input').files && $('photo-input').files.length > 0;
+    const category = photo ? 'media' : 'content';
+    const btn = $('send-edit-btn');
+    if (btn) btn.disabled = true;
+    const body = { page: page, category: category, details: note };
+    if (activeSession && (activeSession.role === 'staff' || activeSession.role === 'ceo') && currentClient && currentClient !== 'ceo') {
+      body.clientSlug = currentClient;
+    }
+    const res = await websApi('/api/portal/edits', { method: 'POST', body: body, auth: true });
+    if (btn) btn.disabled = false;
+    if (!res.ok) {
+      showToast(apiErrorMessage(res.data, res.network ? 'Could not reach Webs. Check your connection and try again.' : 'Could not save this edit request.'));
+      return;
+    }
+    if (res.data && res.data.editRequest) PORTAL_EDIT_REQUESTS.unshift(res.data.editRequest);
+    renderSavedEditRequests();
     let text = 'Webs — Edit Request\nClient: ' + clientName + '\nPage: ' + page + '\nLink: ' + p.url + '\nRequest: ' + note;
     if (photo) text += markupSaved ? '\n(Photo with my mark-up ready to attach in WhatsApp)' : '\n(Photo ready to attach in WhatsApp)';
     const waUrl = supportWaUrl(text);
@@ -1261,7 +1143,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=40').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=41').catch(() => {});
     });
   }
 
@@ -2002,9 +1884,26 @@ function avatarSvg(id) {
     const TERMS_VERSION = 'Webs-IP-v1';
     const gate = $('ip-gate'), preview = $('ip-preview'), receipt = $('ip-receipt');
     if (!gate || !$('ip-launch-btn')) return;
-    const CLIENT_LABEL = { bd: 'Black Diamond', awtar: 'Awtar Music Institute', gb: 'Golden Balloon', ceo: 'CEO Mode' };
+    const CLIENT_LABEL = { bd: 'Black Diamond', awtar: 'Awtar Music Institute', ceo: 'CEO Mode' };
     const key = () => 'webs_ip_agreements_' + currentClient;
-    const load = () => { try { return JSON.parse(localStorage.getItem(key()) || '[]') || []; } catch (e) { return []; } };
+    const load = () => {
+      const local = (() => { try { return JSON.parse(localStorage.getItem(key()) || '[]') || []; } catch (e) { return []; } })();
+      const remote = (PORTAL_AGREEMENTS || []).filter((a) => a && (a.agreementType === 'ip' || a.agreementType === 'ip-preview' || a.agreementType === 'free-up'));
+      if (!remote.length) return local;
+      const last = remote[remote.length - 1];
+      const merged = local.slice();
+      if (!merged.length) {
+        merged.push({
+          name: (activeSession && activeSession.displayName) || 'Client',
+          company: ((CLIENTS[currentClient] || {}).name) || 'Company',
+          client: currentClient,
+          timestampISO: last.acceptedAt,
+          userAgent: '',
+          termsVersion: 'Webs-IP-v1'
+        });
+      }
+      return merged;
+    };
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     let lastRecord = null;
     function fmtTime(iso) {
@@ -2105,13 +2004,23 @@ function avatarSvg(id) {
     gate.addEventListener('click', (e) => { if (e.target === gate) closeGate(); });
     ['ip-name', 'ip-company'].forEach((id) => $(id).addEventListener('input', syncBtn));
     $('ip-agree').addEventListener('change', syncBtn);
-    $('ip-accept-btn').addEventListener('click', () => {
+    $('ip-accept-btn').addEventListener('click', async () => {
       if (!valid()) { $('ip-error').textContent = 'Please enter your full name and company, and accept the terms.'; $('ip-error').hidden = false; return; }
+      $('ip-accept-btn').disabled = true;
+      const res = await postAgreement('ip-preview');
+      $('ip-accept-btn').disabled = false;
+      if (!res.ok) {
+        $('ip-error').textContent = apiErrorMessage(res.data, res.network ? 'Could not reach Webs. Check your connection and try again.' : 'Could not record this acceptance.');
+        $('ip-error').hidden = false;
+        return;
+      }
+      const acceptedAt = (res.data && res.data.agreement && res.data.agreement.acceptedAt) || new Date().toISOString();
+      if (res.data && res.data.agreement) PORTAL_AGREEMENTS.push(res.data.agreement);
       const rec = {
         name: $('ip-name').value.trim(),
         company: $('ip-company').value.trim(),
         client: currentClient,
-        timestampISO: new Date().toISOString(),
+        timestampISO: acceptedAt,
         userAgent: navigator.userAgent,
         termsVersion: TERMS_VERSION
       };
@@ -2489,6 +2398,12 @@ function avatarSvg(id) {
         email: $('agr-email').value.trim(), whatsapp: $('agr-whatsapp').value.trim(), domain: $('agr-domain').value.trim(),
         package: pkg, packageLabel: (PACKAGES[pkg] || {}).label || pkg, agreed: true, signature: signatureImage()
       };
+      const agrRes = await postAgreement('service');
+      if (!agrRes.ok) {
+        err(apiErrorMessage(agrRes.data, agrRes.network ? 'Could not reach Webs. Check your connection and try again.' : 'Could not record this agreement.'));
+        return;
+      }
+      if (agrRes.data && agrRes.data.agreement) PORTAL_AGREEMENTS.push(agrRes.data.agreement);
       const list = loadAgr(); list.unshift(rec);
       if (!saveAgr(list)) return;
       renderHistory();
@@ -2549,7 +2464,6 @@ function avatarSvg(id) {
   const UPDATES_CADENCE = {
     awtar: 'Monitored automatically under your Add Up + 7-Day Complimentary Care Trial.',
     bd: 'Live uptime & SSL monitored automatically. Resume Monthly Care for weekly edits & lead follow-ups.',
-    gb: 'Monitored automatically under CEO Flagship — daily backups, lead tracking & instant staging.',
     ceo: 'CEO Overview — tracking all active client sites, inquiries, edits & automated backups.'
   };
 
@@ -2617,105 +2531,276 @@ function avatarSvg(id) {
     });
   });
 
-  // ===================== webs-v26: Sign In, Create Account & Onboarding Portal =====================
-  const AUTH_SESSION_KEY = 'webs_auth_session';
-  const AUTH_ACCOUNTS_KEY = 'webs_accounts';
-
-  const BUILTIN_ACCOUNTS = [
-    { ids: ['ceo@webs.ae', 'ali@webs.ae', 'ali', 'ceo@bywebs.co', 'info@bywebs.co'], passwords: ['webs2026', 'ceo2026'], role: 'ceo', client: 'awtar', locked: false, theme: 'crimson', displayName: 'Ali', email: 'ceo@webs.ae' },
-    { ids: ['support@webs.ae', 'ops@webs.ae', 'staff', 'farah', 'farah@webs.ae', 'farah@bywebs.co', 'byfarah@bywebs.co', 'support@bywebs.co'], passwords: ['ops2026'], role: 'staff', client: 'awtar', locked: false, theme: 'crimson', displayName: 'Farah', email: 'support@webs.ae' },
-    { ids: ['amir@awtarmusic.ae', 'awtar'], passwords: ['awtar2026'], role: 'client', client: 'awtar', locked: true, theme: 'crimson', displayName: 'Amir', email: 'amir@awtarmusic.ae' },
-    { ids: ['client@blackdiamond.ae', 'blackdiamond'], passwords: ['diamond2026'], role: 'client', client: 'bd', locked: true, theme: 'obsidian', displayName: 'Hassan', email: 'client@blackdiamond.ae' },
-    { ids: ['info@goldenballoon.ae', 'goldenballoon'], passwords: ['gb2026'], role: 'client', client: 'gb', locked: true, theme: 'navy-gold', displayName: 'Golden Balloon', email: 'info@goldenballoon.ae' }
+  // ===================== webs-v41: live API session (api.bywebs.co) =====================
+  const WEBS_API_BASE = 'https://api.bywebs.co';
+  const TOKEN_KEY = 'webs_api_token';
+  const LEGACY_AUTH_KEYS = [
+    'webs_session', 'webs_auth_session', 'webs_accounts', 'webs_custom_accounts',
+    'webs_password_overrides', 'webs_pass_overrides'
   ];
 
-  function loadCustomAccounts() {
+  let portalBooting = false;
+
+  function apiToken() {
+    try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; }
+  }
+  function setApiToken(token) {
     try {
-      const arr = JSON.parse(localStorage.getItem(AUTH_ACCOUNTS_KEY) || '[]');
-      return Array.isArray(arr) ? arr : [];
-    } catch (e) { return []; }
+      if (token) localStorage.setItem(TOKEN_KEY, token);
+      else localStorage.removeItem(TOKEN_KEY);
+    } catch (e) {}
+  }
+  function clearLegacyAuthStores() {
+    LEGACY_AUTH_KEYS.forEach((k) => {
+      try { localStorage.removeItem(k); } catch (e) {}
+      try { sessionStorage.removeItem(k); } catch (e) {}
+    });
+  }
+  function clearPortalMemory() {
+    CLIENTS = {};
+    activeSession = null;
+    PORTAL_EDIT_REQUESTS = [];
+    PORTAL_AGREEMENTS = [];
+    PORTAL_SIGNUPS = [];
+    LIVE_METRICS = { updatedAt: '', timezone: '', clients: {} };
+    LIVE_METRICS_SOURCE = 'bootstrap';
+  }
+  function clearAuthState() {
+    setApiToken('');
+    clearLegacyAuthStores();
+    clearPortalMemory();
   }
 
-  function saveCustomAccounts(list) {
-    try { localStorage.setItem(AUTH_ACCOUNTS_KEY, JSON.stringify(list)); } catch (e) {}
+  function apiErrorMessage(data, fallback) {
+    if (data && typeof data.message === 'string' && data.message.trim()) return data.message.trim();
+    if (data && typeof data.error === 'string' && data.error.trim()) return data.error.trim();
+    return fallback;
   }
 
+  async function websApi(path, opts) {
+    const options = opts || {};
+    const headers = { Accept: 'application/json' };
+    if (options.body != null) headers['Content-Type'] = 'application/json';
+    if (options.auth !== false) {
+      const token = apiToken();
+      if (token) headers.Authorization = 'Bearer ' + token;
+    }
+    let res;
+    try {
+      res = await fetch(WEBS_API_BASE + path, {
+        method: options.method || 'GET',
+        headers: headers,
+        body: options.body != null ? JSON.stringify(options.body) : undefined,
+        cache: 'no-store',
+        mode: 'cors'
+      });
+    } catch (e) {
+      return { ok: false, status: 0, data: null, network: true };
+    }
+    let data = null;
+    try { data = await res.json(); } catch (e) { data = null; }
+    if (res.status === 401 && options.auth !== false && options.logoutOn401 !== false) {
+      clearAuthState();
+      showAuthScreen('signin');
+    }
+    return { ok: res.ok, status: res.status, data: data, network: false };
+  }
+
+  function stripClientRecord(rec) {
+    if (!rec || typeof rec !== 'object') return {};
+    const copy = Object.assign({}, rec);
+    delete copy.pass;
+    delete copy.password;
+    delete copy.passwords;
+    return copy;
+  }
+
+  function themeForUser(user) {
+    return user && user.clientSlug === 'awtar' ? 'crimson' : 'obsidian';
+  }
+
+  function sessionFromUser(user) {
+    const role = (user && user.role) || 'client';
+    const slug = user && user.clientSlug;
+    const clientKeys = Object.keys(CLIENTS).filter((k) => k !== 'ceo');
+    return {
+      role: role,
+      client: slug || (role === 'ceo' ? 'ceo' : (clientKeys[0] || 'awtar')),
+      locked: role === 'client',
+      theme: themeForUser(user),
+      email: (user && user.email) || '',
+      displayName: (user && user.displayName) || ''
+    };
+  }
+
+  function wrapMetrics(raw, slug) {
+    if (!raw) return null;
+    if (raw.gsc || raw.live || raw.updatedAt || raw.domainsChecked) return raw;
+    if (slug && raw[slug]) return raw[slug];
+    return raw;
+  }
+
+  function applyBootstrapMetrics(data) {
+    const next = { updatedAt: '', timezone: '', clients: {} };
+    if (!data || !data.metrics) {
+      LIVE_METRICS = next;
+      LIVE_METRICS_SOURCE = 'bootstrap';
+      return;
+    }
+    if (data.role === 'client') {
+      const block = wrapMetrics(data.metrics, data.clientSlug) || {};
+      next.updatedAt = block.updatedAt || data.metrics.updatedAt || '';
+      next.timezone = block.timezone || data.metrics.timezone || '';
+      if (data.clientSlug) next.clients[data.clientSlug] = block;
+    } else {
+      const metrics = data.metrics || {};
+      Object.keys(metrics).forEach((k) => {
+        const block = wrapMetrics(metrics[k], k) || {};
+        next.clients[k] = block;
+        if (!next.updatedAt && block.updatedAt) next.updatedAt = block.updatedAt;
+        if (!next.timezone && block.timezone) next.timezone = block.timezone;
+      });
+      if (metrics.updatedAt) next.updatedAt = metrics.updatedAt;
+      if (metrics.timezone) next.timezone = metrics.timezone;
+    }
+    LIVE_METRICS = next;
+    LIVE_METRICS_SOURCE = 'bootstrap';
+  }
+
+  function hydrateBootstrap(data) {
+    clearPortalMemory();
+    if (!data || !data.user) return null;
+    if (data.role === 'client' || data.user.role === 'client') {
+      const slug = data.clientSlug || data.user.clientSlug;
+      if (slug && data.client) CLIENTS[slug] = stripClientRecord(data.client);
+    } else {
+      const incoming = data.clients && typeof data.clients === 'object' ? data.clients : {};
+      Object.keys(incoming).forEach((k) => { CLIENTS[k] = stripClientRecord(incoming[k]); });
+      if (data.overview) CLIENTS.ceo = stripClientRecord(data.overview);
+    }
+    applyBootstrapMetrics(data);
+    PORTAL_EDIT_REQUESTS = Array.isArray(data.editRequests) ? data.editRequests.slice() : [];
+    PORTAL_AGREEMENTS = Array.isArray(data.agreements) ? data.agreements.slice() : [];
+    PORTAL_SIGNUPS = Array.isArray(data.signups) ? data.signups.slice() : [];
+    Object.keys(CLIENTS).forEach((k) => {
+      const c = CLIENTS[k] || {};
+      CLIENT_THEME[k] = k === 'awtar' ? 'crimson' : (k === 'ceo' ? 'ivory' : 'obsidian');
+      CURRENT_PLAN[k] = c.planKey || (c.subscribed === false ? null : CURRENT_PLAN[k] || null);
+      if (c.liveUrl || c.website || c.domain) LIVE_SITES[k] = liveSiteUrl(c);
+      const first = String(c.greeting || c.name || '').replace(/^Hello\s+/i, '').trim();
+      if (first) GREET_NAMES[k] = first.split(/\s+/)[0];
+    });
+    if (data.user.displayName) {
+      const first = String(data.user.displayName).trim().split(/\s+/)[0];
+      if (first && data.user.clientSlug) GREET_NAMES[data.user.clientSlug] = first;
+      if (data.user.role === 'ceo') GREET_NAMES.ceo = first;
+    }
+    rebuildClientSwitcher();
+    renderSavedEditRequests();
+    if (typeof window.websRefreshIpProof === 'function') window.websRefreshIpProof();
+    return sessionFromUser(data.user);
+  }
+
+  function rebuildClientSwitcher() {
+    const row = $('client-switcher-pills');
+    if (!row) return;
+    const keys = Object.keys(CLIENTS).filter((k) => k !== 'ceo');
+    const pills = keys.map((k) => {
+      const c = CLIENTS[k] || {};
+      const label = c.name || clientShortName(k, c) || k;
+      return '<button class="choice-pill" type="button" data-set-client="' + esc(k) + '">' + esc(label) + '</button>';
+    });
+    if (CLIENTS.ceo || (activeSession && activeSession.role === 'ceo')) {
+      pills.push('<button class="choice-pill" type="button" data-set-client="ceo">CEO Mode</button>');
+    }
+    row.innerHTML = pills.join('');
+    row.querySelectorAll('[data-set-client]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (isClientLocked()) return;
+        if (isStaffSession() && btn.dataset.setClient === 'ceo') return;
+        if (isCeoMaster() && ceoPreviewView !== 'ceo' && btn.dataset.setClient === 'ceo') return;
+        applyClient(btn.dataset.setClient);
+        const t = CLIENT_THEME[btn.dataset.setClient];
+        if (t) applyTheme(t);
+        syncCeoSwitchBar();
+        showToast('Switched view');
+      });
+    });
+  }
+
+  function renderSavedEditRequests() {
+    const box = $('edit-request-history');
+    if (!box) return;
+    const list = PORTAL_EDIT_REQUESTS.filter((r) => {
+      if (!r) return false;
+      if (!activeSession || activeSession.role === 'client') return true;
+      return !r.clientSlug || r.clientSlug === currentClient || currentClient === 'ceo';
+    });
+    if (!list.length) {
+      box.innerHTML = '';
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    box.innerHTML = list.map((r) => {
+      const when = r.createdAt || r.updatedAt || '';
+      return '<div class="kv-row"><span class="kv-key">' + esc(r.page || 'Edit') + '</span><span class="kv-val">' + esc(r.details || r.category || '') + (when ? ' · <span class="num">' + esc(fmtShortDate(when)) + '</span>' : '') + '</span></div>';
+    }).join('');
+  }
+
+  function agreementAccepted(type) {
+    return PORTAL_AGREEMENTS.some((a) => a && String(a.agreementType || '') === type);
+  }
+
+  async function postAgreement(agreementType) {
+    const body = { agreementType: agreementType };
+    if (activeSession && (activeSession.role === 'staff' || activeSession.role === 'ceo') && currentClient && currentClient !== 'ceo') {
+      body.clientSlug = currentClient;
+    }
+    return websApi('/api/portal/agreements', { method: 'POST', body: body, auth: true });
+  }
+
+  function setAuthBusy(kind, busy) {
+    const btn = kind === 'signup' ? $('signup-submit') : $('signin-submit');
+    if (!btn) return;
+    btn.disabled = !!busy;
+    btn.textContent = busy
+      ? (kind === 'signup' ? tr('Creating account…') : tr('Signing in…'))
+      : (kind === 'signup' ? tr('Create Account') : tr('Sign In'));
+  }
+
+  async function enterFromToken(toastMsg, opts) {
+    const boot = await websApi('/api/portal/bootstrap', { method: 'GET', auth: true, logoutOn401: false });
+    if (boot.status === 401 || !boot.ok || !boot.data) {
+      clearAuthState();
+      showAuthScreen('signin');
+      return false;
+    }
+    const session = hydrateBootstrap(boot.data);
+    if (!session) {
+      clearAuthState();
+      showAuthScreen('signin');
+      return false;
+    }
+    beginPortalTransition(session, toastMsg, opts);
+    return true;
+  }
+
+  const AUTH_SESSION_KEY = 'webs_auth_session';
+  const AUTH_ACCOUNTS_KEY = 'webs_accounts';
   const SESSION_KEY = 'webs_session';
 
   function loadStoredSession() {
-    try {
-      let raw = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
-      if (!raw) {
-        raw = localStorage.getItem(AUTH_SESSION_KEY) || sessionStorage.getItem(AUTH_SESSION_KEY);
-        if (raw) {
-          try { localStorage.setItem(SESSION_KEY, raw); } catch (e) {}
-        }
-      }
-      if (!raw) return null;
-      const session = JSON.parse(raw);
-      return session && typeof session === 'object' ? session : null;
-    } catch (e) { return null; }
+    return null;
   }
 
   function saveSession(session, remember) {
     activeSession = session;
-    const keep = remember !== false;
-    try {
-      sessionStorage.removeItem(SESSION_KEY);
-      sessionStorage.removeItem(AUTH_SESSION_KEY);
-      localStorage.removeItem(AUTH_SESSION_KEY);
-      if (!session) {
-        localStorage.removeItem(SESSION_KEY);
-        return;
-      }
-      const payload = Object.assign({}, session, { rememberMe: keep });
-      const json = JSON.stringify(payload);
-      if (keep) localStorage.setItem(SESSION_KEY, json);
-      else {
-        localStorage.removeItem(SESSION_KEY);
-        sessionStorage.setItem(SESSION_KEY, json);
-      }
-    } catch (e) {}
+    clearLegacyAuthStores();
   }
 
   function cleanWebsite(raw) {
     return String(raw || '').trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '');
-  }
-
-  function registerCustomClient(acc) {
-    const key = 'custom_' + acc.id;
-    const firstName = (acc.fullName || 'Client').trim().split(/\s+/)[0] || 'Client';
-    const domain = cleanWebsite(acc.website) || 'New website · Starting from scratch';
-    const fullUrl = cleanWebsite(acc.website) ? 'https://' + cleanWebsite(acc.website) + '/' : '#';
-    CLIENTS[key] = {
-      isOnboarding: true,
-      greeting: 'Hello ' + firstName,
-      status: 'Onboarding · Account Active',
-      name: acc.businessName || 'Your Business',
-      domain: domain,
-      email: acc.email || '',
-      pass: 'Your private account password',
-      logo: '',
-      invertOnLight: false,
-      subscribed: false,
-      packageInterest: acc.packageInterest || 'Not sure yet — advise me',
-      careName: 'Onboarding · ' + esc(acc.packageInterest || 'Package Selection'),
-      careDesc: 'Explore Packages, start your 7-day Free Up preview, or message Direct Support anytime.',
-      invoicePlan: 'Onboarding · ' + (acc.packageInterest || 'No active plan yet'),
-      invoiceAmount: 'AED 0',
-      invoiceStatus: 'Onboarding',
-      previewTitle: 'Your website preview will appear here',
-      editPages: [
-        { label: 'Home', url: fullUrl }
-      ],
-      updates: []
-    };
-    GREET_NAMES[key] = firstName;
-    CLIENT_THEME[key] = 'obsidian';
-    LIVE_SITES[key] = fullUrl;
-    CLIENTS[key].liveUrl = fullUrl === '#' ? '' : fullUrl;
-    CURRENT_PLAN[key] = null;
-    return key;
   }
 
   function showAuthScreen(defaultTab) {
@@ -2790,7 +2875,6 @@ function avatarSvg(id) {
     }
     const section = $('switcher-section-label');
     if (section) section.textContent = staff ? 'Client Portals' : 'Switch Client / Role';
-    const staffLabels = { bd: 'Black Diamond', awtar: 'Awtar', gb: 'Golden Balloon' };
     document.querySelectorAll('[data-set-client]').forEach((btn) => {
       if (!btn.dataset.defaultLabel) btn.dataset.defaultLabel = btn.textContent.trim();
       const key = btn.dataset.setClient;
@@ -2798,7 +2882,8 @@ function avatarSvg(id) {
         btn.hidden = staff || (isCeoMaster() && ceoPreviewView !== 'ceo');
         return;
       }
-      btn.textContent = (staff && staffLabels[key]) ? staffLabels[key] : btn.dataset.defaultLabel;
+      const c = CLIENTS[key];
+      if (c && (c.name || c.domain)) btn.textContent = c.name || c.domain;
     });
   }
 
@@ -2806,13 +2891,11 @@ function avatarSvg(id) {
     activeSession = session;
     hideAuthScreen();
 
-    let targetClient = session.client || 'awtar';
-    if (session.role === 'custom' && session.customAccount) {
-      targetClient = registerCustomClient(session.customAccount);
-    } else if (session.role === 'ceo' || session.role === 'staff') {
+    let targetClient = session.client || Object.keys(CLIENTS).filter((k) => k !== 'ceo')[0] || 'awtar';
+    if (session.role === 'ceo' || session.role === 'staff') {
       const saved = localStorage.getItem('webs_client');
       if (session.role === 'staff') {
-        if (saved === 'bd' || saved === 'awtar' || saved === 'gb') targetClient = saved;
+        if (saved && CLIENTS[saved] && saved !== 'ceo') targetClient = saved;
       } else if (saved && CLIENTS[saved] && !CLIENTS[saved].isOnboarding) {
         targetClient = saved;
       }
@@ -2832,6 +2915,7 @@ function avatarSvg(id) {
     if (session.role !== 'ceo') ceoPreviewView = 'ceo';
     applyRoleChrome();
     applyAccessChrome();
+    renderSavedEditRequests();
   }
 
   // Cover the screen first, then build the portal underneath so the dashboard never flashes.
@@ -2918,95 +3002,19 @@ function avatarSvg(id) {
     });
   });
 
-  // Approved employees are added here by Webs after the owner confirms.
-  // A pending request in the portal is not a login.
-  const APPROVED_TEAM = [
-    // { clientId: 'awtar', name: 'Sara', role: 'Website Manager', username: 'sara@awtarmusic.ae', password: 'replace-me', allowBilling: false }
-  ];
-  const PASSWORD_KEY = 'webs_password_overrides';
+  const APPROVED_TEAM = [];
   const RECOVERY_KEY = 'webs_recovery_emails';
   const FACE_KEY = 'webs_faceid';
   let teamFullAccess = false;
 
-  function loadPasswordOverrides() {
-    try {
-      const v = JSON.parse(localStorage.getItem(PASSWORD_KEY) || '{}');
-      return v && typeof v === 'object' ? v : {};
-    } catch (e) { return {}; }
-  }
-  function overridePassword(keys) {
-    const map = loadPasswordOverrides();
-    for (let i = 0; i < keys.length; i++) {
-      const rec = map[keys[i]];
-      if (rec && typeof rec.password === 'string') return rec.password;
-    }
-    return null;
-  }
-  function setPasswordOverride(keys, password) {
-    const map = loadPasswordOverrides();
-    const rec = { password: password, updatedAt: new Date().toISOString() };
-    keys.forEach((k) => { if (k) map[k] = rec; });
-    try { localStorage.setItem(PASSWORD_KEY, JSON.stringify(map)); return true; } catch (e) { return false; }
-  }
-  function accountPasswordOk(builtin, pass) {
-    const keys = builtin.ids.concat([builtin.email]).map((k) => String(k || '').toLowerCase());
-    const ov = overridePassword(keys);
-    if (ov !== null) return ov === pass;
-    return builtin.passwords.indexOf(pass) !== -1;
-  }
-  function customPasswordOk(acc, pass) {
-    const ov = overridePassword([(acc.email || '').toLowerCase()]);
-    if (ov !== null) return ov === pass;
-    return acc.password === pass;
-  }
-  function employeePasswordOk(emp, pass) {
-    const ov = overridePassword([(emp.username || '').toLowerCase()]);
-    if (ov !== null) return ov === pass;
-    return emp.password === pass;
-  }
-  function keysForActiveSession() {
-    if (!activeSession) return [];
-    const email = (activeSession.email || '').toLowerCase();
-    const builtin = BUILTIN_ACCOUNTS.find((a) => a.ids.indexOf(email) !== -1 || (a.email || '').toLowerCase() === email);
-    if (builtin) return builtin.ids.concat([builtin.email]).map((k) => String(k).toLowerCase());
-    if (activeSession.role === 'client') {
-      const byClient = BUILTIN_ACCOUNTS.find((a) => a.role === 'client' && a.client === activeSession.client);
-      if (byClient) return byClient.ids.concat([byClient.email]).map((k) => String(k).toLowerCase());
-    }
-    if (activeSession.role === 'employee') {
-      const u = (activeSession.employee && activeSession.employee.username) || email;
-      return [String(u || '').toLowerCase()].filter(Boolean);
-    }
-    return email ? [email] : [];
-  }
   function canonicalAccountId() {
-    const keys = keysForActiveSession();
-    const builtin = BUILTIN_ACCOUNTS.find((a) => keys.indexOf((a.email || '').toLowerCase()) !== -1 || a.ids.some((id) => keys.indexOf(String(id).toLowerCase()) !== -1));
-    if (builtin && builtin.email) return builtin.email.toLowerCase();
-    return keys[0] || '';
-  }
-  function activePasswordOk(pass) {
-    const keys = keysForActiveSession();
-    const ov = overridePassword(keys);
-    if (ov !== null) return ov === pass;
-    const email = (activeSession && activeSession.email || '').toLowerCase();
-    const builtin = BUILTIN_ACCOUNTS.find((a) => a.ids.indexOf(email) !== -1 || a.ids.some((id) => keys.indexOf(String(id).toLowerCase()) !== -1));
-    if (builtin) return builtin.passwords.indexOf(pass) !== -1;
-    if (activeSession && activeSession.role === 'custom') {
-      const acc = activeSession.customAccount || loadCustomAccounts().find((a) => (a.email || '').toLowerCase() === email);
-      return !!(acc && acc.password === pass);
-    }
-    if (activeSession && activeSession.role === 'employee') {
-      const emp = APPROVED_TEAM.find((e) => (e.username || '').toLowerCase() === email);
-      return !!(emp && emp.password === pass);
-    }
-    return false;
+    return ((activeSession && activeSession.email) || '').toLowerCase();
   }
   function clientLabel(key) {
     const k = key || currentClient;
     const c = CLIENTS[k];
     if (!c) return k || '';
-    return c.name || ({ bd: 'Black Diamond', awtar: 'Awtar Music Institute', gb: 'Golden Balloon', ceo: 'CEO Mode' }[k] || c.domain || k);
+    return c.name || ({ bd: 'Black Diamond', awtar: 'Awtar Music Institute', ceo: 'CEO Mode' }[k] || c.domain || k);
   }
   function accessDetail(full) {
     return full ? 'Full Access (includes Billing & Packages)' : 'Website Only (Home, Edits, Vault)';
@@ -3070,8 +3078,6 @@ function avatarSvg(id) {
   function usernameTaken(username) {
     const id = String(username || '').trim().toLowerCase();
     if (!id) return true;
-    if (BUILTIN_ACCOUNTS.some((a) => a.ids.indexOf(id) !== -1)) return true;
-    if (loadCustomAccounts().some((a) => (a.email || '').toLowerCase() === id)) return true;
     if (APPROVED_TEAM.some((e) => (e.username || '').toLowerCase() === id)) return true;
     try {
       for (let i = 0; i < localStorage.length; i++) {
@@ -3303,9 +3309,11 @@ function avatarSvg(id) {
       const id = bytesToB64url(assertion.rawId);
       const match = records.find((r) => r.id === id) || records[0];
       if (!match || !match.account) return;
-      const sess = Object.assign({}, match.account, { rememberMe: true });
-      saveSession(sess, true);
-      beginPortalTransition(sess, 'Signed in');
+      if (!apiToken()) {
+        showToast('Sign in with your password first');
+        return;
+      }
+      await enterFromToken('Signed in');
     } catch (err) {
       if (!faceCancel(err)) showToast('Face ID sign-in is unavailable on this device');
     }
@@ -3458,7 +3466,7 @@ function avatarSvg(id) {
     });
   }
   if ($('password-form')) {
-    $('password-form').addEventListener('submit', (e) => {
+    $('password-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const current = $('pw-current').value || '';
       const next = $('pw-new').value || '';
@@ -3467,25 +3475,22 @@ function avatarSvg(id) {
       if (next.length < 6) { showPwError('New password must be at least 6 characters.'); return; }
       if (next !== confirm) { showPwError('New password and confirmation do not match.'); return; }
       if (next === current) { showPwError('Choose a different password.'); return; }
-      if (!activePasswordOk(current)) { showPwError('Current password is not correct.'); return; }
-      const keys = keysForActiveSession();
-      if (!keys.length || !setPasswordOverride(keys, next)) { showPwError('Could not save the new password on this device.'); return; }
-      if (activeSession && activeSession.role === 'custom') {
-        const email = (activeSession.email || '').toLowerCase();
-        const accounts = loadCustomAccounts();
-        const acc = accounts.find((a) => (a.email || '').toLowerCase() === email);
-        if (acc) { acc.password = next; saveCustomAccounts(accounts); }
+      const saveBtn = $('pw-save');
+      if (saveBtn) saveBtn.disabled = true;
+      const res = await websApi('/api/auth/change-password', {
+        method: 'POST',
+        auth: true,
+        body: { currentPassword: current, newPassword: next }
+      });
+      if (saveBtn) saveBtn.disabled = false;
+      if (!res.ok) {
+        showPwError(apiErrorMessage(res.data, res.network ? 'Could not reach Webs. Check your connection and try again.' : (res.status === 401 || res.status === 403 ? 'Current password is not correct.' : 'Could not update the password.')));
+        return;
       }
       showPwError('');
       $('password-form').hidden = true;
       $('password-toggle').setAttribute('aria-expanded', 'false');
       ['pw-current', 'pw-new', 'pw-confirm'].forEach((fid) => { $(fid).value = ''; });
-      notifySupport('Password Updated — ' + (canonicalAccountId() || 'account'), {
-        account: canonicalAccountId(),
-        client_name: clientLabel(),
-        password_updated: 'yes',
-        updated_at: new Date().toISOString()
-      });
       showToast('Password updated');
     });
   }
@@ -3544,68 +3549,45 @@ function avatarSvg(id) {
   }
 
   if ($('auth-form-signin')) {
-    $('auth-form-signin').addEventListener('submit', (e) => {
+    $('auth-form-signin').addEventListener('submit', async (e) => {
       e.preventDefault();
       const err = $('signin-error');
-      const id = ($('signin-id').value || '').trim().toLowerCase();
+      const id = ($('signin-id').value || '').trim();
       const pass = $('signin-pass').value || '';
-      const remember = $('signin-remember') ? $('signin-remember').checked : true;
 
       if (!id || !pass) {
-        err.textContent = 'Please enter your email or username and password.';
+        err.textContent = tr('Please enter your email or username and password.');
         err.hidden = false;
         return;
       }
 
-      const builtin = BUILTIN_ACCOUNTS.find((a) => a.ids.includes(id));
-      if (builtin && accountPasswordOk(builtin, pass)) {
-        err.hidden = true;
-        const sess = { role: builtin.role, client: builtin.client, locked: builtin.locked, theme: builtin.theme, email: builtin.email, displayName: builtin.displayName || '' };
-        saveSession(sess, remember);
-        beginPortalTransition(sess, 'Signed in', { offerFaceId: true });
+      err.hidden = true;
+      setAuthBusy('signin', true);
+      const res = await websApi('/api/auth/login', {
+        method: 'POST',
+        auth: false,
+        body: { username: id, password: pass }
+      });
+      if (!res.ok || !res.data || !res.data.token) {
+        setAuthBusy('signin', false);
+        err.textContent = res.network
+          ? tr('Could not reach Webs. Check your connection and try again.')
+          : tr(apiErrorMessage(res.data, 'Invalid email/username or password. Please check your credentials and try again.'));
+        err.hidden = false;
         return;
       }
-
-      const custom = loadCustomAccounts().find((a) => (a.email || '').toLowerCase() === id);
-      if (custom && customPasswordOk(custom, pass)) {
-        err.hidden = true;
-        const sess = { role: 'custom', client: 'custom_' + custom.id, locked: true, theme: 'obsidian', email: custom.email, customAccount: custom };
-        saveSession(sess, remember);
-        beginPortalTransition(sess, 'Welcome back, ' + custom.fullName.split(/\s+/)[0], { offerFaceId: true });
-        return;
+      setApiToken(res.data.token);
+      const entered = await enterFromToken('Signed in', { offerFaceId: true });
+      setAuthBusy('signin', false);
+      if (!entered) {
+        err.textContent = tr('Could not open the portal. Please sign in again.');
+        err.hidden = false;
       }
-
-      const emp = APPROVED_TEAM.find((e) => (e.username || '').toLowerCase() === id);
-      if (emp && employeePasswordOk(emp, pass) && CLIENTS[emp.clientId]) {
-        err.hidden = true;
-        const first = (emp.name || '').trim().split(/\s+/)[0] || 'there';
-        const sess = {
-          role: 'employee',
-          client: emp.clientId,
-          locked: true,
-          theme: CLIENT_THEME[emp.clientId] || 'obsidian',
-          email: (emp.username || '').toLowerCase(),
-          displayName: first,
-          allowBilling: !!emp.allowBilling,
-          employee: {
-            name: emp.name,
-            role: emp.role || 'Website Manager',
-            username: emp.username,
-            allowBilling: !!emp.allowBilling
-          }
-        };
-        saveSession(sess, remember);
-        beginPortalTransition(sess, 'Welcome back, ' + first, { offerFaceId: true });
-        return;
-      }
-
-      err.textContent = 'Invalid email/username or password. Please check your credentials and try again.';
-      err.hidden = false;
     });
   }
 
   if ($('auth-form-signup')) {
-    $('auth-form-signup').addEventListener('submit', (e) => {
+    $('auth-form-signup').addEventListener('submit', async (e) => {
       e.preventDefault();
       const err = $('signup-error');
       const fullName = ($('signup-name').value || '').trim();
@@ -3615,75 +3597,69 @@ function avatarSvg(id) {
       const whatsapp = ($('signup-whatsapp').value || '').trim();
       const password = $('signup-pass').value || '';
       const packageInterest = ($('signup-package').value || 'Not sure yet — advise me').trim();
+      const packageMap = {
+        'Add Up — AED 3,000': 'addup',
+        '01 Standard': 'standard',
+        '02 Premium': 'premium',
+        '03 Premium Plus': 'premiumplus',
+        '04 Titanium Flagship': 'titanium',
+        'Not sure yet — advise me': 'unsure'
+      };
 
       if (!fullName || !businessName || !email || !whatsapp || !password) {
-        err.textContent = 'Please complete all required fields.';
+        err.textContent = tr('Please complete all required fields.');
         err.hidden = false;
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        err.textContent = 'Please enter a valid email address.';
+        err.textContent = tr('Please enter a valid email address.');
         err.hidden = false;
         return;
       }
       if (password.length < 6) {
-        err.textContent = 'Password must be at least 6 characters.';
+        err.textContent = tr('Password must be at least 6 characters.');
         err.hidden = false;
         return;
       }
 
       err.hidden = true;
-
-      const acc = {
-        id: 'u' + Date.now().toString(36),
-        fullName,
-        businessName,
-        website,
-        email,
-        whatsapp,
-        password,
-        packageInterest,
-        createdAt: new Date().toISOString()
-      };
-
-      const existing = loadCustomAccounts().filter((a) => (a.email || '').toLowerCase() !== email);
-      existing.push(acc);
-      saveCustomAccounts(existing);
-
-      // Route the new-account lead to the centralized support inbox.
-      // Fired before the portal transition and aborted after 3s so a slow inbox never blocks sign-in.
-      try {
-        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        if (ctrl) setTimeout(() => ctrl.abort(), 3000);
-        fetch('https://formsubmit.co/ajax/' + encodeURIComponent(WEBS_SUPPORT_CONFIG.email), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          signal: ctrl ? ctrl.signal : undefined,
-          body: JSON.stringify({
-            _subject: 'New Webs Account Signup — ' + businessName,
-            _template: 'table',
-            _captcha: 'false',
-            full_name: fullName,
-            business_name: businessName,
-            website_url: website || 'Starting from scratch',
-            email: email,
-            whatsapp: whatsapp,
-            package_interest: packageInterest,
-            signed_up_at: new Date().toISOString()
-          })
-        }).catch(() => {});
-      } catch (ex) {}
-
-      const sess = { role: 'custom', client: 'custom_' + acc.id, locked: true, theme: 'obsidian', email: acc.email, customAccount: acc };
-      saveSession(sess, true);
-      beginPortalTransition(sess, 'Account created — welcome to Webs', { offerFaceId: true });
+      setAuthBusy('signup', true);
+      const res = await websApi('/api/auth/signup', {
+        method: 'POST',
+        auth: false,
+        body: {
+          email: email,
+          password: password,
+          businessName: businessName,
+          websiteUrl: website,
+          phone: whatsapp,
+          packageId: packageMap[packageInterest] || packageInterest,
+          fullName: fullName
+        }
+      });
+      if (!res.ok || !res.data || !res.data.token) {
+        setAuthBusy('signup', false);
+        err.textContent = res.network
+          ? tr('Could not reach Webs. Check your connection and try again.')
+          : tr(apiErrorMessage(res.data, 'Could not create this account. Please try again.'));
+        err.hidden = false;
+        return;
+      }
+      setApiToken(res.data.token);
+      const entered = await enterFromToken('Account created — welcome to Webs', { offerFaceId: true });
+      setAuthBusy('signup', false);
+      if (!entered) {
+        err.textContent = tr('Account created, but the portal could not be opened. Please sign in.');
+        err.hidden = false;
+      }
     });
   }
 
   if ($('acct-signout')) {
-    $('acct-signout').addEventListener('click', () => {
+    $('acct-signout').addEventListener('click', async () => {
       closeAllSheets();
-      saveSession(null, false);
+      try { await websApi('/api/auth/logout', { method: 'POST', auth: true, logoutOn401: false }); } catch (e) {}
+      clearAuthState();
       ceoPreviewView = 'ceo';
       applyAccessChrome();
       if ($('faceid-prompt')) $('faceid-prompt').hidden = true;
@@ -3708,16 +3684,7 @@ function avatarSvg(id) {
   // Init
   document.body.setAttribute('data-screen', 'home');
   applyMode(currentMode);
-  loadLiveMetrics();
-
-  const savedSess = loadStoredSession();
-  if (savedSess) {
-    enterPortalForSession(savedSess);
-  } else {
-    showAuthScreen('signin');
-    applyClient(currentClient);
-    applyTheme(CLIENT_THEME[currentClient] || 'crimson');
-  }
+  clearLegacyAuthStores();
   applySupportLinks();
   window.websRerender = function () {
     try {
@@ -3726,7 +3693,39 @@ function avatarSvg(id) {
       if (window.websLocalize) window.websLocalize(document.body);
     } catch (e) {}
   };
-  if (document.documentElement.classList.contains('arrival-boot') && !document.body.classList.contains('auth-active')) runArrival();
+
+  async function bootPortal() {
+    if (portalBooting) return;
+    portalBooting = true;
+    const token = apiToken();
+    if (!token) {
+      showAuthScreen('signin');
+      applyTheme('crimson');
+      portalBooting = false;
+      return;
+    }
+    const boot = await websApi('/api/portal/bootstrap', { method: 'GET', auth: true, logoutOn401: false });
+    if (boot.status === 401 || !boot.ok || !boot.data) {
+      clearAuthState();
+      showAuthScreen('signin');
+      applyTheme('crimson');
+      portalBooting = false;
+      return;
+    }
+    const session = hydrateBootstrap(boot.data);
+    if (!session) {
+      clearAuthState();
+      showAuthScreen('signin');
+      applyTheme('crimson');
+      portalBooting = false;
+      return;
+    }
+    enterPortalForSession(session);
+    portalBooting = false;
+  }
+
+  bootPortal();
+  if (document.documentElement.classList.contains('arrival-boot') && apiToken()) runArrival();
   else {
     document.documentElement.classList.remove('arrival-boot');
     let repeatOpen = false;

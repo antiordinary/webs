@@ -1,31 +1,30 @@
-const CACHE_NAME = 'webs-v40';
+const CACHE_NAME = 'webs-v41';
+const API_ORIGIN = 'https://api.bywebs.co';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=40',
-  './i18n.js?v=40',
-  './app.js?v=40',
-  './manifest.json?v=40',
-  './favicon.ico?v=40',
-  './favicon-32.png?v=40',
-  './apple-touch-icon.png?v=40',
-  './assets/webs-icon-curved-192.png?v=40',
-  './assets/webs-icon-curved-512.png?v=40',
-  './assets/webs-logo-curved-256.png?v=40',
-  './assets/webs-mark-obsidian.png?v=40',
-  './assets/webs-mark-obsidian.webp?v=40',
-  './assets/webs-mark-ivory.png?v=40',
-  './assets/webs-mark-ivory.webp?v=40',
-  './assets/webs-mark-ivory-512.png?v=40',
-  './assets/webs-mark-ivory-512.webp?v=40',
-  './assets/icon-maskable-512.png?v=40',
-  './assets/icon-180.png?v=40',
-  './assets/icon-192.png?v=40',
-  './assets/icon-512.png?v=40',
+  './styles.css?v=41',
+  './i18n.js?v=41',
+  './app.js?v=41',
+  './manifest.json?v=41',
+  './favicon.ico?v=41',
+  './favicon-32.png?v=41',
+  './apple-touch-icon.png?v=41',
+  './assets/webs-icon-curved-192.png?v=41',
+  './assets/webs-icon-curved-512.png?v=41',
+  './assets/webs-logo-curved-256.png?v=41',
+  './assets/webs-mark-obsidian.png?v=41',
+  './assets/webs-mark-obsidian.webp?v=41',
+  './assets/webs-mark-ivory.png?v=41',
+  './assets/webs-mark-ivory.webp?v=41',
+  './assets/webs-mark-ivory-512.png?v=41',
+  './assets/webs-mark-ivory-512.webp?v=41',
+  './assets/icon-maskable-512.png?v=41',
+  './assets/icon-180.png?v=41',
+  './assets/icon-192.png?v=41',
+  './assets/icon-512.png?v=41',
   './assets/black-diamond-logo.svg',
-  './assets/black-diamond-logo-dark.svg',
-  './assets/gb-logo.png',
-  './data/live-metrics.json?v=40'
+  './assets/black-diamond-logo-dark.svg'
 ];
 
 self.addEventListener('install', (event) => {
@@ -52,12 +51,14 @@ function isHtmlRequest(request, url) {
 
 function isStaticAsset(url) {
   return /\.(css|js|mjs|png|webp|jpg|jpeg|svg|ico|json|woff2?|webmanifest)$/i.test(url.pathname) ||
-    /[?&]v=40(?:&|$)/.test(url.search);
+    /[?&]v=41(?:&|$)/.test(url.search);
 }
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
+  // Never cache the live API. Pass those requests straight through to the network.
+  if (url.origin === API_ORIGIN || url.hostname === 'api.bywebs.co') return;
+  if (event.request.method !== 'GET') return;
   if (url.origin !== self.location.origin) return;
 
   if (isHtmlRequest(event.request, url)) {
