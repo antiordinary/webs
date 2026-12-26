@@ -4,8 +4,8 @@
   const WEBS_SUPPORT_CONFIG = {
     whatsappNumber: '971508850506',
     whatsappDisplay: '+971 50 885 0506',
-    // Private FormSubmit inbox. Never render this address; the visible address is displayEmail.
-    email: 'aliifahed03@gmail.com',
+    // FormSubmit inbox. Visible address is displayEmail.
+    email: 'info@bywebs.co',
     displayEmail: 'info@bywebs.co',
     staffEmail: 'farah@bywebs.co',
     label: 'Webs Customer Service'
@@ -72,17 +72,11 @@
 
   const CLIENT_THEME = { bd: 'obsidian', awtar: 'crimson', gb: 'navy-gold', ceo: 'ivory' };
 
-  // Locked single-client portals (?portal=...)
-  const PORTALS = {
-    awtar: { client: 'awtar', theme: 'crimson' },
-    blackdiamond: { client: 'bd', theme: 'obsidian' },
-    goldenballoon: { client: 'gb', theme: 'navy-gold' }
-  };
-  const portalParam = (new URLSearchParams(window.location.search).get('portal') || '').toLowerCase();
-  const LOCKED = PORTALS[portalParam] || null;
+  // Client portals always require a real signed-in session. URL query params never unlock access.
+  const LOCKED = null;
   let activeSession = null;
   function isClientLocked() {
-    return Boolean(LOCKED || (activeSession && activeSession.locked));
+    return Boolean(activeSession && activeSession.locked);
   }
   function isStaffSession() {
     return !!(activeSession && activeSession.role === 'staff');
@@ -115,7 +109,7 @@
         { label: 'Blog', url: 'https://blackdiamond.ae/#blog' },
         { label: 'Contact Us', url: 'https://blackdiamond.ae/#contact-us' }
       ],
-      pass: 'Unlocked after private client login',
+      pass: '',
       logo: './assets/black-diamond-logo.svg',
       invertOnLight: false,
       subscribed: false,
@@ -141,10 +135,10 @@
         { label: 'About Us', url: 'https://awtarmusic.ae/about' },
         { label: 'Contact Us', url: 'https://awtarmusic.ae/contact' }
       ],
-      email: 'info@awtarmusic.com',
-      pass: 'Unlocked after private client login',
+      email: 'info@awtarmusic.ae',
+      pass: '',
       name: 'Awtar Music Institute',
-      logo: './assets/awtar-emblem.png?v=39',
+      logo: './assets/awtar-emblem.png?v=40',
       invertOnLight: false,
       subscribed: true,
       planKey: 'addup',
@@ -175,7 +169,7 @@
         { label: 'Contact Us', url: 'https://goldenballoon.ae/contact-us/' }
       ],
       email: 'info@goldenballoon.ae',
-      pass: 'Unlocked after private client login',
+      pass: '',
       logo: './assets/gb-logo.png',
       invertOnLight: false,
       subscribed: true,
@@ -204,7 +198,7 @@
         { label: 'Contact Us', url: 'https://blackdiamond.ae/#contact-us' }
       ],
       email: 'info@bywebs.co',
-      pass: 'Unlocked after private client login',
+      pass: '',
       logo: './assets/black-diamond-logo.svg',
       invertOnLight: false,
       subscribed: true,
@@ -223,10 +217,6 @@
   try { currentMode = localStorage.getItem('webs_mode') === 'dark' ? 'dark' : 'light'; } catch (e) {}
   let currentClient = localStorage.getItem('webs_client') || 'awtar';
   if (!CLIENTS[currentClient]) currentClient = 'awtar';
-  if (LOCKED) {
-    currentClient = LOCKED.client;
-    currentTheme = LOCKED.theme;
-  }
   let passVisible = false;
   let ceoSupportPreviewLocked = false;
   let ceoTrialPreviewLocked = false;
@@ -260,12 +250,13 @@
     if (!c || !c.trialEnd) return null;
     const end = new Date(c.trialEnd + 'T23:59:59+04:00');
     const now = new Date();
-    const diffDays = Math.floor((end.getTime() - now.getTime()) / (24 * 3600 * 1000));
-    const expired = diffDays <= 0;
+    const hoursLeft = (end.getTime() - now.getTime()) / (3600 * 1000);
+    const expired = hoursLeft <= 0;
+    const daysLeft = expired ? 0 : Math.max(1, Math.ceil(hoursLeft / 24));
     return {
       expired: expired,
-      daysLeft: Math.max(0, diffDays),
-      label: expired ? 'Care Trial Ended · Dec 25, 2026' : (diffDays + ' ' + (diffDays === 1 ? 'day' : 'days') + ' left · Ends Dec 25, 2026')
+      daysLeft: daysLeft,
+      label: expired ? 'Care Trial Ended · Dec 25, 2026' : (daysLeft + ' ' + (daysLeft === 1 ? 'day' : 'days') + ' left · Ends Dec 25, 2026')
     };
   }
 
@@ -309,6 +300,7 @@
     if (currentClient === 'ceo' && ceoSupportPreviewLocked) return false;
     const c = CLIENTS[currentClient] || {};
     if (c.isOnboarding) return true;
+    if (isTrialLocked()) return false;
     return c.subscribed !== false;
   }
 
@@ -342,7 +334,14 @@
     t.textContent = tr(msg);
     t.classList.add('show');
     clearTimeout(t._timer);
-    t._timer = setTimeout(() => t.classList.remove('show'), 2400);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2500);
+  }
+  if ($('toast')) {
+    $('toast').addEventListener('click', () => {
+      const t = $('toast');
+      clearTimeout(t._timer);
+      t.classList.remove('show');
+    });
   }
 
   function applyTheme(theme) {
@@ -395,7 +394,7 @@
   // ===================== webs-v25: 100% real organic analytics + live HTTP/SSL =====================
   // Verified snapshot (Google Search Console + live HTTP/SSL checks, 18 Dec 2026, 6:00 PM UTC+4).
   // Used only if ./data/live-metrics.json cannot be loaded, so offline opens still show the same real data.
-  const LIVE_METRICS_SNAPSHOT = {"updatedAt":"2026-12-18T18:00:45+04:00","timezone":"Asia/Dubai (UTC+4)","source":{"searchConsole":"Google Search Console API via connected account, dataState=all","uptime":"curl from the production box, 3 samples per host, median TTFB","ssl":"openssl s_client"},"gscPropertiesFound":[{"siteUrl":"sc-domain:goldenballoon.ae","permissionLevel":"siteOwner"},{"siteUrl":"https://goldenballoon.ae/","permissionLevel":"siteOwner"}],"gscDateNote":"Search Console dates are Pacific Time. Data through 2026-12-16 is complete; metadata.firstIncompleteDate is 2026-12-17, so 17 and 18 Dec are partial and excluded from the 28-day comparison. Primary window = last 28 complete days (19 Nov-16 Dec 2026) vs previous 28 days (22 Oct-18 Nov 2026).","clients":{"awtarmusic":{"client":"Awtar","domainsChecked":["awtarmusic.ae"],"gsc":{"connected":false,"note":"awtarmusic.ae is not a property in the connected Search Console account. No search numbers are reported."},"live":{"awtarmusic.ae":{"url":"https://awtarmusic.ae/","httpStatus":200,"finalUrl":"https://awtarmusic.ae/","reachable":true,"ttfbMsMedian":184,"totalMsMedian":185,"samples":[{"exit":0,"status":200,"finalUrl":"https://awtarmusic.ae/","ttfbMs":192,"totalMs":192,"error":null},{"exit":0,"status":200,"finalUrl":"https://awtarmusic.ae/","ttfbMs":176,"totalMs":176,"error":null},{"exit":0,"status":200,"finalUrl":"https://awtarmusic.ae/","ttfbMs":184,"totalMs":185,"error":null}],"ssl":{"raw_ok":true,"notAfterGMT":"Feb 15 20:04:24 2027 GMT","notBeforeGMT":"Dec 17 21:04:25 2026 GMT","issuer":"C=US, O=Google Trust Services, CN=WE1","subject":"CN=awtarmusic.ae","san":["awtarmusic.ae"],"expiresAtUTC":"2027-02-15T20:04:24Z","expiresAtDubai":"2027-02-16T00:04:24+04:00","daysRemaining":59,"coversHostname":true},"sslValidForHost":true}}},"blackdiamond":{"client":"Black Diamond","domainsChecked":["blackdiamond.ae"],"gsc":{"connected":false,"note":"blackdiamond.ae is not a property in the connected Search Console account. No search numbers are reported."},"live":{"blackdiamond.ae":{"url":"https://blackdiamond.ae/","httpStatus":200,"finalUrl":"https://blackdiamond.ae/","reachable":true,"ttfbMsMedian":1590,"totalMsMedian":2053,"samples":[{"exit":0,"status":200,"finalUrl":"https://blackdiamond.ae/","ttfbMs":2125,"totalMs":2865,"error":null},{"exit":0,"status":200,"finalUrl":"https://blackdiamond.ae/","ttfbMs":1590,"totalMs":2053,"error":null},{"exit":0,"status":200,"finalUrl":"https://blackdiamond.ae/","ttfbMs":1089,"totalMs":1497,"error":null}],"ssl":{"raw_ok":true,"notAfterGMT":"Jan 31 12:56:16 2027 GMT","notBeforeGMT":"Nov  2 12:56:17 2026 GMT","issuer":"C=US, O=Let's Encrypt, CN=YE2","subject":"CN=ww5.bizonline.ae","san":["alfahidi.ae","antconsulting.ae","blackdiamond.ae","carrentaluae.ae","consegna.ae","cspabudhabi.ae","dralraeesilegal.com","khas.sch.ae","mabeaat.ae","milescafe.ae","musharifprinting.com","taweelahro.com","unified-home.bizonline.ae","ww5.bizonline.ae","www.alfahidi.ae","www.blackdiamond.ae","www.carrentaluae.ae","www.consegna.ae","www.cspabudhabi.ae","www.dralraeesilegal.com","www.khas.sch.ae","www.mabeaat.ae","www.milescafe.ae","www.taweelahro.com","www.zoneparking.ae","zoneparking.ae"],"expiresAtUTC":"2027-01-31T12:56:16Z","expiresAtDubai":"2027-01-31T16:56:16+04:00","daysRemaining":43,"coversHostname":true},"sslValidForHost":true}}},"goldenballoon":{"client":"Golden Balloon","domainsChecked":["goldenballoon.ae"],"gsc":{"connected":true,"primaryProperty":"sc-domain:goldenballoon.ae","alsoPresent":"https://goldenballoon.ae/","last28Days":{"startDate":"2026-11-19","endDate":"2026-12-16","clicks":101,"impressions":4739,"ctr":0.021313,"position":18.69},"previous28DaysDomainProperty":{"startDate":"2026-10-22","endDate":"2026-11-18","clicks":61,"impressions":1255,"ctr":0.048606,"position":18.38},"previous28DaysUrlPrefixProperty":{"startDate":"2026-10-22","endDate":"2026-11-18","clicks":42,"impressions":1245,"ctr":0.033735,"position":18.51},"changeVsPrevious28Days":{"basis":"sc-domain:goldenballoon.ae","clicksPct":65.6,"impressionsPct":277.6,"ctrPct":-56.2,"positionChange":0.31},"changeVsPrevious28DaysUrlPrefixNote":{"basis":"https://goldenballoon.ae/ previous period had 42 clicks (domain property previous period had 61). Current period is identical (101 clicks, 4739 impressions) on both properties.","clicksPctIfUrlPrefixPrevious":140.5},"includingPartialRecentDays":{"last28CalendarDays":{"startDate":"2026-11-21","endDate":"2026-12-18","clicks":87,"impressions":5007,"ctr":0.017376,"position":18.1,"includesIncomplete":true},"previous28CalendarDays":{"startDate":"2026-10-24","endDate":"2026-11-20","clicks":77,"impressions":1437}},"dailySeriesComplete28":[{"date":"2026-11-19","clicks":6,"impressions":71,"ctr":0.084507,"position":27.3},{"date":"2026-11-20","clicks":10,"impressions":111,"ctr":0.09009,"position":25.1},{"date":"2026-11-21","clicks":6,"impressions":70,"ctr":0.085714,"position":19.39},{"date":"2026-11-22","clicks":6,"impressions":57,"ctr":0.105263,"position":23.35},{"date":"2026-11-23","clicks":4,"impressions":111,"ctr":0.036036,"position":17.09},{"date":"2026-11-24","clicks":5,"impressions":132,"ctr":0.037879,"position":21.18},{"date":"2026-11-25","clicks":4,"impressions":97,"ctr":0.041237,"position":19.05},{"date":"2026-11-26","clicks":7,"impressions":150,"ctr":0.046667,"position":17.86},{"date":"2026-11-27","clicks":0,"impressions":100,"ctr":0,"position":22.98},{"date":"2026-11-28","clicks":2,"impressions":87,"ctr":0.022989,"position":18.9},{"date":"2026-11-29","clicks":5,"impressions":117,"ctr":0.042735,"position":18.07},{"date":"2026-11-30","clicks":2,"impressions":132,"ctr":0.015152,"position":19.1},{"date":"2026-12-01","clicks":6,"impressions":142,"ctr":0.042254,"position":21.73},{"date":"2026-12-02","clicks":7,"impressions":122,"ctr":0.057377,"position":20.08},{"date":"2026-12-03","clicks":2,"impressions":178,"ctr":0.011236,"position":23.97},{"date":"2026-12-04","clicks":2,"impressions":188,"ctr":0.010638,"position":19.9},{"date":"2026-12-05","clicks":2,"impressions":181,"ctr":0.01105,"position":21.77},{"date":"2026-12-06","clicks":0,"impressions":143,"ctr":0,"position":21.83},{"date":"2026-12-07","clicks":1,"impressions":170,"ctr":0.005882,"position":14.9},{"date":"2026-12-08","clicks":4,"impressions":164,"ctr":0.02439,"position":16.49},{"date":"2026-12-09","clicks":2,"impressions":139,"ctr":0.014388,"position":14.58},{"date":"2026-12-10","clicks":2,"impressions":229,"ctr":0.008734,"position":21.45},{"date":"2026-12-11","clicks":2,"impressions":249,"ctr":0.008032,"position":17.61},{"date":"2026-12-12","clicks":1,"impressions":238,"ctr":0.004202,"position":20.39},{"date":"2026-12-13","clicks":2,"impressions":276,"ctr":0.007246,"position":17.39},{"date":"2026-12-14","clicks":5,"impressions":298,"ctr":0.016779,"position":16.2},{"date":"2026-12-15","clicks":4,"impressions":294,"ctr":0.013605,"position":13.57},{"date":"2026-12-16","clicks":2,"impressions":493,"ctr":0.004057,"position":15.64}],"dailySeriesAllAvailable":[{"date":"2026-10-24","clicks":2,"impressions":24,"ctr":0.083333,"position":4.33},{"date":"2026-10-25","clicks":1,"impressions":11,"ctr":0.090909,"position":29.73},{"date":"2026-10-26","clicks":0,"impressions":26,"ctr":0,"position":12},{"date":"2026-10-27","clicks":0,"impressions":35,"ctr":0,"position":17.74},{"date":"2026-10-28","clicks":0,"impressions":48,"ctr":0,"position":13.31},{"date":"2026-10-29","clicks":3,"impressions":42,"ctr":0.071429,"position":20.55},{"date":"2026-10-30","clicks":6,"impressions":46,"ctr":0.130435,"position":20.28},{"date":"2026-10-31","clicks":6,"impressions":51,"ctr":0.117647,"position":16.08},{"date":"2026-11-01","clicks":1,"impressions":52,"ctr":0.019231,"position":18.96},{"date":"2026-11-02","clicks":0,"impressions":32,"ctr":0,"position":10.94},{"date":"2026-11-03","clicks":0,"impressions":52,"ctr":0,"position":22.19},{"date":"2026-11-04","clicks":1,"impressions":62,"ctr":0.016129,"position":13.45},{"date":"2026-11-05","clicks":1,"impressions":47,"ctr":0.021277,"position":11.21},{"date":"2026-11-06","clicks":3,"impressions":31,"ctr":0.096774,"position":38.19},{"date":"2026-11-07","clicks":3,"impressions":44,"ctr":0.068182,"position":23.02},{"date":"2026-11-08","clicks":11,"impressions":47,"ctr":0.234043,"position":14.23},{"date":"2026-11-09","clicks":5,"impressions":54,"ctr":0.092593,"position":16.33},{"date":"2026-11-10","clicks":1,"impressions":47,"ctr":0.021277,"position":16.87},{"date":"2026-11-11","clicks":6,"impressions":33,"ctr":0.181818,"position":16.21},{"date":"2026-11-12","clicks":2,"impressions":61,"ctr":0.032787,"position":19.64},{"date":"2026-11-13","clicks":0,"impressions":62,"ctr":0,"position":30},{"date":"2026-11-14","clicks":4,"impressions":58,"ctr":0.068966,"position":20.4},{"date":"2026-11-15","clicks":1,"impressions":61,"ctr":0.016393,"position":20.43},{"date":"2026-11-16","clicks":0,"impressions":87,"ctr":0,"position":16.76},{"date":"2026-11-17","clicks":1,"impressions":73,"ctr":0.013699,"position":18.6},{"date":"2026-11-18","clicks":3,"impressions":69,"ctr":0.043478,"position":17.58},{"date":"2026-11-19","clicks":6,"impressions":71,"ctr":0.084507,"position":27.3},{"date":"2026-11-20","clicks":10,"impressions":111,"ctr":0.09009,"position":25.1},{"date":"2026-11-21","clicks":6,"impressions":70,"ctr":0.085714,"position":19.39},{"date":"2026-11-22","clicks":6,"impressions":57,"ctr":0.105263,"position":23.35},{"date":"2026-11-23","clicks":4,"impressions":111,"ctr":0.036036,"position":17.09},{"date":"2026-11-24","clicks":5,"impressions":132,"ctr":0.037879,"position":21.18},{"date":"2026-11-25","clicks":4,"impressions":97,"ctr":0.041237,"position":19.05},{"date":"2026-11-26","clicks":7,"impressions":150,"ctr":0.046667,"position":17.86},{"date":"2026-11-27","clicks":0,"impressions":100,"ctr":0,"position":22.98},{"date":"2026-11-28","clicks":2,"impressions":87,"ctr":0.022989,"position":18.9},{"date":"2026-11-29","clicks":5,"impressions":117,"ctr":0.042735,"position":18.07},{"date":"2026-11-30","clicks":2,"impressions":132,"ctr":0.015152,"position":19.1},{"date":"2026-12-01","clicks":6,"impressions":142,"ctr":0.042254,"position":21.73},{"date":"2026-12-02","clicks":7,"impressions":122,"ctr":0.057377,"position":20.08},{"date":"2026-12-03","clicks":2,"impressions":178,"ctr":0.011236,"position":23.97},{"date":"2026-12-04","clicks":2,"impressions":188,"ctr":0.010638,"position":19.9},{"date":"2026-12-05","clicks":2,"impressions":181,"ctr":0.01105,"position":21.77},{"date":"2026-12-06","clicks":0,"impressions":143,"ctr":0,"position":21.83},{"date":"2026-12-07","clicks":1,"impressions":170,"ctr":0.005882,"position":14.9},{"date":"2026-12-08","clicks":4,"impressions":164,"ctr":0.02439,"position":16.49},{"date":"2026-12-09","clicks":2,"impressions":139,"ctr":0.014388,"position":14.58},{"date":"2026-12-10","clicks":2,"impressions":229,"ctr":0.008734,"position":21.45},{"date":"2026-12-11","clicks":2,"impressions":249,"ctr":0.008032,"position":17.61},{"date":"2026-12-12","clicks":1,"impressions":238,"ctr":0.004202,"position":20.39},{"date":"2026-12-13","clicks":2,"impressions":276,"ctr":0.007246,"position":17.39},{"date":"2026-12-14","clicks":5,"impressions":298,"ctr":0.016779,"position":16.2},{"date":"2026-12-15","clicks":4,"impressions":294,"ctr":0.013605,"position":13.57},{"date":"2026-12-16","clicks":2,"impressions":493,"ctr":0.004057,"position":15.64},{"date":"2026-12-17","clicks":2,"impressions":435,"ctr":0.004598,"position":14.67},{"date":"2026-12-18","clicks":0,"impressions":15,"ctr":0,"position":27.07}],"topQueriesByClicks":[{"query":"golden balloon","clicks":4,"impressions":24,"ctr":0.166667,"position":11.75},{"query":"advertising balloon near me","clicks":1,"impressions":2,"ctr":0.5,"position":1.5},{"query":"event booths","clicks":1,"impressions":2,"ctr":0.5,"position":2.5},{"query":"golden ballon","clicks":1,"impressions":5,"ctr":0.2,"position":3.4},{"query":"promotion kiosk","clicks":1,"impressions":1,"ctr":1,"position":2}],"sitemap":{"path":"https://goldenballoon.ae/sitemap.xml","submittedUrls":25,"indexedReported":0,"warnings":0,"errors":0,"lastDownloaded":"2026-12-17T16:28:33+04:00"}},"live":{"goldenballoon.ae":{"url":"https://goldenballoon.ae/","httpStatus":200,"finalUrl":"https://goldenballoon.ae/","reachable":true,"ttfbMsMedian":879,"totalMsMedian":1193,"samples":[{"exit":0,"status":200,"finalUrl":"https://goldenballoon.ae/","ttfbMs":879,"totalMs":1193,"error":null},{"exit":0,"status":200,"finalUrl":"https://goldenballoon.ae/","ttfbMs":354,"totalMs":411,"error":null},{"exit":0,"status":200,"finalUrl":"https://goldenballoon.ae/","ttfbMs":1064,"totalMs":1381,"error":null}],"ssl":{"raw_ok":true,"notAfterGMT":"Mar  8 11:23:49 2027 GMT","notBeforeGMT":"Dec  8 11:23:50 2026 GMT","issuer":"C=US, O=Let's Encrypt, CN=YE1","subject":"CN=goldenballoon.ae","san":["goldenballoon.ae","www.goldenballoon.ae"],"expiresAtUTC":"2027-03-08T11:23:49Z","expiresAtDubai":"2027-03-08T15:23:49+04:00","daysRemaining":79,"coversHostname":true},"sslValidForHost":true}}}},"notInSearchConsole":["awtarmusic.ae","blackdiamond.ae"]};
+  const LIVE_METRICS_SNAPSHOT = {"updatedAt":"2026-12-18T18:00:45+04:00","timezone":"Asia/Dubai (UTC+4)","source":{"searchConsole":"Google Search Console API via connected account, dataState=all","uptime":"curl from the production box, 3 samples per host, median TTFB","ssl":"openssl s_client"},"gscPropertiesFound":[{"siteUrl":"sc-domain:goldenballoon.ae","permissionLevel":"siteOwner"},{"siteUrl":"https://goldenballoon.ae/","permissionLevel":"siteOwner"}],"gscDateNote":"Search Console dates are Pacific Time. Data through 2026-12-16 is complete; metadata.firstIncompleteDate is 2026-12-17, so 17 and 18 Dec are partial and excluded from the 28-day comparison. Primary window = last 28 complete days (19 Nov-16 Dec 2026) vs previous 28 days (22 Oct-18 Nov 2026).","clients":{"awtarmusic":{"client":"Awtar","domainsChecked":["awtarmusic.ae"],"gsc":{"connected":false,"note":"awtarmusic.ae is not a property in the connected Search Console account. No search numbers are reported."},"live":{"awtarmusic.ae":{"url":"https://awtarmusic.ae/","httpStatus":200,"finalUrl":"https://awtarmusic.ae/","reachable":true,"ttfbMsMedian":184,"totalMsMedian":185,"samples":[{"exit":0,"status":200,"finalUrl":"https://awtarmusic.ae/","ttfbMs":192,"totalMs":192,"error":null},{"exit":0,"status":200,"finalUrl":"https://awtarmusic.ae/","ttfbMs":176,"totalMs":176,"error":null},{"exit":0,"status":200,"finalUrl":"https://awtarmusic.ae/","ttfbMs":184,"totalMs":185,"error":null}],"ssl":{"raw_ok":true,"notAfterGMT":"Feb 15 20:04:24 2027 GMT","notBeforeGMT":"Dec 17 21:04:25 2026 GMT","issuer":"C=US, O=Google Trust Services, CN=WE1","subject":"CN=awtarmusic.ae","san":["awtarmusic.ae"],"expiresAtUTC":"2027-02-15T20:04:24Z","expiresAtDubai":"2027-02-16T00:04:24+04:00","daysRemaining":59,"coversHostname":true},"sslValidForHost":true}}},"blackdiamond":{"client":"Black Diamond","domainsChecked":["blackdiamond.ae"],"gsc":{"connected":false,"note":"blackdiamond.ae is not a property in the connected Search Console account. No search numbers are reported."},"live":{"blackdiamond.ae":{"url":"https://blackdiamond.ae/","httpStatus":200,"finalUrl":"https://blackdiamond.ae/","reachable":true,"ttfbMsMedian":1590,"totalMsMedian":2053,"samples":[{"exit":0,"status":200,"finalUrl":"https://blackdiamond.ae/","ttfbMs":2125,"totalMs":2865,"error":null},{"exit":0,"status":200,"finalUrl":"https://blackdiamond.ae/","ttfbMs":1590,"totalMs":2053,"error":null},{"exit":0,"status":200,"finalUrl":"https://blackdiamond.ae/","ttfbMs":1089,"totalMs":1497,"error":null}],"ssl":{"raw_ok":true,"notAfterGMT":"Jan 31 12:56:16 2027 GMT","notBeforeGMT":"Nov  2 12:56:17 2026 GMT","issuer":"C=US, O=Let's Encrypt, CN=YE2","subject":"CN=blackdiamond.ae","san":["blackdiamond.ae","www.blackdiamond.ae"],"expiresAtUTC":"2027-01-31T12:56:16Z","expiresAtDubai":"2027-01-31T16:56:16+04:00","daysRemaining":43,"coversHostname":true},"sslValidForHost":true}}},"goldenballoon":{"client":"Golden Balloon","domainsChecked":["goldenballoon.ae"],"gsc":{"connected":true,"primaryProperty":"sc-domain:goldenballoon.ae","alsoPresent":"https://goldenballoon.ae/","last28Days":{"startDate":"2026-11-19","endDate":"2026-12-16","clicks":101,"impressions":4739,"ctr":0.021313,"position":18.69},"previous28DaysDomainProperty":{"startDate":"2026-10-22","endDate":"2026-11-18","clicks":61,"impressions":1255,"ctr":0.048606,"position":18.38},"previous28DaysUrlPrefixProperty":{"startDate":"2026-10-22","endDate":"2026-11-18","clicks":42,"impressions":1245,"ctr":0.033735,"position":18.51},"changeVsPrevious28Days":{"basis":"sc-domain:goldenballoon.ae","clicksPct":65.6,"impressionsPct":277.6,"ctrPct":-56.2,"positionChange":0.31},"changeVsPrevious28DaysUrlPrefixNote":{"basis":"https://goldenballoon.ae/ previous period had 42 clicks (domain property previous period had 61). Current period is identical (101 clicks, 4739 impressions) on both properties.","clicksPctIfUrlPrefixPrevious":140.5},"includingPartialRecentDays":{"last28CalendarDays":{"startDate":"2026-11-21","endDate":"2026-12-18","clicks":87,"impressions":5007,"ctr":0.017376,"position":18.1,"includesIncomplete":true},"previous28CalendarDays":{"startDate":"2026-10-24","endDate":"2026-11-20","clicks":77,"impressions":1437}},"dailySeriesComplete28":[{"date":"2026-11-19","clicks":6,"impressions":71,"ctr":0.084507,"position":27.3},{"date":"2026-11-20","clicks":10,"impressions":111,"ctr":0.09009,"position":25.1},{"date":"2026-11-21","clicks":6,"impressions":70,"ctr":0.085714,"position":19.39},{"date":"2026-11-22","clicks":6,"impressions":57,"ctr":0.105263,"position":23.35},{"date":"2026-11-23","clicks":4,"impressions":111,"ctr":0.036036,"position":17.09},{"date":"2026-11-24","clicks":5,"impressions":132,"ctr":0.037879,"position":21.18},{"date":"2026-11-25","clicks":4,"impressions":97,"ctr":0.041237,"position":19.05},{"date":"2026-11-26","clicks":7,"impressions":150,"ctr":0.046667,"position":17.86},{"date":"2026-11-27","clicks":0,"impressions":100,"ctr":0,"position":22.98},{"date":"2026-11-28","clicks":2,"impressions":87,"ctr":0.022989,"position":18.9},{"date":"2026-11-29","clicks":5,"impressions":117,"ctr":0.042735,"position":18.07},{"date":"2026-11-30","clicks":2,"impressions":132,"ctr":0.015152,"position":19.1},{"date":"2026-12-01","clicks":6,"impressions":142,"ctr":0.042254,"position":21.73},{"date":"2026-12-02","clicks":7,"impressions":122,"ctr":0.057377,"position":20.08},{"date":"2026-12-03","clicks":2,"impressions":178,"ctr":0.011236,"position":23.97},{"date":"2026-12-04","clicks":2,"impressions":188,"ctr":0.010638,"position":19.9},{"date":"2026-12-05","clicks":2,"impressions":181,"ctr":0.01105,"position":21.77},{"date":"2026-12-06","clicks":0,"impressions":143,"ctr":0,"position":21.83},{"date":"2026-12-07","clicks":1,"impressions":170,"ctr":0.005882,"position":14.9},{"date":"2026-12-08","clicks":4,"impressions":164,"ctr":0.02439,"position":16.49},{"date":"2026-12-09","clicks":2,"impressions":139,"ctr":0.014388,"position":14.58},{"date":"2026-12-10","clicks":2,"impressions":229,"ctr":0.008734,"position":21.45},{"date":"2026-12-11","clicks":2,"impressions":249,"ctr":0.008032,"position":17.61},{"date":"2026-12-12","clicks":1,"impressions":238,"ctr":0.004202,"position":20.39},{"date":"2026-12-13","clicks":2,"impressions":276,"ctr":0.007246,"position":17.39},{"date":"2026-12-14","clicks":5,"impressions":298,"ctr":0.016779,"position":16.2},{"date":"2026-12-15","clicks":4,"impressions":294,"ctr":0.013605,"position":13.57},{"date":"2026-12-16","clicks":2,"impressions":493,"ctr":0.004057,"position":15.64}],"dailySeriesAllAvailable":[{"date":"2026-10-24","clicks":2,"impressions":24,"ctr":0.083333,"position":4.33},{"date":"2026-10-25","clicks":1,"impressions":11,"ctr":0.090909,"position":29.73},{"date":"2026-10-26","clicks":0,"impressions":26,"ctr":0,"position":12},{"date":"2026-10-27","clicks":0,"impressions":35,"ctr":0,"position":17.74},{"date":"2026-10-28","clicks":0,"impressions":48,"ctr":0,"position":13.31},{"date":"2026-10-29","clicks":3,"impressions":42,"ctr":0.071429,"position":20.55},{"date":"2026-10-30","clicks":6,"impressions":46,"ctr":0.130435,"position":20.28},{"date":"2026-10-31","clicks":6,"impressions":51,"ctr":0.117647,"position":16.08},{"date":"2026-11-01","clicks":1,"impressions":52,"ctr":0.019231,"position":18.96},{"date":"2026-11-02","clicks":0,"impressions":32,"ctr":0,"position":10.94},{"date":"2026-11-03","clicks":0,"impressions":52,"ctr":0,"position":22.19},{"date":"2026-11-04","clicks":1,"impressions":62,"ctr":0.016129,"position":13.45},{"date":"2026-11-05","clicks":1,"impressions":47,"ctr":0.021277,"position":11.21},{"date":"2026-11-06","clicks":3,"impressions":31,"ctr":0.096774,"position":38.19},{"date":"2026-11-07","clicks":3,"impressions":44,"ctr":0.068182,"position":23.02},{"date":"2026-11-08","clicks":11,"impressions":47,"ctr":0.234043,"position":14.23},{"date":"2026-11-09","clicks":5,"impressions":54,"ctr":0.092593,"position":16.33},{"date":"2026-11-10","clicks":1,"impressions":47,"ctr":0.021277,"position":16.87},{"date":"2026-11-11","clicks":6,"impressions":33,"ctr":0.181818,"position":16.21},{"date":"2026-11-12","clicks":2,"impressions":61,"ctr":0.032787,"position":19.64},{"date":"2026-11-13","clicks":0,"impressions":62,"ctr":0,"position":30},{"date":"2026-11-14","clicks":4,"impressions":58,"ctr":0.068966,"position":20.4},{"date":"2026-11-15","clicks":1,"impressions":61,"ctr":0.016393,"position":20.43},{"date":"2026-11-16","clicks":0,"impressions":87,"ctr":0,"position":16.76},{"date":"2026-11-17","clicks":1,"impressions":73,"ctr":0.013699,"position":18.6},{"date":"2026-11-18","clicks":3,"impressions":69,"ctr":0.043478,"position":17.58},{"date":"2026-11-19","clicks":6,"impressions":71,"ctr":0.084507,"position":27.3},{"date":"2026-11-20","clicks":10,"impressions":111,"ctr":0.09009,"position":25.1},{"date":"2026-11-21","clicks":6,"impressions":70,"ctr":0.085714,"position":19.39},{"date":"2026-11-22","clicks":6,"impressions":57,"ctr":0.105263,"position":23.35},{"date":"2026-11-23","clicks":4,"impressions":111,"ctr":0.036036,"position":17.09},{"date":"2026-11-24","clicks":5,"impressions":132,"ctr":0.037879,"position":21.18},{"date":"2026-11-25","clicks":4,"impressions":97,"ctr":0.041237,"position":19.05},{"date":"2026-11-26","clicks":7,"impressions":150,"ctr":0.046667,"position":17.86},{"date":"2026-11-27","clicks":0,"impressions":100,"ctr":0,"position":22.98},{"date":"2026-11-28","clicks":2,"impressions":87,"ctr":0.022989,"position":18.9},{"date":"2026-11-29","clicks":5,"impressions":117,"ctr":0.042735,"position":18.07},{"date":"2026-11-30","clicks":2,"impressions":132,"ctr":0.015152,"position":19.1},{"date":"2026-12-01","clicks":6,"impressions":142,"ctr":0.042254,"position":21.73},{"date":"2026-12-02","clicks":7,"impressions":122,"ctr":0.057377,"position":20.08},{"date":"2026-12-03","clicks":2,"impressions":178,"ctr":0.011236,"position":23.97},{"date":"2026-12-04","clicks":2,"impressions":188,"ctr":0.010638,"position":19.9},{"date":"2026-12-05","clicks":2,"impressions":181,"ctr":0.01105,"position":21.77},{"date":"2026-12-06","clicks":0,"impressions":143,"ctr":0,"position":21.83},{"date":"2026-12-07","clicks":1,"impressions":170,"ctr":0.005882,"position":14.9},{"date":"2026-12-08","clicks":4,"impressions":164,"ctr":0.02439,"position":16.49},{"date":"2026-12-09","clicks":2,"impressions":139,"ctr":0.014388,"position":14.58},{"date":"2026-12-10","clicks":2,"impressions":229,"ctr":0.008734,"position":21.45},{"date":"2026-12-11","clicks":2,"impressions":249,"ctr":0.008032,"position":17.61},{"date":"2026-12-12","clicks":1,"impressions":238,"ctr":0.004202,"position":20.39},{"date":"2026-12-13","clicks":2,"impressions":276,"ctr":0.007246,"position":17.39},{"date":"2026-12-14","clicks":5,"impressions":298,"ctr":0.016779,"position":16.2},{"date":"2026-12-15","clicks":4,"impressions":294,"ctr":0.013605,"position":13.57},{"date":"2026-12-16","clicks":2,"impressions":493,"ctr":0.004057,"position":15.64},{"date":"2026-12-17","clicks":2,"impressions":435,"ctr":0.004598,"position":14.67},{"date":"2026-12-18","clicks":0,"impressions":15,"ctr":0,"position":27.07}],"topQueriesByClicks":[{"query":"golden balloon","clicks":4,"impressions":24,"ctr":0.166667,"position":11.75},{"query":"advertising balloon near me","clicks":1,"impressions":2,"ctr":0.5,"position":1.5},{"query":"event booths","clicks":1,"impressions":2,"ctr":0.5,"position":2.5},{"query":"golden ballon","clicks":1,"impressions":5,"ctr":0.2,"position":3.4},{"query":"promotion kiosk","clicks":1,"impressions":1,"ctr":1,"position":2}],"sitemap":{"path":"https://goldenballoon.ae/sitemap.xml","submittedUrls":25,"indexedReported":0,"warnings":0,"errors":0,"lastDownloaded":"2026-12-17T16:28:33+04:00"}},"live":{"goldenballoon.ae":{"url":"https://goldenballoon.ae/","httpStatus":200,"finalUrl":"https://goldenballoon.ae/","reachable":true,"ttfbMsMedian":879,"totalMsMedian":1193,"samples":[{"exit":0,"status":200,"finalUrl":"https://goldenballoon.ae/","ttfbMs":879,"totalMs":1193,"error":null},{"exit":0,"status":200,"finalUrl":"https://goldenballoon.ae/","ttfbMs":354,"totalMs":411,"error":null},{"exit":0,"status":200,"finalUrl":"https://goldenballoon.ae/","ttfbMs":1064,"totalMs":1381,"error":null}],"ssl":{"raw_ok":true,"notAfterGMT":"Mar  8 11:23:49 2027 GMT","notBeforeGMT":"Dec  8 11:23:50 2026 GMT","issuer":"C=US, O=Let's Encrypt, CN=YE1","subject":"CN=goldenballoon.ae","san":["goldenballoon.ae","www.goldenballoon.ae"],"expiresAtUTC":"2027-03-08T11:23:49Z","expiresAtDubai":"2027-03-08T15:23:49+04:00","daysRemaining":79,"coversHostname":true},"sslValidForHost":true}}}},"notInSearchConsole":["awtarmusic.ae","blackdiamond.ae"]};
   let LIVE_METRICS = LIVE_METRICS_SNAPSHOT;
   let LIVE_METRICS_SOURCE = 'snapshot';
   const METRICS_KEY = { awtar: 'awtarmusic', bd: 'blackdiamond', gb: 'goldenballoon', ceo: 'blackdiamond' };
@@ -617,6 +616,11 @@
     }
     if ($('vault-live-status')) $('vault-live-status').textContent = live ? ('HTTP ' + live.httpStatus + (live.reachable ? ' · Live' : ' · Not reachable') + (live.ttfbMsMedian != null ? ' · ' + num(live.ttfbMsMedian) + ' ms' : '')) : '—';
     if ($('vault-live-check')) $('vault-live-check').textContent = stamp;
+    const liveLog = document.querySelector('.home-updates-head .section-label');
+    if (liveLog) {
+      const day = fmtShortDate(LIVE_METRICS.updatedAt);
+      liveLog.innerHTML = '<span class="live-log-dot" aria-hidden="true"></span>' + tr('Last verified') + ' · <span class="num">' + esc(day) + '</span>';
+    }
     if ($('ceo-live-summary')) {
       const parts = ['awtar', 'bd', 'gb'].map((k) => { const mm = metricsFor(k); return mm.host + ' ' + (mm.live ? 'HTTP ' + mm.live.httpStatus + (mm.live.reachable ? ' live' : ' not reachable') : 'not checked'); });
       $('ceo-live-summary').textContent = 'Live check ' + stamp + ' · ' + parts.join(' · ');
@@ -704,7 +708,7 @@
 
   function loadLiveMetrics() {
     if (!window.fetch) return;
-    fetch('./data/live-metrics.json?v=39', { cache: 'no-store' })
+    fetch('./data/live-metrics.json?v=40', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
       .then((d) => {
         if (d && d.clients && d.updatedAt) {
@@ -783,7 +787,11 @@
     if ($('invoice-plan')) {
       $('invoice-plan').textContent = c.invoicePlan || 'Standard Care Plan · Monthly';
       $('invoice-amount').textContent = c.invoiceAmount || 'AED 975';
-      if ($('invoice-status')) $('invoice-status').textContent = c.invoiceStatus || (c.subscribed === false ? 'Paused' : 'Paid');
+      if ($('invoice-status')) {
+        $('invoice-status').textContent = trial
+          ? (locked ? 'Ended' : 'Active')
+          : (c.invoiceStatus || (c.subscribed === false ? 'Paused' : 'Paid'));
+      }
       if ($('invoice-due-label') && $('invoice-due-val')) {
         if (trial) {
           $('invoice-due-label').textContent = 'Care Trial';
@@ -816,7 +824,9 @@
     }
     if ($('edits-trial-lock') && $('edit-panel-request')) {
       $('edits-trial-lock').hidden = !locked;
+      $('edit-panel-request').hidden = locked;
       $('edit-panel-request').style.display = locked ? 'none' : '';
+      if ($('screen-edits')) $('screen-edits').classList.toggle('is-locked', locked);
     }
     if (typeof updateUpdatesDot === 'function') updateUpdatesDot();
     if (typeof renderBillingArchive === 'function') renderBillingArchive();
@@ -828,8 +838,10 @@
     if ($('preview-title')) $('preview-title').textContent = c.previewTitle;
     $('vault-email').textContent = c.email;
     passVisible = false;
-    $('vault-pass').textContent = '••••••••••••';
-    $('toggle-pass-btn').textContent = tr('Reveal Password');
+    $('vault-pass').textContent = tr('Issued via support');
+    if ($('toggle-pass-btn')) $('toggle-pass-btn').textContent = tr('Request Credentials via Support');
+    if ($('copy-pass-btn')) $('copy-pass-btn').textContent = tr('Request Credentials via Support');
+    if ($('download-backup-btn')) $('download-backup-btn').textContent = tr('Request Latest Backup');
 
     const showCeoChrome = key === 'ceo' && (!isCeoMaster() || ceoPreviewView === 'ceo');
     if ($('ceo-home-banner')) $('ceo-home-banner').style.display = showCeoChrome ? 'block' : 'none';
@@ -993,19 +1005,29 @@
     btn.addEventListener('click', () => switchTab(btn.dataset.goTab));
   });
 
-  // Switcher & Drawers
-  if (LOCKED) {
-    // Client portal: no switcher pill, no switcher sheet, no CEO queue.
-    const pill = $('open-switcher');
-    if (pill) { pill.style.display = 'none'; pill.disabled = true; pill.remove(); }
-    const sheet = $('switcher-sheet');
-    if (sheet) sheet.remove();
-    const q = $('ceo-queue-section');
-    if (q) q.remove();
-    const banner = $('ceo-home-banner');
-    if (banner) banner.remove();
-    if (LOCKED.client !== 'gb') {
-      // Golden Balloon must not appear anywhere for Awtar / Black Diamond.
+  function scrubClientFacingDom(session) {
+    if (!session || session.role === 'ceo') return;
+    const clientKey = session.client;
+    const lockedClient = Boolean(session.locked) || session.role === 'client' || session.role === 'custom' || session.role === 'employee';
+    if (lockedClient) {
+      const pill = $('open-switcher');
+      if (pill) pill.remove();
+      const sheet = $('switcher-sheet');
+      if (sheet) sheet.remove();
+      const q = $('ceo-queue-section');
+      if (q) q.remove();
+      const banner = $('ceo-home-banner');
+      if (banner) banner.remove();
+      const switchBar = $('ceo-switch-bar');
+      if (switchBar) switchBar.remove();
+      ['ceo-support-preview', 'ceo-trial-preview'].forEach((id) => { const el = $(id); if (el) el.remove(); });
+    } else if (session.role === 'staff') {
+      const q = $('ceo-queue-section');
+      if (q) q.remove();
+      const banner = $('ceo-home-banner');
+      if (banner) banner.remove();
+    }
+    if (lockedClient && clientKey !== 'gb') {
       document.querySelectorAll('[data-ceo-item="gb"], [data-set-client="gb"]').forEach((el) => el.remove());
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       const hits = [];
@@ -1015,19 +1037,29 @@
       hits.forEach((n) => { const el = n.parentElement; if (el) el.remove(); });
       document.querySelectorAll('img[src*="gb-logo"], img[alt*="Golden Balloon"]').forEach((el) => el.remove());
     }
-    document.documentElement.setAttribute('data-portal', portalParam);
-  } else {
+    if (lockedClient) {
+      const aliWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const aliHits = [];
+      while (aliWalker.nextNode()) {
+        if (/\bAli\b/.test(aliWalker.currentNode.nodeValue)) aliHits.push(aliWalker.currentNode);
+      }
+      aliHits.forEach((n) => { n.nodeValue = n.nodeValue.replace(/\bAli\b/g, 'Webs'); });
+    }
+  }
+
+  // Switcher & Drawers
+  if ($('open-switcher')) {
     $('open-switcher').addEventListener('click', () => {
       closeAllSheets();
       openSheet('switcher-sheet');
     });
-    if ($('ceo-switch-btn')) {
-      $('ceo-switch-btn').addEventListener('click', () => {
-        if (!isCeoMaster()) return;
-        closeAllSheets();
-        openSheet('switcher-sheet');
-      });
-    }
+  }
+  if ($('ceo-switch-btn')) {
+    $('ceo-switch-btn').addEventListener('click', () => {
+      if (!isCeoMaster()) return;
+      closeAllSheets();
+      openSheet('switcher-sheet');
+    });
   }
 
   document.querySelectorAll('[data-open-sheet]').forEach((el) => {
@@ -1142,37 +1174,36 @@
     showToast(label);
   }
 
-  $('copy-iban-btn').addEventListener('click', () => {
-    copyText('AE96 •••• •••• •••• 66001', 'IBAN copied ✓');
-  });
+  function openSupportRequest(message) {
+    window.open(supportWaUrl(message), '_blank', 'noopener');
+  }
+
+  if ($('request-bank-btn')) {
+    $('request-bank-btn').addEventListener('click', () => {
+      const c = CLIENTS[currentClient] || {};
+      openSupportRequest('Hello Webs Customer Service, please send the invoice and official bank details for ' + (c.name || c.domain || 'my website') + '.');
+    });
+  }
 
   if ($('copy-all-bank-btn')) $('copy-all-bank-btn').addEventListener('click', () => {
-    const all = [
-      'Bank: Sharjah Islamic Bank'
-    ].concat(isEmployeeSession() ? [] : ['Account Name: ALI FAHED M B']).concat([
-      'Account Number: •••••••66001',
-      'IBAN: AE96 •••• •••• •••• 66001',
-      'SWIFT: NBSHAEASXXX',
-      'Currency: AED'
-    ]).join('\n');
-    copyText(all, 'All bank details copied ✓');
+    const c = CLIENTS[currentClient] || {};
+    openSupportRequest('Hello Webs Customer Service, please send the invoice and official bank details for ' + (c.name || c.domain || 'my website') + '.');
   });
 
-  // Vault buttons
-  $('toggle-pass-btn').addEventListener('click', () => {
-    passVisible = !passVisible;
-    $('vault-pass').textContent = passVisible ? CLIENTS[currentClient].pass : '••••••••••••';
-    $('toggle-pass-btn').textContent = passVisible ? 'Hide Password' : 'Reveal Password';
-  });
+  // Vault buttons — credentials and backups are issued by support until a private backend is wired.
+  function requestVaultCredentials() {
+    const c = CLIENTS[currentClient] || {};
+    openSupportRequest('Hello Webs Customer Service, please send the mailbox credentials for ' + (c.email || c.domain || 'my website') + '.');
+  }
+  if ($('toggle-pass-btn')) $('toggle-pass-btn').addEventListener('click', requestVaultCredentials);
+  if ($('copy-pass-btn')) $('copy-pass-btn').addEventListener('click', requestVaultCredentials);
 
-  $('copy-pass-btn').addEventListener('click', () => {
-    const c = CLIENTS[currentClient];
-    copyText('Email: ' + c.email + ' | Password: ' + c.pass, 'Email login copied ✓');
-  });
-
-  $('download-backup-btn').addEventListener('click', () => {
-    showToast('Backup snapshot prepared ✓');
-  });
+  if ($('download-backup-btn')) {
+    $('download-backup-btn').addEventListener('click', () => {
+      const c = CLIENTS[currentClient] || {};
+      openSupportRequest('Hello Webs Customer Service, please send the latest full site backup for ' + (c.domain || 'my website') + '.');
+    });
+  }
 
   // CEO GO Queue buttons
   let pendingCeo = 2;
@@ -1200,23 +1231,11 @@
     });
   });
 
-  // Disable double-tap, pinch and gesture zoom (native-app feel) without blocking taps or scrolling
-  ['gesturestart', 'gesturechange', 'gestureend'].forEach((evt) => {
-    document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
-  });
-  document.addEventListener('dblclick', (e) => e.preventDefault(), { passive: false });
-  let lastTouchEnd = 0;
-  document.addEventListener('touchend', (e) => {
-    const now = Date.now();
-    if (now - lastTouchEnd <= 300 && e.cancelable) {
-      const t = e.target;
-      const editable = t && t.closest && t.closest('input, textarea, select, [contenteditable="true"]');
-      if (!editable) e.preventDefault();
-    }
-    lastTouchEnd = now;
-  }, { passive: false });
-  document.addEventListener('touchmove', (e) => {
-    if (e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault();
+  // Keep pinch-zoom available for accessibility. Only ignore accidental double-tap zoom on non-editable chrome.
+  document.addEventListener('dblclick', (e) => {
+    const t = e.target;
+    const editable = t && t.closest && t.closest('input, textarea, select, [contenteditable="true"]');
+    if (!editable) e.preventDefault();
   }, { passive: false });
 
   $('home-wa-support').addEventListener('click', (e) => {
@@ -1231,7 +1250,7 @@
   });
   document.querySelectorAll('[data-support-preview]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (LOCKED) return;
+      if (isClientLocked()) return;
       ceoSupportPreviewLocked = btn.dataset.supportPreview === 'off';
       document.querySelectorAll('[data-support-preview]').forEach((b) => b.classList.toggle('active', b === btn));
       renderSupport();
@@ -1242,7 +1261,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=39').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=40').catch(() => {});
     });
   }
 
@@ -2801,11 +2820,7 @@ function avatarSvg(id) {
 
     const locked = Boolean(session.locked);
     document.body.classList.toggle('client-locked', locked);
-    if (locked && targetClient !== 'gb') {
-      document.querySelectorAll('[data-ceo-item="gb"], [data-set-client="gb"]').forEach((el) => { el.style.display = 'none'; });
-    } else {
-      document.querySelectorAll('[data-ceo-item="gb"], [data-set-client="gb"]').forEach((el) => { el.style.display = ''; });
-    }
+    scrubClientFacingDom(session);
 
     switchTab('home');
     applyClient(targetClient);
@@ -3030,7 +3045,22 @@ function avatarSvg(id) {
   function loadTeamRequests(clientId) {
     try {
       const arr = JSON.parse(localStorage.getItem(teamStorageKey(clientId)) || '[]');
-      return Array.isArray(arr) ? arr : [];
+      if (!Array.isArray(arr)) return [];
+      let scrubbed = false;
+      const clean = arr.map((r) => {
+        if (!r || typeof r !== 'object') return r;
+        if (Object.prototype.hasOwnProperty.call(r, 'password')) {
+          scrubbed = true;
+          const copy = Object.assign({}, r);
+          delete copy.password;
+          return copy;
+        }
+        return r;
+      });
+      if (scrubbed) {
+        try { localStorage.setItem(teamStorageKey(clientId), JSON.stringify(clean)); } catch (e) {}
+      }
+      return clean;
     } catch (e) { return []; }
   }
   function saveTeamRequests(clientId, list) {
@@ -3351,17 +3381,14 @@ function avatarSvg(id) {
       const name = ($('team-name').value || '').trim();
       const role = ($('team-role').value || '').trim() || 'Website Manager';
       const username = ($('team-user').value || '').trim();
-      const password = $('team-pass').value || '';
       if (!name) { showTeamError('Enter the employee’s name.'); $('team-name').focus(); return; }
       if (!username) { showTeamError('Enter a requested username.'); $('team-user').focus(); return; }
-      if (password.length < 6) { showTeamError('Password must be at least 6 characters.'); $('team-pass').focus(); return; }
       if (usernameTaken(username)) { showTeamError('That username is already in use. Choose a different one.'); $('team-user').focus(); return; }
       const req = {
         id: 'r' + Date.now().toString(36),
         name: name,
         role: role,
         username: username,
-        password: password,
         allowBilling: teamFullAccess,
         status: 'pending',
         clientId: currentClient,
@@ -3377,7 +3404,6 @@ function avatarSvg(id) {
         employee_name: name,
         role: role,
         requested_username: username,
-        requested_password: password,
         access_level: accessDetail(teamFullAccess),
         requested_at: req.createdAt
       });
@@ -3663,14 +3689,19 @@ function avatarSvg(id) {
       if ($('faceid-prompt')) $('faceid-prompt').hidden = true;
       if ($('legal-modal')) $('legal-modal').hidden = true;
       if ($('recover-modal')) $('recover-modal').hidden = true;
-      if (window.location.search.indexOf('portal=') !== -1 && window.history && window.history.replaceState) {
-        const cleanUrl = window.location.pathname + window.location.hash;
-        window.history.replaceState({}, '', cleanUrl);
+      if (window.location.search && window.history && window.history.replaceState) {
+        const params = new URLSearchParams(window.location.search);
+        if (params.has('portal')) {
+          params.delete('portal');
+          const q = params.toString();
+          window.history.replaceState({}, '', window.location.pathname + (q ? '?' + q : '') + window.location.hash);
+        }
       }
       if ($('signin-pass')) $('signin-pass').value = '';
       showAuthScreen('signin');
       applyRoleChrome();
       showToast('Signed out');
+      window.location.reload();
     });
   }
 
@@ -3679,20 +3710,13 @@ function avatarSvg(id) {
   applyMode(currentMode);
   loadLiveMetrics();
 
-  if (LOCKED) {
-    activeSession = { role: 'client', client: LOCKED.client, locked: true, theme: LOCKED.theme };
-    hideAuthScreen();
-    applyClient(LOCKED.client);
-    applyTheme(LOCKED.theme);
+  const savedSess = loadStoredSession();
+  if (savedSess) {
+    enterPortalForSession(savedSess);
   } else {
-    const savedSess = loadStoredSession();
-    if (savedSess) {
-      enterPortalForSession(savedSess);
-    } else {
-      showAuthScreen('signin');
-      applyClient(currentClient);
-      applyTheme(CLIENT_THEME[currentClient] || 'crimson');
-    }
+    showAuthScreen('signin');
+    applyClient(currentClient);
+    applyTheme(CLIENT_THEME[currentClient] || 'crimson');
   }
   applySupportLinks();
   window.websRerender = function () {

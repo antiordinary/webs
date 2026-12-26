@@ -2,31 +2,47 @@
 <html lang="en" data-theme="crimson" data-mode="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <script>
+    (function () {
+      try {
+        var host = location.hostname;
+        if (location.protocol === 'http:' && host !== 'localhost' && host !== '127.0.0.1' && host !== '[::1]') {
+          location.replace('https://' + location.host + location.pathname + location.search + location.hash);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Webs — Client Portal</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Webs client portal. Your empire. Our wire.">
+  <meta property="og:title" content="Webs — Client Portal">
+  <meta property="og:description" content="Your empire. Our wire.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Webs">
   <meta name="theme-color" content="#F5F5F7" id="meta-theme-color">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Webs">
-  <link rel="manifest" href="./manifest.json?v=39">
-  <link rel="icon" href="./favicon.ico?v=39" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=39">
-  <link rel="icon" type="image/png" sizes="192x192" href="./assets/webs-icon-curved-192.png?v=39">
-  <link rel="icon" type="image/png" sizes="512x512" href="./assets/webs-icon-curved-512.png?v=39">
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=39">
+  <link rel="manifest" href="./manifest.json?v=40">
+  <link rel="icon" href="./favicon.ico?v=40" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=40">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/webs-icon-curved-192.png?v=40">
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/webs-icon-curved-512.png?v=40">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=40">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="./styles.css?v=39">
+  <link rel="stylesheet" href="./styles.css?v=40">
   <script>
     /* Apply saved Light / Dark and language before first paint */
     try {
       document.documentElement.classList.add('js-live-icon');
       var m = localStorage.getItem('webs_mode') === 'dark' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-mode', m);
-      var signedIn = !!(localStorage.getItem('webs_session') || location.search.indexOf('portal=') !== -1);
+      var signedIn = !!localStorage.getItem('webs_session');
       var theme = signedIn ? (m === 'dark' ? '#1C1C1E' : '#F5F5F7') : (m === 'dark' ? '#0E1014' : '#F7F5F0');
       var metaTheme = document.getElementById('meta-theme-color');
       if (metaTheme) metaTheme.setAttribute('content', theme);
@@ -35,7 +51,7 @@
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
       if (signedIn) document.documentElement.classList.add('arrival-boot');
       /* Preload only the splash mark for this mode. Never preload obsidian in Dark. */
-      var splashHref = m === 'dark' ? './assets/webs-mark-ivory-512.webp?v=39' : './assets/webs-mark-obsidian.webp?v=39';
+      var splashHref = m === 'dark' ? './assets/webs-mark-ivory-512.webp?v=40' : './assets/webs-mark-obsidian.webp?v=40';
       var splashPre = document.createElement('link');
       splashPre.rel = 'preload';
       splashPre.as = 'image';
@@ -51,16 +67,16 @@
             img.removeAttribute('src');
             if (source) source.removeAttribute('srcset');
           } else {
-            if (source) source.setAttribute('srcset', './assets/webs-mark-obsidian.webp?v=39');
-            img.src = './assets/webs-mark-obsidian.png?v=39';
+            if (source) source.setAttribute('srcset', './assets/webs-mark-obsidian.webp?v=40');
+            img.src = './assets/webs-mark-obsidian.png?v=40';
           }
         });
         document.querySelectorAll('.webs-live-icon .webs-mark-ivory').forEach(function (img) {
           var pic = img.parentNode;
           var source = pic && pic.querySelector ? pic.querySelector('source') : null;
           if (dark) {
-            if (source) source.setAttribute('srcset', './assets/webs-mark-ivory-512.webp?v=39');
-            img.src = './assets/webs-mark-ivory-512.png?v=39';
+            if (source) source.setAttribute('srcset', './assets/webs-mark-ivory-512.webp?v=40');
+            img.src = './assets/webs-mark-ivory-512.png?v=40';
           } else {
             img.removeAttribute('src');
             if (source) source.removeAttribute('srcset');
@@ -173,7 +189,7 @@
       <header class="auth-brand">
         <div class="auth-globe" aria-hidden="true">
           <div class="webs-live-icon auth-icon">
-            <img src="./assets/webs-logo-curved-256.png?v=39" alt="" width="256" height="256" decoding="sync">
+            <img src="./assets/webs-logo-curved-256.png?v=40" alt="" width="256" height="256" decoding="sync">
             <span class="webs-live-glow"></span>
           </div>
         </div>
@@ -231,7 +247,7 @@
 
           <label class="auth-field">
             <span class="auth-label">Website URL <span class="auth-opt">(optional)</span></span>
-            <input class="auth-input" id="signup-website" type="text" inputmode="url" placeholder="e.g. yourbrand.com (or leave blank if starting from scratch)">
+            <input class="auth-input" id="signup-website" type="text" inputmode="url" placeholder="yourbrand.com or leave blank">
           </label>
 
           <label class="auth-field">
@@ -260,8 +276,8 @@
             <select class="auth-input auth-select num" id="signup-package">
               <option value="Add Up — AED 3,000">Add Up — AED 3,000</option>
               <option value="01 Standard">01 Standard</option>
-              <option value="02 Growth">02 Growth</option>
-              <option value="03 Scale">03 Scale</option>
+              <option value="02 Premium">02 Premium</option>
+              <option value="03 Premium Plus">03 Premium Plus</option>
               <option value="04 Titanium Flagship">04 Titanium Flagship</option>
               <option value="Not sure yet — advise me" selected>Not sure yet — advise me</option>
             </select>
@@ -274,7 +290,7 @@
       </div>
 
       <footer class="auth-footer">
-        <span class="auth-domain">bywebs.co</span>
+        <span class="auth-domain ltr-run">bywebs.co</span>
         <span class="auth-footer-sep" aria-hidden="true">·</span>
         <button class="auth-legal-link" type="button" data-legal="privacy">Privacy</button>
         <span class="auth-footer-sep" aria-hidden="true">·</span>
@@ -287,7 +303,7 @@
   <header class="topnav" id="topnav" aria-label="Webs top navigation">
     <div class="topnav-inner">
       <div class="topnav-brand">
-        <button class="topnav-home" id="topnav-home" type="button" title="Go to Home" aria-label="by Webs" data-no-i18n><picture class="webs-pic chrome-mark chrome-mark-obsidian"><source type="image/webp" srcset="./assets/webs-mark-obsidian.webp?v=39"><img class="topnav-icon topnav-mark" src="./assets/webs-mark-obsidian.png?v=39" alt="" width="34" height="29" decoding="async"></picture><picture class="webs-pic chrome-mark chrome-mark-ivory"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=39"><img class="topnav-icon topnav-mark" src="./assets/webs-mark-ivory.png?v=39" alt="" width="34" height="29" decoding="async"></picture></button>
+        <button class="topnav-home" id="topnav-home" type="button" title="Go to Home" aria-label="by Webs" data-no-i18n><picture class="webs-pic chrome-mark chrome-mark-obsidian"><source type="image/webp" srcset="./assets/webs-mark-obsidian.webp?v=40"><img class="topnav-icon topnav-mark" src="./assets/webs-mark-obsidian.png?v=40" alt="" width="34" height="29" decoding="async"></picture><picture class="webs-pic chrome-mark chrome-mark-ivory"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=40"><img class="topnav-icon topnav-mark" src="./assets/webs-mark-ivory.png?v=40" alt="" width="34" height="29" decoding="async"></picture></button>
       </div>
       <nav class="topnav-tabs" id="topnav-tabs" aria-label="Main navigation"></nav>
       <div class="topnav-controls" id="topnav-controls"></div>
@@ -298,11 +314,11 @@
   <div class="app-shell">
     <header class="topbar" id="topbar">
       <button class="brand-lockup" id="brand-home" type="button" data-no-i18n aria-label="by Webs">
-        <picture class="webs-pic chrome-mark chrome-mark-obsidian"><source type="image/webp" srcset="./assets/webs-mark-obsidian.webp?v=39"><img class="brand-mark" src="./assets/webs-mark-obsidian.png?v=39" alt="" width="34" height="29" decoding="async"></picture><picture class="webs-pic chrome-mark chrome-mark-ivory"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=39"><img class="brand-mark" src="./assets/webs-mark-ivory.png?v=39" alt="" width="34" height="29" decoding="async"></picture>
+        <picture class="webs-pic chrome-mark chrome-mark-obsidian"><source type="image/webp" srcset="./assets/webs-mark-obsidian.webp?v=40"><img class="brand-mark" src="./assets/webs-mark-obsidian.png?v=40" alt="" width="34" height="29" decoding="async"></picture><picture class="webs-pic chrome-mark chrome-mark-ivory"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=40"><img class="brand-mark" src="./assets/webs-mark-ivory.png?v=40" alt="" width="34" height="29" decoding="async"></picture>
       </button>
       <div class="topbar-right">
         <span class="webs-mark" id="webs-mark" hidden>
-          <picture class="webs-pic chrome-mark chrome-mark-obsidian"><source type="image/webp" srcset="./assets/webs-mark-obsidian.webp?v=39"><img class="webs-mark-logo" src="./assets/webs-mark-obsidian.png?v=39" alt="" width="26" height="22" decoding="async"></picture><picture class="webs-pic chrome-mark chrome-mark-ivory"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=39"><img class="webs-mark-logo" src="./assets/webs-mark-ivory.png?v=39" alt="" width="26" height="22" decoding="async"></picture>
+          <picture class="webs-pic chrome-mark chrome-mark-obsidian"><source type="image/webp" srcset="./assets/webs-mark-obsidian.webp?v=40"><img class="webs-mark-logo" src="./assets/webs-mark-obsidian.png?v=40" alt="" width="26" height="22" decoding="async"></picture><picture class="webs-pic chrome-mark chrome-mark-ivory"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=40"><img class="webs-mark-logo" src="./assets/webs-mark-ivory.png?v=40" alt="" width="26" height="22" decoding="async"></picture>
           <span class="serif">Webs</span>
         </span>
         <a id="client-logo-link" class="client-site-pill" href="https://awtarmusic.ae" target="_blank" rel="noopener noreferrer" title="Visit awtarmusic.ae" aria-label="Visit awtarmusic.ae" data-no-i18n>
@@ -418,7 +434,7 @@
 
         <div class="section-row home-updates-head">
           <span class="section-heading">Recent updates</span>
-          <span class="section-label"><span class="live-log-dot" aria-hidden="true"></span>Live log</span>
+          <span class="section-label"><span class="live-log-dot" aria-hidden="true"></span>Last verified · <span class="num">18 Dec</span></span>
         </div>
         <div class="card home-updates" id="home-updates"></div>
 
@@ -676,13 +692,13 @@
       <!-- SCREEN 3: EDITS & APPROVALS -->
       <section class="screen" id="screen-edits">
         <div class="serif page-title">Request an Edit</div>
-        <div class="page-sub" id="edits-domain-sub">blackdiamond.ae</div>
+        <div class="page-sub ltr-run" id="edits-domain-sub">blackdiamond.ae</div>
 
         <!-- Graceful Post-Trial Care Lock (shown only when trial expires or CEO previews Day-7 lock) -->
         <div class="trial-lock-card card highlight" id="edits-trial-lock" hidden>
           <div class="trial-lock-badge"><span class="dot"></span> 7-Day Care Trial Completed</div>
           <div class="serif trial-lock-title">Activate a Monthly Care Plan to continue edits</div>
-          <div class="trial-lock-sub">Your live website, SSL, Vault, and Billing remain <span class="num">100%</span> active and accessible. Choose a monthly care tier to unlock ongoing edits, backups, and direct support.</div>
+          <div class="trial-lock-sub">Your live website, SSL, Vault, and Billing remain 100% active and accessible. Choose a monthly care tier to unlock ongoing edits, backups, and direct support.</div>
           <div class="trial-lock-tiers">
             <button class="trial-tier-pill" type="button" data-open-sheet="standard"><span class="tt-name">01 Standard</span><span class="num tt-price">AED 975/mo</span></button>
             <button class="trial-tier-pill" type="button" data-open-sheet="premium"><span class="tt-name">02 Premium</span><span class="num tt-price">AED 1,750/mo</span></button>
@@ -803,14 +819,11 @@
         <div class="card pay-bank-card">
           <div>
             <div class="section-heading" style="margin-bottom:8px">Bank Transfer Details</div>
-            <div class="kv-row"><span class="kv-key">Bank</span><span class="kv-val">Sharjah Islamic Bank</span></div>
-            <div class="kv-row" id="bank-holder-row"><span class="kv-key">Account Name</span><span class="kv-val">ALI FAHED M B</span></div>
-            <div class="kv-row"><span class="kv-key">Account Number</span><span class="num kv-val">•••••••66001</span></div>
-            <div class="kv-row"><span class="kv-key">IBAN</span><span class="num kv-val" id="iban-value">AE96 •••• •••• •••• 66001</span></div>
-            <div class="kv-row"><span class="kv-key">SWIFT</span><span class="num kv-val">NBSHAEASXXX</span></div>
+            <div class="kv-row" id="bank-holder-row"><span class="kv-key">Account Name</span><span class="kv-val">Webs</span></div>
+            <p class="pkg-line" style="margin-top:8px">Official invoice and bank details are issued by Webs Customer Service for each payment.</p>
           </div>
           <div class="pay-bank-actions">
-            <button class="btn primary full pay-btn-lg" type="button" id="copy-iban-btn">Copy IBAN</button>
+            <button class="btn primary full pay-btn-lg" type="button" id="request-bank-btn">Request Invoice / Bank Details</button>
             <a class="btn accent-outline full pay-btn-lg" id="pay-link-btn" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20please%20send%20me%20the%20online%20payment%20link%20for%20my%20Webs%20invoice." target="_blank" rel="noopener">Request a Payment Link →</a>
           </div>
         </div>
@@ -919,26 +932,25 @@
 
         <div class="card">
           <div class="pkg-kicker">Domain &amp; SSL Certificate</div>
-          <div class="kv-row"><span class="kv-key">Domain</span><span class="kv-val" id="vault-domain">blackdiamond.ae</span></div>
+          <div class="kv-row"><span class="kv-key">Domain</span><span class="kv-val ltr-run" id="vault-domain">blackdiamond.ae</span></div>
           <div class="kv-row"><span class="kv-key">SSL Status</span><span class="kv-val" style="color:var(--ok)" id="vault-ssl-status">—</span></div>
           <div class="kv-row"><span class="kv-key">SSL Valid Until</span><span class="num kv-val" id="vault-ssl-expiry">—</span></div>
         </div>
 
         <div class="card">
           <div class="pkg-kicker">Business Email Credentials</div>
-          <div class="kv-row"><span class="kv-key">Mailbox</span><span class="kv-val" id="vault-email">info@blackdiamond.ae</span></div>
-          <div class="kv-row"><span class="kv-key">Password</span><span class="mono kv-val" id="vault-pass">••••••••••••</span></div>
+          <div class="kv-row"><span class="kv-key">Mailbox</span><span class="kv-val ltr-run" id="vault-email">info@blackdiamond.ae</span></div>
+          <div class="kv-row"><span class="kv-key">Password</span><span class="kv-val" id="vault-pass">Issued via support</span></div>
           <div class="btn-row" style="margin-top:14px">
-            <button class="btn sm" type="button" id="toggle-pass-btn">Reveal Password</button>
-            <button class="btn sm accent-outline" type="button" id="copy-pass-btn">Copy Email Login</button>
+            <button class="btn full" type="button" id="toggle-pass-btn">Request Credentials via Support</button>
           </div>
         </div>
 
         <div class="card">
           <div class="pkg-kicker">Live Server Status</div>
           <div class="kv-row"><span class="kv-key">Live Status</span><span class="kv-val" style="color:var(--ok)" id="vault-live-status">—</span></div>
-          <div class="kv-row"><span class="kv-key">Last Live Check</span><span class="num kv-val" id="vault-live-check">—</span></div>
-          <button class="btn full" type="button" id="download-backup-btn" style="margin-top:14px">Download Full Site Backup</button>
+          <div class="kv-row"><span class="kv-key">Last verified</span><span class="num kv-val" id="vault-live-check">—</span></div>
+          <button class="btn full" type="button" id="download-backup-btn" style="margin-top:14px">Request Latest Backup</button>
         </div>
 
         <!-- Social & Account Logins (optional, saved on this device per client) -->
@@ -1538,10 +1550,10 @@
           <h3>Who we are</h3>
           <p>Webs operates this private client portal at bywebs.co. For privacy questions, write to info@bywebs.co.</p>
           <h3>What this portal stores</h3>
-          <p>On this device, the portal can save your sign-in session, display name, profile photo, trusted recovery email, and employee-account requests you submit. A password you change here is stored on this device so the new password works the next time you sign in.</p>
+          <p>On this device, the portal can save your sign-in session, display name, profile photo, trusted recovery email, and employee-account requests you submit. Employee requests store the name, username, and access level only. A password you change here is stored on this device so the new password works the next time you sign in.</p>
           <p>If you turn on device sign-in, the biometric check stays on your device. Webs does not receive your fingerprint or face data.</p>
           <h3>What we send to customer service</h3>
-          <p>When you create an account, save a recovery email, request an employee login, change a password, or ask for a password reset, the portal sends that request to Webs Customer Service so a person can verify it and reply. We do not sell personal information.</p>
+          <p>When you create an account, save a recovery email, request an employee login, change a password, or ask for a password reset, the portal sends that request to Webs Customer Service so a person can verify it and reply. Employee requests do not include a password. We do not sell personal information.</p>
           <h3>How long it stays</h3>
           <p>Information kept on this device remains until you remove it, sign out of a saved session, or clear this browser’s storage. Requests sent to customer service are kept for as long as we need them to run your account and support your website.</p>
           <h3>Your choices</h3>
@@ -1611,7 +1623,7 @@
   <!-- webs-v20: Acceptance Proof Receipt -->
   <div class="ip-backdrop" id="ip-receipt" hidden role="dialog" aria-modal="true" aria-labelledby="ip-receipt-title">
     <div class="ip-modal ip-receipt-card" id="ip-receipt-card">
-      <div class="ip-receipt-brand"><img src="./assets/webs-logo-curved-256.png?v=39" alt=""><span class="serif">Webs</span></div>
+      <div class="ip-receipt-brand"><img src="./assets/webs-logo-curved-256.png?v=40" alt=""><span class="serif">Webs</span></div>
       <div class="pkg-kicker" style="text-align:center">Acceptance Proof Receipt</div>
       <div class="serif" id="ip-receipt-title" style="font-size:21px;text-align:center;margin-top:4px">Preview &amp; IP Protection Agreement</div>
       <dl class="ip-receipt-rows" id="ip-receipt-rows"></dl>
@@ -1732,7 +1744,7 @@
       </p>
       <div class="kv-row"><span class="kv-key">Customer Service</span><span class="kv-val" data-support-label>Webs Customer Service</span></div>
       <div class="kv-row" id="support-email-row"><span class="kv-key">Email</span><span class="kv-val" data-support-email>info@bywebs.co</span></div>
-      <div class="kv-row"><span class="kv-key">Direct Line</span><span class="num kv-val" data-support-phone>+971 50 885 0506</span></div>
+      <div class="kv-row"><span class="kv-key">Direct Line</span><span class="num kv-val ltr-run" data-support-phone>+971 50 885 0506</span></div>
       <div class="kv-row"><span class="kv-key">Ownership</span><span class="num kv-val">100% Client Owned</span></div>
       <a class="btn primary full pay-btn-lg" style="margin-top:16px" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20speak%20with%20the%20Webs%20team." target="_blank" rel="noopener">Message Webs Team →</a>
     </div>
@@ -1748,7 +1760,7 @@
     } catch (e) {}
     if (window.websMarkLiveIcons) window.websMarkLiveIcons();
   </script>
-  <script src="./i18n.js?v=39"></script>
-  <script src="./app.js?v=39"></script>
+  <script src="./i18n.js?v=40"></script>
+  <script src="./app.js?v=40"></script>
 </body>
 </html>
