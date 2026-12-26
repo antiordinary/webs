@@ -1,28 +1,29 @@
-const CACHE_NAME = 'webs-v41';
+const CACHE_NAME = 'webs-v42';
 const API_ORIGIN = 'https://api.bywebs.co';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=41',
-  './i18n.js?v=41',
-  './app.js?v=41',
-  './manifest.json?v=41',
-  './favicon.ico?v=41',
-  './favicon-32.png?v=41',
-  './apple-touch-icon.png?v=41',
-  './assets/webs-icon-curved-192.png?v=41',
-  './assets/webs-icon-curved-512.png?v=41',
-  './assets/webs-logo-curved-256.png?v=41',
-  './assets/webs-mark-obsidian.png?v=41',
-  './assets/webs-mark-obsidian.webp?v=41',
-  './assets/webs-mark-ivory.png?v=41',
-  './assets/webs-mark-ivory.webp?v=41',
-  './assets/webs-mark-ivory-512.png?v=41',
-  './assets/webs-mark-ivory-512.webp?v=41',
-  './assets/icon-maskable-512.png?v=41',
-  './assets/icon-180.png?v=41',
-  './assets/icon-192.png?v=41',
-  './assets/icon-512.png?v=41',
+  './styles.css?v=42',
+  './i18n.js?v=42',
+  './app.js?v=42',
+  './manifest.json?v=42',
+  './favicon.ico?v=42',
+  './favicon-32.png?v=42',
+  './apple-touch-icon.png?v=42',
+  './assets/webs-icon-curved-192.png?v=42',
+  './assets/webs-icon-curved-512.png?v=42',
+  './assets/webs-logo-curved-256.png?v=42',
+  './assets/webs-logo-curved-256-light.png?v=42',
+  './assets/webs-mark-obsidian.png?v=42',
+  './assets/webs-mark-obsidian.webp?v=42',
+  './assets/webs-mark-ivory.png?v=42',
+  './assets/webs-mark-ivory.webp?v=42',
+  './assets/webs-mark-ivory-512.png?v=42',
+  './assets/webs-mark-ivory-512.webp?v=42',
+  './assets/icon-maskable-512.png?v=42',
+  './assets/icon-180.png?v=42',
+  './assets/icon-192.png?v=42',
+  './assets/icon-512.png?v=42',
   './assets/black-diamond-logo.svg',
   './assets/black-diamond-logo-dark.svg'
 ];
@@ -51,7 +52,7 @@ function isHtmlRequest(request, url) {
 
 function isStaticAsset(url) {
   return /\.(css|js|mjs|png|webp|jpg|jpeg|svg|ico|json|woff2?|webmanifest)$/i.test(url.pathname) ||
-    /[?&]v=41(?:&|$)/.test(url.search);
+    /[?&]v=42(?:&|$)/.test(url.search);
 }
 
 self.addEventListener('fetch', (event) => {

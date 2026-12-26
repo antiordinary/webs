@@ -63,10 +63,10 @@
   }
 
   const THEME_COLORS = {
-    obsidian: '#F6F5F2',
-    navy: '#F6F5F2',
-    ivory: '#F6F5F2',
-    crimson: '#F6F5F2',
+    obsidian: '#F5F5F7',
+    navy: '#F5F5F7',
+    ivory: '#F5F5F7',
+    crimson: '#F5F5F7',
   };
 
   const CLIENT_THEME = { bd: 'obsidian', awtar: 'crimson', ceo: 'ivory' };
@@ -243,7 +243,7 @@
     document.documentElement.setAttribute('data-mode', currentMode);
     const authOn = document.body && document.body.classList.contains('auth-active');
     $('meta-theme-color').setAttribute('content', authOn
-      ? (currentMode === 'dark' ? '#0E1014' : (THEME_COLORS[currentTheme] || '#F7F5F0'))
+      ? (currentMode === 'dark' ? '#0E1014' : (THEME_COLORS[currentTheme] || '#F5F5F7'))
       : (currentMode === 'dark' ? '#1C1C1E' : '#F5F5F7'));
     try { localStorage.setItem('webs_mode', currentMode); } catch (e) {}
     if (window.websPaintSplashMarks) window.websPaintSplashMarks(currentMode);
@@ -1143,7 +1143,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=41').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=42').catch(() => {});
     });
   }
 

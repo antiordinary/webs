@@ -970,7 +970,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 100;
-  --ld-bg: #FAF9F6;
+  --ld-bg: #F5F5F7;
   --ld-stroke: #1C1C1C;
   --ld-text: #141414;
   --ld-dot: #15803D;
@@ -1868,9 +1868,9 @@ body:not([data-screen="home"]) .topbar { min-height: 0; }
   .topnav-client { font-size: 11.5px; }
 }
 
-/* Luxury palettes: warm ivory light, deep obsidian dark */
-html[data-mode="light"] { --bg: #F7F5F0; --card-inner: color-mix(in srgb, #F7F5F0 70%, var(--card)); }
-html[data-mode="light"] body { background: #F7F5F0; }
+/* Luxury palettes: clean off-white light, deep obsidian dark */
+html[data-mode="light"] { --bg: #F5F5F7; --card: #FFFFFF; --card-inner: #F2F2F7; }
+html[data-mode="light"] body { background: #F5F5F7; }
 html[data-mode="dark"] {
   --bg: #0B0C0F;
   --bg-top: #0F1116;
@@ -2681,13 +2681,13 @@ html[data-theme="navy"],
 html[data-theme="ivory"],
 html[data-theme="crimson"],
 html[data-theme="navy-gold"] {
-  --bg: #F6F5F2;
-  --surface: #F6F5F2;
-  --card: #F6F5F2;
-  --card-bg: #F6F5F2;
-  --card-inner: rgba(15, 23, 42, 0.025);
-  --border: rgba(15, 23, 42, 0.09);
-  --border-strong: rgba(15, 23, 42, 0.16);
+  --bg: #F5F5F7;
+  --surface: #F5F5F7;
+  --card: #FFFFFF;
+  --card-bg: #FFFFFF;
+  --card-inner: #F2F2F7;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: #E5E5EA;
   --shadow: none;
 }
 html[data-mode="dark"],
@@ -2748,7 +2748,7 @@ html[data-mode="dark"][data-theme="navy-gold"] {
 
   /* Crisp translucent solid top bar: no backdrop blur repaint on entry/scroll */
   .topnav {
-    background: rgba(246, 245, 242, 0.97);
+    background: rgba(245, 245, 247, 0.97);
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
@@ -3112,7 +3112,7 @@ body.client-locked #ceo-trial-preview {
 .auth-screen {
   min-height: 100dvh;
   width: 100%;
-  background: var(--bg, #F6F5F2);
+  background: var(--bg, #F5F5F7);
   color: var(--text, #141413);
   display: flex;
   flex-direction: column;
@@ -3177,7 +3177,7 @@ body.client-locked #ceo-trial-preview {
 .auth-card {
   width: 100%;
   background: var(--card, #FFFFFF);
-  border: 1px solid var(--border, #E5E2DA);
+  border: 1px solid var(--border, #E5E5EA);
   border-radius: 18px;
   padding: 24px 22px;
   box-sizing: border-box;
@@ -3189,7 +3189,7 @@ body.client-locked #ceo-trial-preview {
   gap: 8px;
   padding: 4px;
   background: var(--card-inner, #F3F2ED);
-  border: 1px solid var(--border, #E5E2DA);
+  border: 1px solid var(--border, #E5E5EA);
   border-radius: 14px;
   margin-bottom: 22px;
 }
@@ -3252,8 +3252,8 @@ body.client-locked #ceo-trial-preview {
   min-height: 46px;
   padding: 0 14px;
   border-radius: 12px;
-  border: 1px solid var(--border-strong, #D6D0C0);
-  background: var(--bg, #F6F5F2);
+  border: 1px solid var(--border-strong, #E5E5EA);
+  background: #FFFFFF;
   color: var(--text);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 14px;
@@ -4844,7 +4844,7 @@ html.js-live-icon .webs-live-icon.is-ready .webs-live-glow {
 }
 
 .loader {
-  --ld-bg: #ede9de;
+  --ld-bg: #F5F5F7;
   --ld-stroke: #1C1C1C;
   --ld-text: #141414;
   --ld-dot: #10B981;
@@ -5003,8 +5003,8 @@ html[data-mode="dark"] .webs-live-icon .webs-mark-ivory { display: block; }
 
 .loader,
 html[data-mode="dark"] .loader {
-  --ld-bg: #ede9de;
-  background: #ede9de;
+  --ld-bg: #F5F5F7;
+  background: #F5F5F7;
   color: #1c1b19;
 }
 html[data-mode="dark"] .loader {
@@ -5056,12 +5056,12 @@ html[data-mode="dark"] .arrival-icon {
 .loader-tagline { display: none !important; }
 
 html.arrival-boot,
-html.arrival-boot body { background: #ede9de; }
+html.arrival-boot body { background: #F5F5F7; }
 html[data-mode="dark"].arrival-boot,
 html[data-mode="dark"].arrival-boot body { background: #0E0F11; }
 .arrival,
 html[data-mode="dark"] .arrival {
-  background: #ede9de;
+  background: #F5F5F7;
   color: #1c1b19;
   justify-content: center;
   padding: max(28px, env(safe-area-inset-top, 0px)) 28px max(28px, env(safe-area-inset-bottom, 0px));
@@ -5360,7 +5360,7 @@ body:not(.auth-active)::after {
 
 /* ===================== webs-v39: Apple / iOS frosted header and tab bar ===================== */
 :root {
-  --ios-bar-light: rgba(255, 255, 255, 0.78);
+  --ios-bar-light: rgba(245, 245, 247, 0.78);
   --ios-bar-dark: rgba(28, 28, 30, 0.78);
   --ios-hairline-light: rgba(60, 60, 67, 0.18);
   --ios-hairline-dark: rgba(84, 84, 88, 0.65);
@@ -5508,7 +5508,7 @@ html[data-mode="dark"] .tab-btn.active svg {
 }
 
 body:not(.auth-active)::after {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(245, 245, 247, 0.92);
 }
 html[data-mode="dark"] body:not(.auth-active)::after {
   background: rgba(28, 28, 30, 0.92);
@@ -5690,4 +5690,103 @@ html[dir="rtl"] .page-sub {
 html[dir="rtl"] .num,
 html[dir="rtl"] .ltr-run {
   white-space: nowrap;
+}
+
+/* ===================== webs-v42: clean off-white light-mode background ===================== */
+html[data-mode="light"],
+html[data-mode="light"][data-theme="obsidian"],
+html[data-mode="light"][data-theme="navy"],
+html[data-mode="light"][data-theme="ivory"],
+html[data-mode="light"][data-theme="crimson"],
+html[data-mode="light"][data-theme="navy-gold"] {
+  --bg: #F5F5F7;
+  --bg-top: #F5F5F7;
+  --surface: #F5F5F7;
+  --card: #FFFFFF;
+  --card-bg: #FFFFFF;
+  --card-inner: #F2F2F7;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: #E5E5EA;
+  --tab-bg: rgba(245, 245, 247, 0.78);
+  --ios-bar-light: rgba(245, 245, 247, 0.78);
+}
+
+html[data-mode="light"],
+html[data-mode="light"] body {
+  background: #F5F5F7;
+  background-color: #F5F5F7;
+}
+
+html[data-mode="light"] .auth-screen,
+html[data-mode="light"] .loader,
+html[data-mode="light"] .arrival,
+html[data-mode="light"].arrival-boot,
+html[data-mode="light"].arrival-boot body {
+  background: #F5F5F7;
+  background-color: #F5F5F7;
+}
+
+html[data-mode="light"] .loader {
+  --ld-bg: #F5F5F7;
+}
+
+html[data-mode="light"] .card,
+html[data-mode="light"] .card.highlight,
+html[data-mode="light"] .action-card,
+html[data-mode="light"] .social-card,
+html[data-mode="light"] .auth-card,
+html[data-mode="light"] .sheet,
+html[data-mode="light"] .ip-modal,
+html[data-mode="light"] .confirm-card {
+  background: #FFFFFF;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+html[data-mode="light"] .auth-card {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.06);
+}
+
+html[data-mode="light"] .auth-input,
+html[data-mode="light"] .textarea,
+html[data-mode="light"] input.auth-input,
+html[data-mode="light"] select.auth-input {
+  background: #FFFFFF;
+  border-color: #E5E5EA;
+}
+
+html[data-mode="light"] .auth-tabs {
+  background: #F2F2F7;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+html[data-mode="light"] .auth-tab.active,
+html[data-mode="light"] .mode-opt.active {
+  background: #FFFFFF;
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+html[data-mode="light"] .auth-globe {
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 20px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.auth-icon .auth-logo-dark,
+.auth-globe .auth-logo-dark { display: none; }
+html[data-mode="dark"] .auth-icon .auth-logo-light,
+html[data-mode="dark"] .auth-globe .auth-logo-light { display: none; }
+html[data-mode="dark"] .auth-icon .auth-logo-dark,
+html[data-mode="dark"] .auth-globe .auth-logo-dark { display: block; }
+
+html[data-mode="light"] #topbar,
+html[data-mode="light"] .tabbar,
+html[data-mode="light"] .topnav {
+  background: var(--ios-bar-light) !important;
+}
+
+html[data-mode="light"] body:not(.auth-active)::after {
+  background: rgba(245, 245, 247, 0.92);
 }
