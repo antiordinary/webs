@@ -1143,7 +1143,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=42').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=43').catch(() => {});
     });
   }
 
@@ -2765,13 +2765,30 @@ function avatarSvg(id) {
     return websApi('/api/portal/agreements', { method: 'POST', body: body, auth: true });
   }
 
-  function setAuthBusy(kind, busy) {
-    const btn = kind === 'signup' ? $('signup-submit') : $('signin-submit');
+  function setAuthBusy(busy) {
+    const btn = $('signin-submit');
     if (!btn) return;
     btn.disabled = !!busy;
-    btn.textContent = busy
-      ? (kind === 'signup' ? tr('Creating account…') : tr('Signing in…'))
-      : (kind === 'signup' ? tr('Create Account') : tr('Sign In'));
+    btn.textContent = busy ? tr('Signing in…') : tr('Sign In');
+  }
+
+  function authCodeErrorMessage(res) {
+    if (res.network) return tr('Could not reach Webs. Check your connection and try again.');
+    const code = res.data && res.data.error;
+    if (code === 'missing_code') return tr('Enter your access code.');
+    if (code === 'invalid_code') return tr('That access code is not correct. Check it and try again.');
+    if (code === 'too_many_attempts') return tr('Too many attempts. Wait a moment and try again.');
+    return tr(apiErrorMessage(res.data, 'That access code is not correct. Check it and try again.'));
+  }
+
+  function changeCodeErrorMessage(res) {
+    if (res.network) return tr('Could not reach Webs. Check your connection and try again.');
+    const code = res.data && res.data.error;
+    if (code === 'wrong_password') return tr('Current access code is not correct.');
+    if (code === 'code_in_use') return tr('That access code is already in use. Choose a different one.');
+    if (code === 'weak_password') return tr('New access code must be at least 4 characters.');
+    if (code === 'missing_fields') return tr('Enter your current access code and a new access code.');
+    return tr(apiErrorMessage(res.data, 'Could not update the access code.'));
   }
 
   async function enterFromToken(toastMsg, opts) {
@@ -2814,7 +2831,6 @@ function avatarSvg(id) {
     document.body.classList.add('auth-active');
     document.body.classList.remove('client-locked');
     applyMode(currentMode);
-    setAuthTab(defaultTab || 'signin');
     window.scrollTo({ top: 0, behavior: 'instant' });
     if (typeof refreshFaceIdUi === 'function') refreshFaceIdUi();
   }
@@ -2973,26 +2989,6 @@ function avatarSvg(id) {
     });
   }
 
-  function setAuthTab(tab) {
-    const isSignup = tab === 'signup';
-    if ($('auth-tab-signin')) {
-      $('auth-tab-signin').classList.toggle('active', !isSignup);
-      $('auth-tab-signin').setAttribute('aria-selected', !isSignup ? 'true' : 'false');
-    }
-    if ($('auth-tab-signup')) {
-      $('auth-tab-signup').classList.toggle('active', isSignup);
-      $('auth-tab-signup').setAttribute('aria-selected', isSignup ? 'true' : 'false');
-    }
-    if ($('auth-form-signin')) $('auth-form-signin').hidden = isSignup;
-    if ($('auth-form-signup')) $('auth-form-signup').hidden = !isSignup;
-    if ($('signin-error')) $('signin-error').hidden = true;
-    if ($('signup-error')) $('signup-error').hidden = true;
-  }
-
-  document.querySelectorAll('[data-auth-tab]').forEach((btn) => {
-    btn.addEventListener('click', () => setAuthTab(btn.dataset.authTab));
-  });
-
   document.querySelectorAll('[data-toggle-pass]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const input = $(btn.dataset.togglePass);
@@ -3003,7 +2999,7 @@ function avatarSvg(id) {
       const closedSvg = btn.querySelector('.eye-closed');
       if (openSvg) openSvg.hidden = show;
       if (closedSvg) closedSvg.hidden = !show;
-      btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      btn.setAttribute('aria-label', show ? 'Hide access code' : 'Show access code');
     });
   });
 
@@ -3315,7 +3311,7 @@ function avatarSvg(id) {
       const match = records.find((r) => r.id === id) || records[0];
       if (!match || !match.account) return;
       if (!apiToken()) {
-        showToast('Sign in with your password first');
+        showToast('Sign in with your access code first');
         return;
       }
       await enterFromToken('Signed in');
@@ -3358,7 +3354,7 @@ function avatarSvg(id) {
     if ($('recover-pane-done')) $('recover-pane-done').hidden = true;
     const err = $('recover-error');
     if (err) { err.hidden = true; err.textContent = ''; }
-    if ($('recover-user') && $('signin-id')) $('recover-user').value = $('signin-id').value || '';
+    if ($('recover-user')) $('recover-user').value = '';
     if ($('recover-email-input')) $('recover-email-input').value = '';
     const submit = $('recover-submit');
     if (submit) submit.disabled = false;
@@ -3476,27 +3472,27 @@ function avatarSvg(id) {
       const current = $('pw-current').value || '';
       const next = $('pw-new').value || '';
       const confirm = $('pw-confirm').value || '';
-      if (!current || !next || !confirm) { showPwError('Enter your current password, a new password, and the confirmation.'); return; }
-      if (next.length < 6) { showPwError('New password must be at least 6 characters.'); return; }
-      if (next !== confirm) { showPwError('New password and confirmation do not match.'); return; }
-      if (next === current) { showPwError('Choose a different password.'); return; }
+      if (!current || !next || !confirm) { showPwError(tr('Enter your current access code, a new access code, and the confirmation.')); return; }
+      if (next.length < 4) { showPwError(tr('New access code must be at least 4 characters.')); return; }
+      if (next !== confirm) { showPwError(tr('New access code and confirmation do not match.')); return; }
+      if (next === current) { showPwError(tr('Choose a different access code.')); return; }
       const saveBtn = $('pw-save');
       if (saveBtn) saveBtn.disabled = true;
-      const res = await websApi('/api/auth/change-password', {
+      const res = await websApi('/api/auth/change-code', {
         method: 'POST',
         auth: true,
-        body: { currentPassword: current, newPassword: next }
+        body: { currentCode: current, newCode: next }
       });
       if (saveBtn) saveBtn.disabled = false;
       if (!res.ok) {
-        showPwError(apiErrorMessage(res.data, res.network ? 'Could not reach Webs. Check your connection and try again.' : (res.status === 401 || res.status === 403 ? 'Current password is not correct.' : 'Could not update the password.')));
+        showPwError(changeCodeErrorMessage(res));
         return;
       }
       showPwError('');
       $('password-form').hidden = true;
       $('password-toggle').setAttribute('aria-expanded', 'false');
       ['pw-current', 'pw-new', 'pw-confirm'].forEach((fid) => { $(fid).value = ''; });
-      showToast('Password updated');
+      showToast('Access code updated');
     });
   }
   if ($('faceid-enable')) $('faceid-enable').addEventListener('click', () => { enableFaceId(); });
@@ -3509,7 +3505,6 @@ function avatarSvg(id) {
     });
   }
   if ($('faceid-signin')) $('faceid-signin').addEventListener('click', () => { signInWithFaceId(); });
-  if ($('forgot-pass')) $('forgot-pass').addEventListener('click', openRecovery);
   if ($('recover-close')) $('recover-close').addEventListener('click', closeRecovery);
   if ($('recover-back')) $('recover-back').addEventListener('click', closeRecovery);
   if ($('recover-modal')) {
@@ -3557,104 +3552,32 @@ function avatarSvg(id) {
     $('auth-form-signin').addEventListener('submit', async (e) => {
       e.preventDefault();
       const err = $('signin-error');
-      const id = ($('signin-id').value || '').trim();
-      const pass = $('signin-pass').value || '';
+      const code = (($('signin-code') && $('signin-code').value) || '').trim();
 
-      if (!id || !pass) {
-        err.textContent = tr('Please enter your email or username and password.');
+      if (!code) {
+        err.textContent = tr('Enter your access code.');
         err.hidden = false;
         return;
       }
 
       err.hidden = true;
-      setAuthBusy('signin', true);
-      const res = await websApi('/api/auth/login', {
+      setAuthBusy(true);
+      const res = await websApi('/api/auth/code', {
         method: 'POST',
         auth: false,
-        body: { username: id, password: pass }
+        body: { code: code }
       });
       if (!res.ok || !res.data || !res.data.token) {
-        setAuthBusy('signin', false);
-        err.textContent = res.network
-          ? tr('Could not reach Webs. Check your connection and try again.')
-          : tr(apiErrorMessage(res.data, 'Invalid email/username or password. Please check your credentials and try again.'));
+        setAuthBusy(false);
+        err.textContent = authCodeErrorMessage(res);
         err.hidden = false;
         return;
       }
       setApiToken(res.data.token);
       const entered = await enterFromToken('Signed in', { offerFaceId: true });
-      setAuthBusy('signin', false);
+      setAuthBusy(false);
       if (!entered) {
         err.textContent = tr('Could not open the portal. Please sign in again.');
-        err.hidden = false;
-      }
-    });
-  }
-
-  if ($('auth-form-signup')) {
-    $('auth-form-signup').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const err = $('signup-error');
-      const fullName = ($('signup-name').value || '').trim();
-      const businessName = ($('signup-business').value || '').trim();
-      const website = ($('signup-website').value || '').trim();
-      const email = ($('signup-email').value || '').trim().toLowerCase();
-      const whatsapp = ($('signup-whatsapp').value || '').trim();
-      const password = $('signup-pass').value || '';
-      const packageInterest = ($('signup-package').value || 'Not sure yet — advise me').trim();
-      const packageMap = {
-        'Add Up — AED 3,000': 'addup',
-        '01 Standard': 'standard',
-        '02 Premium': 'premium',
-        '03 Premium Plus': 'premiumplus',
-        '04 Titanium Flagship': 'titanium',
-        'Not sure yet — advise me': 'unsure'
-      };
-
-      if (!fullName || !businessName || !email || !whatsapp || !password) {
-        err.textContent = tr('Please complete all required fields.');
-        err.hidden = false;
-        return;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        err.textContent = tr('Please enter a valid email address.');
-        err.hidden = false;
-        return;
-      }
-      if (password.length < 6) {
-        err.textContent = tr('Password must be at least 6 characters.');
-        err.hidden = false;
-        return;
-      }
-
-      err.hidden = true;
-      setAuthBusy('signup', true);
-      const res = await websApi('/api/auth/signup', {
-        method: 'POST',
-        auth: false,
-        body: {
-          email: email,
-          password: password,
-          businessName: businessName,
-          websiteUrl: website,
-          phone: whatsapp,
-          packageId: packageMap[packageInterest] || packageInterest,
-          fullName: fullName
-        }
-      });
-      if (!res.ok || !res.data || !res.data.token) {
-        setAuthBusy('signup', false);
-        err.textContent = res.network
-          ? tr('Could not reach Webs. Check your connection and try again.')
-          : tr(apiErrorMessage(res.data, 'Could not create this account. Please try again.'));
-        err.hidden = false;
-        return;
-      }
-      setApiToken(res.data.token);
-      const entered = await enterFromToken('Account created — welcome to Webs', { offerFaceId: true });
-      setAuthBusy('signup', false);
-      if (!entered) {
-        err.textContent = tr('Account created, but the portal could not be opened. Please sign in.');
         err.hidden = false;
       }
     });
@@ -3678,7 +3601,7 @@ function avatarSvg(id) {
           window.history.replaceState({}, '', window.location.pathname + (q ? '?' + q : '') + window.location.hash);
         }
       }
-      if ($('signin-pass')) $('signin-pass').value = '';
+      if ($('signin-code')) $('signin-code').value = '';
       showAuthScreen('signin');
       applyRoleChrome();
       showToast('Signed out');
