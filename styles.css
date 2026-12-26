@@ -5692,7 +5692,7 @@ html[dir="rtl"] .ltr-run {
   white-space: nowrap;
 }
 
-/* ===================== webs-v42: clean off-white light-mode background ===================== */
+/* ===================== webs-v43: clean off-white light-mode background ===================== */
 html[data-mode="light"],
 html[data-mode="light"][data-theme="obsidian"],
 html[data-mode="light"][data-theme="navy"],
@@ -5789,4 +5789,44 @@ html[data-mode="light"] .topnav {
 
 html[data-mode="light"] body:not(.auth-active)::after {
   background: rgba(245, 245, 247, 0.92);
+}
+
+/* ===================== webs-v43: access-code login ===================== */
+.auth-card {
+  padding: 26px 22px 22px;
+}
+.auth-input:focus {
+  border-color: #141413;
+  box-shadow: 0 0 0 4px rgba(20, 20, 19, 0.08);
+}
+html[data-mode="dark"] .auth-input:focus {
+  border-color: rgba(255, 255, 255, 0.42);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.08);
+}
+a.auth-forgot {
+  display: block;
+  text-align: center;
+  color: var(--text-2);
+  text-decoration: none;
+}
+a.auth-forgot:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.auth-submit:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+html[dir="rtl"] .auth-pass-wrap .auth-input {
+  padding-right: 14px;
+  padding-left: 46px;
+}
+html[dir="rtl"] .auth-eye {
+  right: auto;
+  left: 4px;
+}
+html[dir="rtl"] .auth-label {
+  letter-spacing: 0;
+  text-transform: none;
 }

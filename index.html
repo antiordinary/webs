@@ -24,18 +24,18 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Webs">
-  <link rel="manifest" href="./manifest.json?v=42">
-  <link rel="icon" href="./favicon.ico?v=42" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=42">
-  <link rel="icon" type="image/png" sizes="192x192" href="./assets/webs-icon-curved-192.png?v=42">
-  <link rel="icon" type="image/png" sizes="512x512" href="./assets/webs-icon-curved-512.png?v=42">
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=42">
+  <link rel="manifest" href="./manifest.json?v=43">
+  <link rel="icon" href="./favicon.ico?v=43" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=43">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/webs-icon-curved-192.png?v=43">
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/webs-icon-curved-512.png?v=43">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=43">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="./styles.css?v=42">
+  <link rel="stylesheet" href="./styles.css?v=43">
   <script>
     /* Apply saved Light / Dark and language before first paint */
     try {
@@ -51,7 +51,7 @@
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
       if (signedIn) document.documentElement.classList.add('arrival-boot');
       /* Preload only the splash mark for this mode. Never preload obsidian in Dark. */
-      var splashHref = m === 'dark' ? './assets/webs-mark-ivory-512.webp?v=42' : './assets/webs-mark-obsidian.webp?v=42';
+      var splashHref = m === 'dark' ? './assets/webs-mark-ivory-512.webp?v=43' : './assets/webs-mark-obsidian.webp?v=43';
       var splashPre = document.createElement('link');
       splashPre.rel = 'preload';
       splashPre.as = 'image';
@@ -67,16 +67,16 @@
             img.removeAttribute('src');
             if (source) source.removeAttribute('srcset');
           } else {
-            if (source) source.setAttribute('srcset', './assets/webs-mark-obsidian.webp?v=42');
-            img.src = './assets/webs-mark-obsidian.png?v=42';
+            if (source) source.setAttribute('srcset', './assets/webs-mark-obsidian.webp?v=43');
+            img.src = './assets/webs-mark-obsidian.png?v=43';
           }
         });
         document.querySelectorAll('.webs-live-icon .webs-mark-ivory').forEach(function (img) {
           var pic = img.parentNode;
           var source = pic && pic.querySelector ? pic.querySelector('source') : null;
           if (dark) {
-            if (source) source.setAttribute('srcset', './assets/webs-mark-ivory-512.webp?v=42');
-            img.src = './assets/webs-mark-ivory-512.png?v=42';
+            if (source) source.setAttribute('srcset', './assets/webs-mark-ivory-512.webp?v=43');
+            img.src = './assets/webs-mark-ivory-512.png?v=43';
           } else {
             img.removeAttribute('src');
             if (source) source.removeAttribute('srcset');
@@ -172,8 +172,8 @@
   </div>
 
 
-  <!-- webs-v26: Luxury Sign In & Create Account Screen -->
-  <section class="auth-screen" id="auth-screen" aria-label="Sign In or Create Account" hidden>
+  <!-- webs-v43: Access-code login only -->
+  <section class="auth-screen" id="auth-screen" aria-label="Sign In" hidden>
     <div class="auth-topbar">
       <div class="lang-toggle lang-toggle-quiet" role="group" aria-label="Language" data-no-i18n>
         <button class="lang-opt" type="button" data-set-lang="en" aria-pressed="true">EN</button>
@@ -189,8 +189,8 @@
       <header class="auth-brand">
         <div class="auth-globe" aria-hidden="true">
           <div class="webs-live-icon auth-icon">
-            <img class="auth-logo-light" src="./assets/webs-logo-curved-256-light.png?v=42" alt="" width="256" height="256" decoding="sync">
-            <img class="auth-logo-dark" src="./assets/webs-logo-curved-256.png?v=42" alt="" width="256" height="256" decoding="sync">
+            <img class="auth-logo-light" src="./assets/webs-logo-curved-256-light.png?v=43" alt="" width="256" height="256" decoding="sync">
+            <img class="auth-logo-dark" src="./assets/webs-logo-curved-256.png?v=43" alt="" width="256" height="256" decoding="sync">
             <span class="webs-live-glow"></span>
           </div>
         </div>
@@ -199,24 +199,13 @@
       </header>
 
       <div class="auth-card">
-        <div class="auth-tabs" role="tablist" aria-label="Account access">
-          <button class="auth-tab active" type="button" role="tab" aria-selected="true" id="auth-tab-signin" data-auth-tab="signin">Sign In</button>
-          <button class="auth-tab" type="button" role="tab" aria-selected="false" id="auth-tab-signup" data-auth-tab="signup">Create Account</button>
-        </div>
-
-        <!-- Tab 1: Sign In -->
         <form class="auth-form" id="auth-form-signin" method="post" action="#" autocomplete="on" novalidate>
           <button class="btn full" type="button" id="faceid-signin" hidden>Sign in with Face ID</button>
           <label class="auth-field">
-            <span class="auth-label">Email or Username</span>
-            <input class="auth-input" id="signin-id" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="name@company.com" required>
-          </label>
-
-          <label class="auth-field">
-            <span class="auth-label">Password</span>
+            <span class="auth-label">Access Code</span>
             <div class="auth-pass-wrap">
-              <input class="auth-input" id="signin-pass" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
-              <button class="auth-eye" type="button" data-toggle-pass="signin-pass" aria-label="Show password">
+              <input class="auth-input" id="signin-code" name="code" type="password" autocomplete="one-time-code" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Enter your access code" required>
+              <button class="auth-eye" type="button" data-toggle-pass="signin-code" aria-label="Show access code">
                 <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
                 <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.4 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94"/><path d="M9.9 5.24A10.9 10.9 0 0 1 12 5c6.4 0 10 7 10 7a21.8 21.8 0 0 1-3.16 4.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
               </button>
@@ -231,62 +220,7 @@
           <div class="auth-error" id="signin-error" role="alert" hidden></div>
 
           <button class="btn primary full auth-submit" type="submit" id="signin-submit">Sign In</button>
-          <button class="auth-forgot" type="button" id="forgot-pass">Forgot password?</button>
-        </form>
-
-        <!-- Tab 2: Create Account -->
-        <form class="auth-form" id="auth-form-signup" novalidate hidden>
-          <label class="auth-field">
-            <span class="auth-label">Full Name</span>
-            <input class="auth-input" id="signup-name" type="text" autocomplete="name" placeholder="Your full name" required>
-          </label>
-
-          <label class="auth-field">
-            <span class="auth-label">Business Name</span>
-            <input class="auth-input" id="signup-business" type="text" autocomplete="organization" placeholder="Your company or brand" required>
-          </label>
-
-          <label class="auth-field">
-            <span class="auth-label">Website URL <span class="auth-opt">(optional)</span></span>
-            <input class="auth-input" id="signup-website" type="text" inputmode="url" placeholder="yourbrand.com or leave blank">
-          </label>
-
-          <label class="auth-field">
-            <span class="auth-label">Email</span>
-            <input class="auth-input" id="signup-email" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="name@company.com" required>
-          </label>
-
-          <label class="auth-field">
-            <span class="auth-label">WhatsApp Number</span>
-            <input class="auth-input num" id="signup-whatsapp" type="tel" autocomplete="tel" placeholder="Include country code" required>
-          </label>
-
-          <label class="auth-field">
-            <span class="auth-label">Password</span>
-            <div class="auth-pass-wrap">
-              <input class="auth-input" id="signup-pass" type="password" autocomplete="new-password" minlength="6" placeholder="Minimum 6 characters" required>
-              <button class="auth-eye" type="button" data-toggle-pass="signup-pass" aria-label="Show password">
-                <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-                <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.4 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94"/><path d="M9.9 5.24A10.9 10.9 0 0 1 12 5c6.4 0 10 7 10 7a21.8 21.8 0 0 1-3.16 4.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
-              </button>
-            </div>
-          </label>
-
-          <label class="auth-field">
-            <span class="auth-label">Package Interest</span>
-            <select class="auth-input auth-select num" id="signup-package">
-              <option value="Add Up — AED 3,000">Add Up — AED 3,000</option>
-              <option value="01 Standard">01 Standard</option>
-              <option value="02 Premium">02 Premium</option>
-              <option value="03 Premium Plus">03 Premium Plus</option>
-              <option value="04 Titanium Flagship">04 Titanium Flagship</option>
-              <option value="Not sure yet — advise me" selected>Not sure yet — advise me</option>
-            </select>
-          </label>
-
-          <div class="auth-error" id="signup-error" role="alert" hidden></div>
-
-          <button class="btn primary full auth-submit" type="submit" id="signup-submit">Create Account</button>
+          <a class="auth-forgot" id="need-access-code" href="https://wa.me/971508850506?text=Hi%20Webs%2C%20I%20need%20help%20with%20my%20access%20code" target="_blank" rel="noopener">Need an access code? Contact Webs</a>
         </form>
       </div>
 
@@ -304,7 +238,7 @@
   <header class="topnav" id="topnav" aria-label="Webs top navigation">
     <div class="topnav-inner">
       <div class="topnav-brand">
-        <button class="topnav-home" id="topnav-home" type="button" title="Go to Home" aria-label="by Webs" data-no-i18n><picture class="webs-pic chrome-mark chrome-mark-obsidian"><source type="image/webp" srcset="./assets/webs-mark-obsidian.webp?v=42"><img class="topnav-icon topnav-mark" src="./assets/webs-mark-obsidian.png?v=42" alt="" width="34" height="29" decoding="async"></picture><picture class="webs-pic chrome-mark chrome-mark-ivory"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=42"><img class="topnav-icon topnav-mark" src="./assets/webs-mark-ivory.png?v=42" alt="" width="34" height="29" decoding="async"></picture></button>
+        <button class="topnav-home" id="topnav-home" type="button" title="Go to Home" aria-label="by Webs" data-no-i18n><picture class="webs-pic chrome-mark chrome-mark-obsidian"><source type="image/webp" srcset="./assets/webs-mark-obsidian.webp?v=43"><img class="topnav-icon topnav-mark" src="./assets/webs-mark-obsidian.png?v=43" alt="" width="34" height="29" decoding="async"></picture><picture class="webs-pic chrome-mark chrome-mark-ivory"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=43"><img class="topnav-icon topnav-mark" src="./assets/webs-mark-ivory.png?v=43" alt="" width="34" height="29" decoding="async"></picture></button>
       </div>
       <nav class="topnav-tabs" id="topnav-tabs" aria-label="Main navigation"></nav>
       <div class="topnav-controls" id="topnav-controls"></div>
@@ -315,11 +249,11 @@
   <div class="app-shell">
     <header class="topbar" id="topbar">
       <button class="brand-lockup" id="brand-home" type="button" data-no-i18n aria-label="by Webs">
-        <picture class="webs-pic chrome-mark chrome-mark-obsidian"><source type="image/webp" srcset="./assets/webs-mark-obsidian.webp?v=42"><img class="brand-mark" src="./assets/webs-mark-obsidian.png?v=42" alt="" width="34" height="29" decoding="async"></picture><picture class="webs-pic chrome-mark chrome-mark-ivory"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=42"><img class="brand-mark" src="./assets/webs-mark-ivory.png?v=42" alt="" width="34" height="29" decoding="async"></picture>
+        <picture class="webs-pic chrome-mark chrome-mark-obsidian"><source type="image/webp" srcset="./assets/webs-mark-obsidian.webp?v=43"><img class="brand-mark" src="./assets/webs-mark-obsidian.png?v=43" alt="" width="34" height="29" decoding="async"></picture><picture class="webs-pic chrome-mark chrome-mark-ivory"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=43"><img class="brand-mark" src="./assets/webs-mark-ivory.png?v=43" alt="" width="34" height="29" decoding="async"></picture>
       </button>
       <div class="topbar-right">
         <span class="webs-mark" id="webs-mark" hidden>
-          <picture class="webs-pic chrome-mark chrome-mark-obsidian"><source type="image/webp" srcset="./assets/webs-mark-obsidian.webp?v=42"><img class="webs-mark-logo" src="./assets/webs-mark-obsidian.png?v=42" alt="" width="26" height="22" decoding="async"></picture><picture class="webs-pic chrome-mark chrome-mark-ivory"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=42"><img class="webs-mark-logo" src="./assets/webs-mark-ivory.png?v=42" alt="" width="26" height="22" decoding="async"></picture>
+          <picture class="webs-pic chrome-mark chrome-mark-obsidian"><source type="image/webp" srcset="./assets/webs-mark-obsidian.webp?v=43"><img class="webs-mark-logo" src="./assets/webs-mark-obsidian.png?v=43" alt="" width="26" height="22" decoding="async"></picture><picture class="webs-pic chrome-mark chrome-mark-ivory"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=43"><img class="webs-mark-logo" src="./assets/webs-mark-ivory.png?v=43" alt="" width="26" height="22" decoding="async"></picture>
           <span class="serif">Webs</span>
         </span>
         <a id="client-logo-link" class="client-site-pill" href="https://awtarmusic.ae" target="_blank" rel="noopener noreferrer" title="Visit awtarmusic.ae" aria-label="Visit awtarmusic.ae" data-no-i18n>
@@ -1433,22 +1367,22 @@
           <button class="btn primary full" type="submit" id="recovery-save">Save Recovery Email</button>
           <div class="security-saved" id="recovery-saved" hidden></div>
         </form>
-        <button class="btn full" type="button" id="password-toggle" aria-expanded="false" aria-controls="password-form">Change Password</button>
+        <button class="btn full" type="button" id="password-toggle" aria-expanded="false" aria-controls="password-form">Change Access Code</button>
         <form class="security-form" id="password-form" method="post" action="#" autocomplete="on" hidden>
           <label class="acct-field">
-            <span class="acct-label">Current Password</span>
-            <input class="acct-input" id="pw-current" name="current-password" type="password" autocomplete="current-password">
+            <span class="acct-label">Current access code</span>
+            <input class="acct-input" id="pw-current" name="current-code" type="password" autocomplete="one-time-code" autocapitalize="off" spellcheck="false">
           </label>
           <label class="acct-field">
-            <span class="acct-label">New Password</span>
-            <input class="acct-input" id="pw-new" name="new-password" type="password" autocomplete="new-password" minlength="6">
+            <span class="acct-label">New access code</span>
+            <input class="acct-input" id="pw-new" name="new-code" type="password" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" minlength="4">
           </label>
           <label class="acct-field">
-            <span class="acct-label">Confirm New Password</span>
-            <input class="acct-input" id="pw-confirm" name="confirm-password" type="password" autocomplete="new-password" minlength="6">
+            <span class="acct-label">Confirm new access code</span>
+            <input class="acct-input" id="pw-confirm" name="confirm-code" type="password" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" minlength="4">
           </label>
           <p class="team-form-error" id="pw-error" hidden></p>
-          <button class="btn primary full" type="submit" id="pw-save">Update Password</button>
+          <button class="btn primary full" type="submit" id="pw-save">Update Access Code</button>
         </form>
         <button class="btn full" type="button" id="faceid-enable" hidden>Enable Face ID Sign-In</button>
         <div class="security-saved" id="faceid-status" hidden>Face ID Sign-In is on</div>
@@ -1534,20 +1468,20 @@
           <h3>Who we are</h3>
           <p>Webs operates this private client portal at bywebs.co. For privacy questions, write to info@bywebs.co.</p>
           <h3>What this portal stores</h3>
-          <p>On this device, the portal can save your signed-in API session token, display name, profile photo, trusted recovery email, and employee-account requests you submit. Employee requests store the name, username, and access level only. Passwords are verified by the Webs API and are never stored in this repository or in local account lists.</p>
+          <p>On this device, the portal can save your signed-in API session token, display name, profile photo, trusted recovery email, and employee-account requests you submit. Employee requests store the name, username, and access level only. Access codes are verified by the Webs API and are never stored in this repository or in local account lists.</p>
           <p>If you turn on device sign-in, the biometric check stays on your device. Webs does not receive your fingerprint or face data.</p>
           <h3>What we send to customer service</h3>
-          <p>Sign-in, account creation, password changes, edit requests, and agreement acceptance are sent to the Webs API. Recovery emails, employee login requests, and password-reset requests still go to Webs Customer Service so a person can verify them. Employee requests do not include a password. We do not sell personal information.</p>
+          <p>Sign-in, access-code changes, edit requests, and agreement acceptance are sent to the Webs API. Recovery emails, employee login requests, and access-code help still go to Webs Customer Service so a person can verify them. Employee requests do not include an access code. We do not sell personal information.</p>
           <h3>How long it stays</h3>
           <p>Information kept on this device remains until you remove it, sign out of a saved session, or clear this browser’s storage. Requests sent to customer service are kept for as long as we need them to run your account and support your website.</p>
           <h3>Your choices</h3>
-          <p>You can sign out at any time, and you can update your recovery email and password from Account. To review or delete information we hold for your business, email info@bywebs.co.</p>
+          <p>You can sign out at any time, and you can update your recovery email and access code from Account. To review or delete information we hold for your business, email info@bywebs.co.</p>
         </article>
         <article class="legal-body" id="legal-terms" hidden>
           <h3>The service</h3>
           <p>These terms cover use of the Webs client portal at bywebs.co. Webs provides website care through the portal — edits, files, billing, and packages — according to the plan shown on the account. The business named on the account owns its website content. Webs operates the portal and the managed service described in that plan.</p>
           <h3>Accounts</h3>
-          <p>Sign-in details are for the people the account owner authorizes. An employee login is not active when it is requested. Webs Customer Service confirms the request with the account owner before that login is turned on. You are responsible for keeping passwords private and for removing access you no longer want.</p>
+          <p>Sign-in details are for the people the account owner authorizes. An employee login is not active when it is requested. Webs Customer Service confirms the request with the account owner before that login is turned on. You are responsible for keeping access codes private and for removing access you no longer want.</p>
           <h3>Acceptable use</h3>
           <p>Do not share access with anyone who is not authorized, try to open another client’s portal, or misuse the service. We may suspend access that puts a website or another account at risk.</p>
           <h3>Plans and payment</h3>
@@ -1562,7 +1496,7 @@
     </div>
   </div>
 
-  <!-- webs-v29: quiet Face ID offer after a password sign-in, only when the device can do it -->
+  <!-- webs-v29: quiet Face ID offer after an access-code sign-in, only when the device can do it -->
   <div class="faceid-prompt" id="faceid-prompt" hidden>
     <div class="faceid-prompt-card" role="dialog" aria-labelledby="faceid-prompt-title">
       <div class="serif" id="faceid-prompt-title" style="font-size:22px">Sign in faster next time</div>
@@ -1607,7 +1541,7 @@
   <!-- webs-v20: Acceptance Proof Receipt -->
   <div class="ip-backdrop" id="ip-receipt" hidden role="dialog" aria-modal="true" aria-labelledby="ip-receipt-title">
     <div class="ip-modal ip-receipt-card" id="ip-receipt-card">
-      <div class="ip-receipt-brand"><img src="./assets/webs-logo-curved-256.png?v=42" alt=""><span class="serif">Webs</span></div>
+      <div class="ip-receipt-brand"><img src="./assets/webs-logo-curved-256.png?v=43" alt=""><span class="serif">Webs</span></div>
       <div class="pkg-kicker" style="text-align:center">Acceptance Proof Receipt</div>
       <div class="serif" id="ip-receipt-title" style="font-size:21px;text-align:center;margin-top:4px">Preview &amp; IP Protection Agreement</div>
       <dl class="ip-receipt-rows" id="ip-receipt-rows"></dl>
@@ -1744,7 +1678,7 @@
     } catch (e) {}
     if (window.websMarkLiveIcons) window.websMarkLiveIcons();
   </script>
-  <script src="./i18n.js?v=42"></script>
-  <script src="./app.js?v=42"></script>
+  <script src="./i18n.js?v=43"></script>
+  <script src="./app.js?v=43"></script>
 </body>
 </html>
