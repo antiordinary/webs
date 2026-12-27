@@ -5830,3 +5830,281 @@ html[dir="rtl"] .auth-label {
   letter-spacing: 0;
   text-transform: none;
 }
+
+/* ===================== webs-v44: logo-only login, iOS type, trademark ===================== */
+.auth-screen,
+.auth-screen button,
+.auth-screen a,
+.auth-screen input,
+.auth-screen label,
+.auth-screen .auth-tagline,
+.auth-screen .auth-label,
+.auth-screen .auth-check,
+.auth-screen .auth-forgot,
+.auth-screen .auth-footer,
+.auth-screen .auth-domain,
+.auth-screen .auth-legal-link,
+.auth-screen .auth-trademark,
+.auth-screen .lang-opt,
+.auth-screen .mode-opt {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
+}
+
+html[dir="rtl"] .auth-screen,
+html[dir="rtl"] .auth-screen button,
+html[dir="rtl"] .auth-screen a,
+html[dir="rtl"] .auth-screen input,
+html[dir="rtl"] .auth-screen label,
+html[dir="rtl"] .auth-screen .auth-tagline,
+html[dir="rtl"] .auth-screen .auth-label,
+html[dir="rtl"] .auth-screen .auth-check,
+html[dir="rtl"] .auth-screen .auth-forgot,
+html[dir="rtl"] .auth-screen .auth-footer,
+html[dir="rtl"] .auth-screen .auth-domain,
+html[dir="rtl"] .auth-screen .auth-legal-link,
+html[dir="rtl"] .auth-screen .auth-trademark,
+html[dir="rtl"] .auth-screen .lang-opt,
+html[dir="rtl"] .auth-screen .mode-opt {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
+}
+
+.auth-screen {
+  font-size: 17px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  padding: calc(env(safe-area-inset-top, 0px) + 72px) 22px calc(env(safe-area-inset-bottom, 0px) + 28px);
+}
+
+.auth-wrap {
+  max-width: 390px;
+}
+
+.auth-brand {
+  margin-bottom: 28px;
+}
+
+.auth-globe,
+html[data-mode="light"] .auth-globe {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 14px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.auth-globe .auth-icon.webs-live-icon,
+.auth-globe .webs-live-icon.auth-icon,
+.auth-icon {
+  width: 84px;
+  height: 84px;
+  position: relative;
+}
+
+.auth-globe .auth-icon img,
+.auth-icon img {
+  width: 84px;
+  height: 84px;
+  border-radius: 19px;
+}
+
+.auth-tagline {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: var(--text-3);
+  margin: 0;
+}
+
+html[dir="rtl"] .auth-tagline {
+  letter-spacing: 0;
+}
+
+.auth-card {
+  border-radius: 16px;
+  padding: 22px 18px 20px;
+}
+
+html[data-mode="light"] .auth-card {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 28px rgba(0, 0, 0, 0.05);
+}
+
+.auth-form {
+  gap: 16px;
+}
+
+.auth-field {
+  gap: 7px;
+}
+
+.auth-label {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--text-2);
+}
+
+.auth-input,
+.auth-screen input.auth-input {
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
+  font-size: 17px !important;
+  letter-spacing: -0.01em;
+}
+
+.auth-pass-wrap .auth-input {
+  padding-right: 48px;
+}
+
+html[dir="rtl"] .auth-pass-wrap .auth-input {
+  padding-right: 16px;
+  padding-left: 48px;
+}
+
+.auth-check {
+  gap: 10px;
+  font-size: 15px;
+  color: var(--text-2);
+  margin-top: 0;
+}
+
+.auth-check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+}
+
+.auth-error {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.auth-submit,
+.auth-signout-btn {
+  min-height: 50px !important;
+  height: 50px !important;
+  border-radius: 12px !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+}
+
+.auth-forgot,
+a.auth-forgot {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.auth-footer {
+  margin-top: 28px;
+  gap: 8px;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
+
+.auth-domain {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: lowercase;
+}
+
+.auth-footer-sep {
+  font-size: 13px;
+}
+
+.auth-legal-link {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.auth-trademark {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+  opacity: 0.78;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.auth-screen .lang-opt,
+.auth-screen .mode-opt {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.auth-logo-pulse {
+  position: absolute;
+  left: 74.25%;
+  top: 30.55%;
+  width: 20.4%;
+  height: 20.4%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.auth-logo-pulse::before,
+.auth-logo-pulse::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.auth-logo-pulse::before {
+  inset: 0;
+  background: #FFFFFF;
+  opacity: 0;
+  animation: auth-dot-cover 3.4s ease-in-out infinite;
+}
+
+html[data-mode="dark"] .auth-logo-pulse::before {
+  background: #EDE9DE;
+}
+
+.auth-logo-pulse::after {
+  inset: 18%;
+  background: radial-gradient(circle, rgba(34, 197, 139, 0.42) 0%, rgba(34, 197, 139, 0) 72%);
+  opacity: 0.55;
+  animation: auth-dot-glow 3.4s ease-in-out infinite;
+}
+
+@keyframes auth-dot-cover {
+  0%, 38% { opacity: 0; }
+  50%, 70% { opacity: 1; }
+  84%, 100% { opacity: 0; }
+}
+
+@keyframes auth-dot-glow {
+  0%, 38% { opacity: 0.62; transform: scale(1); }
+  50%, 70% { opacity: 0; transform: scale(0.72); }
+  84%, 100% { opacity: 0.62; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-logo-pulse::before,
+  .auth-logo-pulse::after {
+    animation: none;
+  }
+  .auth-logo-pulse::before { opacity: 0; }
+  .auth-logo-pulse::after { opacity: 0.55; transform: none; }
+}
+
+html[data-mode="dark"] .auth-trademark {
+  color: #A9A7A1;
+}

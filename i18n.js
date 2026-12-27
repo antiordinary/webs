@@ -1,4 +1,4 @@
-/* webs-v43 — English (ltr) and Arabic (rtl). Brand, domains, codes, mail and phone stay as written. */
+/* webs-v44 — English (ltr) and Arabic (rtl). Brand, domains, codes, mail and phone stay as written. */
 (function () {
   var AR = {
     'Your empire. Our wire.': 'الطوب عليك، والأسلاك علينا',
@@ -514,7 +514,7 @@
       var msg = ar
         ? ('مرحباً Webs Customer Service، أود الاستفسار عن ' + name + '.')
         : ('Hello Webs Customer Service, I would like to inquire about ' + name + '.');
-      a.href = 'https://wa.me/971508850506?text=' + encodeURIComponent(msg);
+      a.href = 'https://wa.me/971567347347?text=' + encodeURIComponent(msg);
     });
   }
 
