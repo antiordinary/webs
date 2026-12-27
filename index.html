@@ -24,18 +24,18 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Webs">
-  <link rel="manifest" href="./manifest.json?v=43">
-  <link rel="icon" href="./favicon.ico?v=43" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=43">
-  <link rel="icon" type="image/png" sizes="192x192" href="./assets/webs-icon-curved-192.png?v=43">
-  <link rel="icon" type="image/png" sizes="512x512" href="./assets/webs-icon-curved-512.png?v=43">
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=43">
+  <link rel="manifest" href="./manifest.json?v=44">
+  <link rel="icon" href="./favicon.ico?v=44" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=44">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/webs-icon-curved-192.png?v=44">
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/webs-icon-curved-512.png?v=44">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=44">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="./styles.css?v=43">
+  <link rel="stylesheet" href="./styles.css?v=44">
   <script>
     /* Apply saved Light / Dark and language before first paint */
     try {
@@ -51,7 +51,7 @@
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
       if (signedIn) document.documentElement.classList.add('arrival-boot');
       /* Preload only the splash mark for this mode. Never preload obsidian in Dark. */
-      var splashHref = m === 'dark' ? './assets/webs-mark-ivory-512.webp?v=43' : './assets/webs-mark-obsidian.webp?v=43';
+      var splashHref = m === 'dark' ? './assets/webs-mark-ivory-512.webp?v=44' : './assets/webs-mark-obsidian.webp?v=44';
       var splashPre = document.createElement('link');
       splashPre.rel = 'preload';
       splashPre.as = 'image';
@@ -67,16 +67,16 @@
             img.removeAttribute('src');
             if (source) source.removeAttribute('srcset');
           } else {
-            if (source) source.setAttribute('srcset', './assets/webs-mark-obsidian.webp?v=43');
-            img.src = './assets/webs-mark-obsidian.png?v=43';
+            if (source) source.setAttribute('srcset', './assets/webs-mark-obsidian.webp?v=44');
+            img.src = './assets/webs-mark-obsidian.png?v=44';
           }
         });
         document.querySelectorAll('.webs-live-icon .webs-mark-ivory').forEach(function (img) {
           var pic = img.parentNode;
           var source = pic && pic.querySelector ? pic.querySelector('source') : null;
           if (dark) {
-            if (source) source.setAttribute('srcset', './assets/webs-mark-ivory-512.webp?v=43');
-            img.src = './assets/webs-mark-ivory-512.png?v=43';
+            if (source) source.setAttribute('srcset', './assets/webs-mark-ivory-512.webp?v=44');
+            img.src = './assets/webs-mark-ivory-512.png?v=44';
           } else {
             img.removeAttribute('src');
             if (source) source.removeAttribute('srcset');
@@ -172,7 +172,7 @@
   </div>
 
 
-  <!-- webs-v43: Access-code login only -->
+  <!-- webs-v44: Access-code login only -->
   <section class="auth-screen" id="auth-screen" aria-label="Sign In" hidden>
     <div class="auth-topbar">
       <div class="lang-toggle lang-toggle-quiet" role="group" aria-label="Language" data-no-i18n>
@@ -189,12 +189,11 @@
       <header class="auth-brand">
         <div class="auth-globe" aria-hidden="true">
           <div class="webs-live-icon auth-icon">
-            <img class="auth-logo-light" src="./assets/webs-logo-curved-256-light.png?v=43" alt="" width="256" height="256" decoding="sync">
-            <img class="auth-logo-dark" src="./assets/webs-logo-curved-256.png?v=43" alt="" width="256" height="256" decoding="sync">
-            <span class="webs-live-glow"></span>
+            <img class="auth-logo-light" src="./assets/webs-logo-curved-256-light.png?v=44" alt="" width="256" height="256" decoding="sync">
+            <img class="auth-logo-dark" src="./assets/webs-logo-curved-256.png?v=44" alt="" width="256" height="256" decoding="sync">
+            <span class="auth-logo-pulse"></span>
           </div>
         </div>
-        <h1 class="serif auth-wordmark"><span class="webs-wordmark" data-no-i18n><span class="webs-by">by</span><span class="webs-name">Webs</span></span></h1>
         <p class="auth-tagline">Your empire. Our wire.</p>
       </header>
 
@@ -220,7 +219,7 @@
           <div class="auth-error" id="signin-error" role="alert" hidden></div>
 
           <button class="btn primary full auth-submit" type="submit" id="signin-submit">Sign In</button>
-          <a class="auth-forgot" id="need-access-code" href="https://wa.me/971508850506?text=Hi%20Webs%2C%20I%20need%20help%20with%20my%20access%20code" target="_blank" rel="noopener">Need an access code? Contact Webs</a>
+          <a class="auth-forgot" id="need-access-code" href="https://wa.me/971567347347?text=Hi%20Webs%2C%20I%20need%20help%20with%20my%20access%20code" target="_blank" rel="noopener">Need an access code? Contact Webs</a>
         </form>
       </div>
 
@@ -231,6 +230,7 @@
         <span class="auth-footer-sep" aria-hidden="true">·</span>
         <button class="auth-legal-link" type="button" data-legal="terms">Terms</button>
       </footer>
+      <p class="auth-trademark ltr-run" data-no-i18n dir="ltr">bywebs™</p>
     </div>
   </section>
 
@@ -238,7 +238,7 @@
   <header class="topnav" id="topnav" aria-label="Webs top navigation">
     <div class="topnav-inner">
       <div class="topnav-brand">
-        <button class="topnav-home" id="topnav-home" type="button" title="Go to Home" aria-label="by Webs" data-no-i18n><picture class="webs-pic chrome-mark chrome-mark-obsidian"><source type="image/webp" srcset="./assets/webs-mark-obsidian.webp?v=43"><img class="topnav-icon topnav-mark" src="./assets/webs-mark-obsidian.png?v=43" alt="" width="34" height="29" decoding="async"></picture><picture class="webs-pic chrome-mark chrome-mark-ivory"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=43"><img class="topnav-icon topnav-mark" src="./assets/webs-mark-ivory.png?v=43" alt="" width="34" height="29" decoding="async"></picture></button>
+        <button class="topnav-home" id="topnav-home" type="button" title="Go to Home" aria-label="by Webs" data-no-i18n><picture class="webs-pic chrome-mark chrome-mark-obsidian"><source type="image/webp" srcset="./assets/webs-mark-obsidian.webp?v=44"><img class="topnav-icon topnav-mark" src="./assets/webs-mark-obsidian.png?v=44" alt="" width="34" height="29" decoding="async"></picture><picture class="webs-pic chrome-mark chrome-mark-ivory"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=44"><img class="topnav-icon topnav-mark" src="./assets/webs-mark-ivory.png?v=44" alt="" width="34" height="29" decoding="async"></picture></button>
       </div>
       <nav class="topnav-tabs" id="topnav-tabs" aria-label="Main navigation"></nav>
       <div class="topnav-controls" id="topnav-controls"></div>
@@ -249,11 +249,11 @@
   <div class="app-shell">
     <header class="topbar" id="topbar">
       <button class="brand-lockup" id="brand-home" type="button" data-no-i18n aria-label="by Webs">
-        <picture class="webs-pic chrome-mark chrome-mark-obsidian"><source type="image/webp" srcset="./assets/webs-mark-obsidian.webp?v=43"><img class="brand-mark" src="./assets/webs-mark-obsidian.png?v=43" alt="" width="34" height="29" decoding="async"></picture><picture class="webs-pic chrome-mark chrome-mark-ivory"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=43"><img class="brand-mark" src="./assets/webs-mark-ivory.png?v=43" alt="" width="34" height="29" decoding="async"></picture>
+        <picture class="webs-pic chrome-mark chrome-mark-obsidian"><source type="image/webp" srcset="./assets/webs-mark-obsidian.webp?v=44"><img class="brand-mark" src="./assets/webs-mark-obsidian.png?v=44" alt="" width="34" height="29" decoding="async"></picture><picture class="webs-pic chrome-mark chrome-mark-ivory"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=44"><img class="brand-mark" src="./assets/webs-mark-ivory.png?v=44" alt="" width="34" height="29" decoding="async"></picture>
       </button>
       <div class="topbar-right">
         <span class="webs-mark" id="webs-mark" hidden>
-          <picture class="webs-pic chrome-mark chrome-mark-obsidian"><source type="image/webp" srcset="./assets/webs-mark-obsidian.webp?v=43"><img class="webs-mark-logo" src="./assets/webs-mark-obsidian.png?v=43" alt="" width="26" height="22" decoding="async"></picture><picture class="webs-pic chrome-mark chrome-mark-ivory"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=43"><img class="webs-mark-logo" src="./assets/webs-mark-ivory.png?v=43" alt="" width="26" height="22" decoding="async"></picture>
+          <picture class="webs-pic chrome-mark chrome-mark-obsidian"><source type="image/webp" srcset="./assets/webs-mark-obsidian.webp?v=44"><img class="webs-mark-logo" src="./assets/webs-mark-obsidian.png?v=44" alt="" width="26" height="22" decoding="async"></picture><picture class="webs-pic chrome-mark chrome-mark-ivory"><source type="image/webp" srcset="./assets/webs-mark-ivory.webp?v=44"><img class="webs-mark-logo" src="./assets/webs-mark-ivory.png?v=44" alt="" width="26" height="22" decoding="async"></picture>
           <span class="serif">Webs</span>
         </span>
         <a id="client-logo-link" class="client-site-pill" href="https://awtarmusic.ae" target="_blank" rel="noopener noreferrer" title="Visit awtarmusic.ae" aria-label="Visit awtarmusic.ae" data-no-i18n>
@@ -356,7 +356,7 @@
               <span class="action-sub">Text, photos or prices</span>
             </span>
           </button>
-          <a class="action-card" id="home-wa-support" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20need%20support%20for%20my%20website." target="_blank" rel="noopener">
+          <a class="action-card" id="home-wa-support" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20I%20need%20support%20for%20my%20website." target="_blank" rel="noopener">
             <span class="action-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"/></svg>
             </span>
@@ -549,7 +549,7 @@
                   </li>
                 </ul>
               </div>
-              <a class="btn primary full pay-btn-lg studio-inquire" data-studio-en="Bespoke Proposals" data-studio-ar="العروض التجارية" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20inquire%20about%20Bespoke%20Proposals." target="_blank" rel="noopener">Inquire</a>
+              <a class="btn primary full pay-btn-lg studio-inquire" data-studio-en="Bespoke Proposals" data-studio-ar="العروض التجارية" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20inquire%20about%20Bespoke%20Proposals." target="_blank" rel="noopener">Inquire</a>
             </article>
 
             <article class="card studio-card">
@@ -557,7 +557,7 @@
               <p class="studio-sub">Up to 9 custom pages, tailored end-to-end to fit your business.</p>
               <p class="studio-price"><span class="num">AED 1,599 · Up to 9 custom pages</span></p>
               <p class="studio-extra" data-i18n="studio.pages" data-i18n-html>Additional pages: <span class="num">AED 179</span> / page</p>
-              <a class="btn primary full pay-btn-lg studio-inquire" data-studio-en="Company Portfolio" data-studio-ar="ملف تعريفي للشركة" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20inquire%20about%20Company%20Portfolio." target="_blank" rel="noopener">Inquire</a>
+              <a class="btn primary full pay-btn-lg studio-inquire" data-studio-en="Company Portfolio" data-studio-ar="ملف تعريفي للشركة" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20inquire%20about%20Company%20Portfolio." target="_blank" rel="noopener">Inquire</a>
             </article>
 
             <article class="card studio-card">
@@ -565,7 +565,7 @@
               <p class="studio-sub">Editable, photorealistic mockup templates for signage, packaging, storefronts &amp; stationery.</p>
               <p class="studio-price"><span class="num">AED 1,299 · One-time (5 custom mockups)</span></p>
               <p class="studio-extra" data-i18n="studio.mockups" data-i18n-html>Additional mockups: <span class="num">AED 250</span> / each</p>
-              <a class="btn primary full pay-btn-lg studio-inquire" data-studio-en="Brand Mockup Studio" data-studio-ar="نماذج العرض الاحترافية" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20inquire%20about%20Brand%20Mockup%20Studio." target="_blank" rel="noopener">Inquire</a>
+              <a class="btn primary full pay-btn-lg studio-inquire" data-studio-en="Brand Mockup Studio" data-studio-ar="نماذج العرض الاحترافية" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20inquire%20about%20Brand%20Mockup%20Studio." target="_blank" rel="noopener">Inquire</a>
             </article>
 
             <article class="card studio-card">
@@ -573,7 +573,7 @@
               <p class="studio-sub">One-tap vCard and private showcase hosted on your own domain.</p>
               <p class="studio-price"><span class="num">AED 499 · Per person</span></p>
               <p class="studio-extra" data-i18n="studio.team" data-i18n-html>Team of 3: <span class="num">AED 1,199</span></p>
-              <a class="btn primary full pay-btn-lg studio-inquire" data-studio-en="Digital Executive Cards" data-studio-ar="بطاقات الأعمال الرقمية" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20inquire%20about%20Digital%20Executive%20Cards." target="_blank" rel="noopener">Inquire</a>
+              <a class="btn primary full pay-btn-lg studio-inquire" data-studio-en="Digital Executive Cards" data-studio-ar="بطاقات الأعمال الرقمية" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20inquire%20about%20Digital%20Executive%20Cards." target="_blank" rel="noopener">Inquire</a>
             </article>
 
             <article class="card studio-card">
@@ -581,14 +581,14 @@
               <p class="studio-sub">Branded appointment booking, instant WhatsApp intake &amp; automated review links.</p>
               <p class="studio-price"><span class="num">AED 1,399 · One-time setup</span></p>
               <p class="studio-extra" data-i18n="studio.managed" data-i18n-html>Managed option: <span class="num">+AED 350 / month</span></p>
-              <a class="btn primary full pay-btn-lg studio-inquire" data-studio-en="Booking &amp; Inquiry Flows" data-studio-ar="أنظمة الحجز والطلبات" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20inquire%20about%20Booking%20and%20Inquiry%20Flows." target="_blank" rel="noopener">Inquire</a>
+              <a class="btn primary full pay-btn-lg studio-inquire" data-studio-en="Booking &amp; Inquiry Flows" data-studio-ar="أنظمة الحجز والطلبات" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20inquire%20about%20Booking%20and%20Inquiry%20Flows." target="_blank" rel="noopener">Inquire</a>
             </article>
 
             <article class="card studio-card">
               <h3 class="serif studio-title">Digital Identity &amp; Launch Kits</h3>
               <p class="studio-sub">Unified LinkedIn, WhatsApp, Google Maps &amp; branded email headers and signatures.</p>
               <p class="studio-price"><span class="num">AED 1,499 · One-time</span></p>
-              <a class="btn primary full pay-btn-lg studio-inquire" data-studio-en="Digital Identity &amp; Launch Kits" data-studio-ar="هوية الإطلاق الرقمي" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20inquire%20about%20Digital%20Identity%20and%20Launch%20Kits." target="_blank" rel="noopener">Inquire</a>
+              <a class="btn primary full pay-btn-lg studio-inquire" data-studio-en="Digital Identity &amp; Launch Kits" data-studio-ar="هوية الإطلاق الرقمي" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20inquire%20about%20Digital%20Identity%20and%20Launch%20Kits." target="_blank" rel="noopener">Inquire</a>
             </article>
           </div>
 
@@ -608,7 +608,7 @@
               <li>Branded Email Headers &amp; Team Signatures</li>
               <li>Private Client Portal Access</li>
             </ol>
-            <a class="btn primary full pay-btn-lg studio-inquire" data-studio-en="Your Empire, Our Wire (AED 9,899)" data-studio-ar="الطوب عليك، والأسلاك علينا (AED 9,899)" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20inquire%20about%20Your%20Empire%2C%20Our%20Wire%20(AED%209%2C899)." target="_blank" rel="noopener">Request This Suite</a>
+            <a class="btn primary full pay-btn-lg studio-inquire" data-studio-en="Your Empire, Our Wire (AED 9,899)" data-studio-ar="الطوب عليك، والأسلاك علينا (AED 9,899)" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20inquire%20about%20Your%20Empire%2C%20Our%20Wire%20(AED%209%2C899)." target="_blank" rel="noopener">Request This Suite</a>
           </article>
         </div>
 
@@ -642,7 +642,7 @@
           </div>
           <div class="trial-lock-actions">
             <button class="btn primary pay-btn-lg" type="button" data-go-tab="packages">View Monthly Plans</button>
-            <a class="btn accent-outline pay-btn-lg" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20activate%20a%20Monthly%20Care%20Plan%20for%20my%20website." target="_blank" rel="noopener">Activate Care on WhatsApp →</a>
+            <a class="btn accent-outline pay-btn-lg" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20activate%20a%20Monthly%20Care%20Plan%20for%20my%20website." target="_blank" rel="noopener">Activate Care on WhatsApp →</a>
           </div>
         </div>
 
@@ -760,7 +760,7 @@
           </div>
           <div class="pay-bank-actions">
             <button class="btn primary full pay-btn-lg" type="button" id="request-bank-btn">Request Invoice / Bank Details</button>
-            <a class="btn accent-outline full pay-btn-lg" id="pay-link-btn" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20please%20send%20me%20the%20online%20payment%20link%20for%20my%20Webs%20invoice." target="_blank" rel="noopener">Request a Payment Link →</a>
+            <a class="btn accent-outline full pay-btn-lg" id="pay-link-btn" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20please%20send%20me%20the%20online%20payment%20link%20for%20my%20Webs%20invoice." target="_blank" rel="noopener">Request a Payment Link →</a>
           </div>
         </div>
 
@@ -894,7 +894,7 @@
         <div class="webs-footer-right">
           <button class="webs-footer-link" type="button" data-open-sheet="webs-team">Webs Team</button>
           <span class="webs-footer-sep" aria-hidden="true">·</span>
-          <a class="webs-footer-link" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20connect%20with%20the%20Webs%20team." target="_blank" rel="noopener">Contact</a>
+          <a class="webs-footer-link" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20connect%20with%20the%20Webs%20team." target="_blank" rel="noopener">Contact</a>
           <span class="webs-footer-sep" aria-hidden="true">·</span>
           <button class="webs-footer-link" type="button" data-open-sheet="terms">Terms &amp; Conditions</button>
         </div>
@@ -1063,7 +1063,7 @@
           </div>
         </div>
       </div>
-      <a class="btn primary full" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20start%20the%207-Day%20Free%20Trial." target="_blank" rel="noopener">Start Free Up · 7-Day Free Trial</a>
+      <a class="btn primary full" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20start%20the%207-Day%20Free%20Trial." target="_blank" rel="noopener">Start Free Up · 7-Day Free Trial</a>
     </div>
   </div>
 
@@ -1087,7 +1087,7 @@
         <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Full credentials handover</span></li>
       </ul>
       <p class="pkg-line" style="margin-bottom:16px">Paid in <span class="num">3</span> milestones: <span class="num">AED 2,000</span> · <span class="num">AED 2,000</span> · <span class="num">AED 1,000</span>.</p>
-      <a class="btn primary full" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20request%20the%20Start-Up%20Package%20(AED%205%2C000)." target="_blank" rel="noopener">Request This Plan</a>
+      <a class="btn primary full" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20request%20the%20Start-Up%20Package%20(AED%205%2C000)." target="_blank" rel="noopener">Request This Plan</a>
       <button class="btn accent-outline full agr-open-btn" type="button" data-open-agreement data-agr-pkg="startup">Sign &amp; Save Agreement PDF</button>
     </div>
   </div>
@@ -1111,7 +1111,7 @@
         <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>All IT needs handled</span></li>
         <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Hosting, SSL, DNS &amp; email managed</span></li>
       </ul>
-      <a class="btn primary full" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20ask%20about%20the%20Add%20Up%20package%20for%20my%20existing%20website." target="_blank" rel="noopener">Ask About Add Up</a>
+      <a class="btn primary full" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20ask%20about%20the%20Add%20Up%20package%20for%20my%20existing%20website." target="_blank" rel="noopener">Ask About Add Up</a>
       <button class="btn accent-outline full agr-open-btn" type="button" data-open-agreement data-agr-pkg="addup">Sign &amp; Save Agreement PDF</button>
     </div>
   </div>
@@ -1134,7 +1134,7 @@
         <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Standard adjustments</span></li>
         <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Dedicated agent every Friday, <span class="num">9 AM – 5 PM</span></span></li>
       </ul>
-      <a class="btn primary full" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20request%2001%20Standard%20(AED%20975%2Fmo)." target="_blank" rel="noopener">Request This Plan</a>
+      <a class="btn primary full" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20request%2001%20Standard%20(AED%20975%2Fmo)." target="_blank" rel="noopener">Request This Plan</a>
       <button class="btn accent-outline full agr-open-btn" type="button" data-open-agreement data-agr-pkg="standard">Sign &amp; Save Agreement PDF</button>
     </div>
   </div>
@@ -1158,7 +1158,7 @@
         <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Monthly SEO &amp; Google Business updates</span></li>
         <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Priority WhatsApp support, Mon–Fri</span></li>
       </ul>
-      <a class="btn primary full" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20upgrade%20to%2002%20Premium%20(AED%201%2C750%2Fmo)." target="_blank" rel="noopener">Request Upgrade</a>
+      <a class="btn primary full" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20upgrade%20to%2002%20Premium%20(AED%201%2C750%2Fmo)." target="_blank" rel="noopener">Request Upgrade</a>
       <button class="btn accent-outline full agr-open-btn" type="button" data-open-agreement data-agr-pkg="premium">Sign &amp; Save Agreement PDF</button>
     </div>
   </div>
@@ -1188,7 +1188,7 @@
         <div class="guarantee-title"><span class="num">90</span>-Day Progress Guarantee</div>
           <div class="pkg-line"><span class="num">90</span>-day minimum to see real progress. Full refund if <span class="num">90</span> days pass with no noticed progress.</div>
         </div>
-      <a class="btn primary full" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20upgrade%20to%2003%20Premium%20Plus%20(AED%204%2C000%2Fmo)." target="_blank" rel="noopener">Request Upgrade</a>
+      <a class="btn primary full" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20upgrade%20to%2003%20Premium%20Plus%20(AED%204%2C000%2Fmo)." target="_blank" rel="noopener">Request Upgrade</a>
       <button class="btn accent-outline full agr-open-btn" type="button" data-open-agreement data-agr-pkg="premiumplus">Sign &amp; Save Agreement PDF</button>
     </div>
   </div>
@@ -1218,7 +1218,7 @@
         <div class="guarantee-title"><span class="num">90</span>-Day Progress Guarantee</div>
           <div class="pkg-line"><span class="num">90</span>-day minimum to see real progress. Full refund if <span class="num">90</span> days pass with no noticed progress.</div>
         </div>
-      <a class="btn primary full" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20request%20a%20Titanium%20consultation." target="_blank" rel="noopener">Request This Plan</a>
+      <a class="btn primary full" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20request%20a%20Titanium%20consultation." target="_blank" rel="noopener">Request This Plan</a>
       <button class="btn accent-outline full agr-open-btn" type="button" data-open-agreement data-agr-pkg="titanium">Sign &amp; Save Agreement PDF</button>
     </div>
   </div>
@@ -1239,7 +1239,7 @@
         <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span class="num">1</span> month notice for early cancellation</span></li>
         <li><svg class="chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>All passwords &amp; emails handed back to you</span></li>
       </ul>
-      <a class="btn primary full" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20have%20a%20question%20about%20the%20package%20terms." target="_blank" rel="noopener">Ask a Question</a>
+      <a class="btn primary full" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20I%20have%20a%20question%20about%20the%20package%20terms." target="_blank" rel="noopener">Ask a Question</a>
     </div>
   </div>
 
@@ -1448,7 +1448,7 @@
       <div id="recover-pane-done" hidden>
         <p class="recover-lead" id="recover-done-text"></p>
       </div>
-      <a class="btn full" id="recover-wa" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20need%20help%20resetting%20my%20Webs%20password." target="_blank" rel="noopener">Message Webs on WhatsApp</a>
+      <a class="btn full" id="recover-wa" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20I%20need%20help%20resetting%20my%20Webs%20password." target="_blank" rel="noopener">Message Webs on WhatsApp</a>
       <button class="btn full" type="button" id="recover-back">Back to Sign In</button>
     </div>
   </div>
@@ -1541,7 +1541,7 @@
   <!-- webs-v20: Acceptance Proof Receipt -->
   <div class="ip-backdrop" id="ip-receipt" hidden role="dialog" aria-modal="true" aria-labelledby="ip-receipt-title">
     <div class="ip-modal ip-receipt-card" id="ip-receipt-card">
-      <div class="ip-receipt-brand"><img src="./assets/webs-logo-curved-256.png?v=43" alt=""><span class="serif">Webs</span></div>
+      <div class="ip-receipt-brand"><img src="./assets/webs-logo-curved-256.png?v=44" alt=""><span class="serif">Webs</span></div>
       <div class="pkg-kicker" style="text-align:center">Acceptance Proof Receipt</div>
       <div class="serif" id="ip-receipt-title" style="font-size:21px;text-align:center;margin-top:4px">Preview &amp; IP Protection Agreement</div>
       <dl class="ip-receipt-rows" id="ip-receipt-rows"></dl>
@@ -1662,9 +1662,9 @@
       </p>
       <div class="kv-row"><span class="kv-key">Customer Service</span><span class="kv-val" data-support-label>Webs Customer Service</span></div>
       <div class="kv-row" id="support-email-row"><span class="kv-key">Email</span><span class="kv-val" data-support-email>info@bywebs.co</span></div>
-      <div class="kv-row"><span class="kv-key">Direct Line</span><span class="num kv-val ltr-run" data-support-phone>+971 50 885 0506</span></div>
+      <div class="kv-row"><span class="kv-key">Direct Line</span><span class="num kv-val ltr-run" data-support-phone>+971 56 734 7347</span></div>
       <div class="kv-row"><span class="kv-key">Ownership</span><span class="num kv-val">100% Client Owned</span></div>
-      <a class="btn primary full pay-btn-lg" style="margin-top:16px" href="https://wa.me/971508850506?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20speak%20with%20the%20Webs%20team." target="_blank" rel="noopener">Message Webs Team →</a>
+      <a class="btn primary full pay-btn-lg" style="margin-top:16px" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20I%20would%20like%20to%20speak%20with%20the%20Webs%20team." target="_blank" rel="noopener">Message Webs Team →</a>
     </div>
   </div>
 
@@ -1678,7 +1678,7 @@
     } catch (e) {}
     if (window.websMarkLiveIcons) window.websMarkLiveIcons();
   </script>
-  <script src="./i18n.js?v=43"></script>
-  <script src="./app.js?v=43"></script>
+  <script src="./i18n.js?v=44"></script>
+  <script src="./app.js?v=44"></script>
 </body>
 </html>

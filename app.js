@@ -2,8 +2,8 @@
   const tr = (s, vars) => (window.websT ? window.websT(s, vars) : s);
   // webs-v30: client-facing support routing. Change the number or email here only.
   const WEBS_SUPPORT_CONFIG = {
-    whatsappNumber: '971508850506',
-    whatsappDisplay: '+971 50 885 0506',
+    whatsappNumber: '971567347347',
+    whatsappDisplay: '+971 56 734 7347',
     // FormSubmit inbox. Visible address is displayEmail.
     email: 'info@bywebs.co',
     displayEmail: 'info@bywebs.co',
@@ -1143,7 +1143,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=43').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=44').catch(() => {});
     });
   }
 
