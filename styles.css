@@ -6048,61 +6048,75 @@ a.auth-forgot {
 
 .auth-logo-pulse {
   position: absolute;
-  left: 74.25%;
-  top: 30.55%;
-  width: 20.4%;
-  height: 20.4%;
+  left: 74.2%;
+  top: 30.85%;
+  width: 22%;
+  height: 22%;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  border-radius: 50%;
   z-index: 2;
 }
 
-.auth-logo-pulse::before,
-.auth-logo-pulse::after {
-  content: "";
+.auth-logo-cover,
+.auth-logo-orb {
   position: absolute;
+  left: 50%;
+  top: 50%;
   border-radius: 50%;
   pointer-events: none;
+  transform: translate(-50%, -50%);
 }
 
-.auth-logo-pulse::before {
-  inset: 0;
+.auth-logo-cover {
+  width: 78%;
+  height: 78%;
   background: #FFFFFF;
-  opacity: 0;
-  animation: auth-dot-cover 3.4s ease-in-out infinite;
 }
 
-html[data-mode="dark"] .auth-logo-pulse::before {
+html[data-mode="dark"] .auth-logo-cover {
   background: #EDE9DE;
 }
 
-.auth-logo-pulse::after {
-  inset: 18%;
-  background: radial-gradient(circle, rgba(34, 197, 139, 0.42) 0%, rgba(34, 197, 139, 0) 72%);
-  opacity: 0.55;
-  animation: auth-dot-glow 3.4s ease-in-out infinite;
+.auth-logo-orb {
+  width: 72%;
+  height: 72%;
 }
 
-@keyframes auth-dot-cover {
-  0%, 38% { opacity: 0; }
-  50%, 70% { opacity: 1; }
-  84%, 100% { opacity: 0; }
+.auth-logo-orb-off {
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.22) 8%, rgba(255, 255, 255, 0) 20%),
+    radial-gradient(circle at 70% 76%, rgba(210, 230, 214, 0.18) 0%, rgba(210, 230, 214, 0) 16%),
+    radial-gradient(circle at 50% 56%, #1a4d30 0%, #103520 50%, #081c12 100%);
+  box-shadow:
+    inset 0 -1.5px 3px rgba(0, 0, 0, 0.42),
+    inset 0 1px 1px rgba(255, 255, 255, 0.14),
+    0 1px 1px rgba(0, 0, 0, 0.18);
 }
 
-@keyframes auth-dot-glow {
-  0%, 38% { opacity: 0.62; transform: scale(1); }
-  50%, 70% { opacity: 0; transform: scale(0.72); }
-  84%, 100% { opacity: 0.62; transform: scale(1); }
+.auth-logo-orb-on {
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.94) 0%, rgba(198, 255, 222, 0.34) 9%, rgba(255, 255, 255, 0) 22%),
+    radial-gradient(circle at 70% 76%, rgba(170, 255, 206, 0.26) 0%, rgba(170, 255, 206, 0) 18%),
+    radial-gradient(circle at 48% 54%, #1ec86e 0%, #0d9a50 40%, #06743c 76%, #04552c 100%);
+  box-shadow:
+    0 0 7px 2px rgba(22, 180, 104, 0.5),
+    0 0 16px 6px rgba(22, 180, 104, 0.2),
+    inset 0 -1.5px 3px rgba(0, 60, 30, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  animation: auth-orb-power 3.3s ease-in-out infinite;
+}
+
+@keyframes auth-orb-power {
+  0%, 42% { opacity: 1; }
+  54%, 78% { opacity: 0; }
+  92%, 100% { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .auth-logo-pulse::before,
-  .auth-logo-pulse::after {
+  .auth-logo-orb-on {
     animation: none;
+    opacity: 1;
   }
-  .auth-logo-pulse::before { opacity: 0; }
-  .auth-logo-pulse::after { opacity: 0.55; transform: none; }
 }
 
 html[data-mode="dark"] .auth-trademark {
