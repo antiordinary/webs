@@ -1,4 +1,4 @@
-/* webs-v44 — English (ltr) and Arabic (rtl). Brand, domains, codes, mail and phone stay as written. */
+/* webs-v45 — English (ltr) and Arabic (rtl). Brand, domains, codes, mail and phone stay as written. */
 (function () {
   var AR = {
     'Your empire. Our wire.': 'الطوب عليك، والأسلاك علينا',
