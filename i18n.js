@@ -1,4 +1,4 @@
-/* webs-v45 — English (ltr) and Arabic (rtl). Brand, domains, codes, mail and phone stay as written. */
+/* webs-v47 — English (ltr) and Arabic (rtl). Brand, domains, codes, mail and phone stay as written. */
 (function () {
   var AR = {
     'Example': 'مثال',
@@ -425,7 +425,28 @@
     'Direct Support is available once the plan is active again': 'يتاح الدعم المباشر عند إعادة تفعيل الخطة',
     'Subscribers · Active Plan': 'للمشتركين · خطة نشطة',
     'Care Plan Required': 'تتطلب خطة عناية',
-    'Live log': 'السجل المباشر'
+    'Live log': 'السجل المباشر',
+    'Checked': 'تم الفحص',
+    'Website': 'الموقع',
+    'All checks passed': 'اجتاز كل الفحوصات',
+    'Site check verified': 'تم التحقق من الموقع',
+    'Search Console synced': 'تمت مزامنة Search Console',
+    'Search Console pending': 'Search Console قيد الربط',
+    'Needs attention': 'يحتاج متابعة',
+    'Live': 'مباشر',
+    'Watch': 'راقب',
+    'Down': 'متوقف',
+    'SSL': 'SSL',
+    'Until': 'حتى',
+    'Search Console': 'Search Console',
+    'Clicks': 'النقرات',
+    'Impressions': 'مرات الظهور',
+    'CTR': 'نسبة النقر',
+    'Position': 'الترتيب',
+    'Speed audit': 'فحص السرعة',
+    'Weekly check passed': 'اجتاز الفحص الأسبوعي',
+    'Pages we manage': 'الصفحات التي نديرها',
+    'days left': 'أيام متبقية'
   };
 
   var NAMES = { Amir: 'أمير', Hassan: 'حسن', Farah: 'فرح', Ali: 'علي' };

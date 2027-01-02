@@ -35,7 +35,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="./styles.css?v=46">
+  <link rel="stylesheet" href="./styles.css?v=47">
   <script>
     /* Apply saved Light / Dark and language before first paint */
     try {
@@ -285,16 +285,22 @@
     </div>
 
     <main class="main">
-      <!-- SCREEN 1: HOME -->
+      <!-- SCREEN 1: HOME · iOS widget grid (webs-v47) -->
       <section class="screen active" id="screen-home">
-        <div class="home-hello">
-          <div class="greeting-row">
-            <div class="serif greeting" id="greeting">Welcome back, Hassan</div>
-            <span class="team-pill" id="team-pill" hidden>Team Member</span>
+        <div class="home-hello hw-hello">
+          <div class="hw-hello-copy">
+            <div class="greeting-row">
+              <div class="serif greeting" id="greeting">Welcome back, Hassan</div>
+              <span class="team-pill" id="team-pill" hidden>Team Member</span>
+            </div>
+            <div class="status-line">
+              <span class="dot live-status-dot hw-status-dot" id="status-dot"><span class="live-status-halo" aria-hidden="true"></span></span>
+              <span id="status-text">All systems running smoothly</span>
+            </div>
           </div>
-          <div class="status-line">
-            <span class="dot live-status-dot" id="status-dot"><span class="live-status-halo" aria-hidden="true"></span></span>
-            <span id="status-text">All systems running smoothly</span>
+          <div class="hw-checked" id="home-checked" hidden>
+            <span>Checked</span>
+            <b class="num" id="home-checked-day"></b>
           </div>
         </div>
         <div class="home-ceo" id="ceo-home-banner" style="display:none;margin-bottom:14px">
@@ -309,95 +315,105 @@
           </div>
         </div>
 
-        <div class="card highlight home-hero">
-          <div class="hero-top">
-            <div class="serif domain-name" id="home-domain">blackdiamond.ae</div>
-            <span class="badge ok" id="home-live-badge">Checking live status…</span>
-          </div>
-          <div class="traffic-row">
-            <span class="section-label" id="home-traffic-label">Organic search · <span class="num">28</span> days</span>
-            <span class="num" style="font-size:14px;color:var(--ok)" id="home-growth">—</span>
-          </div>
-          <div class="chart-wrap" id="chart-wrap">
-<svg width="100%" height="88" viewBox="0 0 320 88" preserveAspectRatio="none" overflow="hidden" aria-hidden="true">
-              <defs>
-                <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="var(--chart-stroke)" stop-opacity="0.26"/>
-                  <stop offset="100%" stop-color="var(--chart-stroke)" stop-opacity="0"/>
-                </linearGradient>
-                <clipPath id="areaClip" clipPathUnits="userSpaceOnUse"><rect id="area-rect" x="0" y="0" width="320" height="88"/></clipPath>
-              </defs>
-              <path id="chart-area" clip-path="url(#areaClip)" d="" fill="url(#sparkGrad)"/>
-              <path id="chart-line" pathLength="1" d="" fill="none" stroke="var(--chart-stroke)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-            </svg>
-            <div class="chart-dot" id="chart-dot" aria-hidden="true" data-y="80"><span class="chart-dot-halo"></span><span class="chart-dot-core"></span></div>
-          </div>
-          <div class="chart-caption" id="chart-caption"></div>
-          <div class="live-strip" id="live-strip"></div>
-          <div class="metrics-grid">
-            <div class="metric-cell">
-              <span class="num metric-val accent" id="m-leads">—</span>
-              <div class="metric-lbl" id="m-leads-lbl">Organic clicks · 28 days</div>
+        <div class="hw-grid" id="home-widgets">
+          <section class="hw hw-live hw-span2" id="hw-live" hidden>
+            <div class="hw-sheen" aria-hidden="true"></div>
+            <div class="hw-live-copy">
+              <div class="hw-lbl">Website</div>
+              <div class="serif hw-domain" id="home-domain"></div>
+              <div class="hw-http num" id="hw-http"></div>
+              <div class="hw-sub" id="hw-live-sub"></div>
             </div>
-            <div class="metric-cell">
-              <span class="num metric-val" id="m-visits">—</span>
-              <div class="metric-lbl" id="m-visits-lbl">Impressions · 28 days</div>
+            <div class="hw-orbit" aria-hidden="true">
+              <svg viewBox="0 0 128 128">
+                <circle class="hw-ring" cx="64" cy="64" r="58"/>
+                <circle class="hw-ring" cx="64" cy="64" r="44"/>
+                <circle class="hw-arc" cx="64" cy="64" r="58" stroke-dasharray="78 286"/>
+                <circle class="hw-arc2" cx="64" cy="64" r="44"/>
+              </svg>
+              <div class="hw-orbit-core"><span class="hw-beat"></span><b id="hw-live-word">Live</b></div>
             </div>
-            <div class="metric-cell">
-              <span class="num metric-val" id="m-uptime">—</span>
-              <div class="metric-lbl" id="m-uptime-lbl">Server response</div>
-            </div>
-          </div>
-        </div>
+          </section>
 
-        <div class="actions-grid">
-          <button class="action-card" type="button" data-go-tab="edits">
-            <span class="action-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-            </span>
-            <span class="action-copy">
-              <span class="action-title">Request an Edit</span>
-              <span class="action-sub">Text, photos or prices</span>
-            </span>
-          </button>
-          <a class="action-card" id="home-wa-support" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20I%20need%20support%20for%20my%20website." target="_blank" rel="noopener">
-            <span class="action-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"/></svg>
-            </span>
-            <span class="action-copy">
-              <span class="action-title">Direct Support</span>
-              <span class="action-sub" id="support-sub">WhatsApp priority line</span>
-            </span>
-          </a>
-        </div>
+          <section class="hw hw-response" id="hw-response" hidden>
+            <div class="hw-lbl">Server response</div>
+            <div class="hw-val num"><span id="hw-ttfb">—</span><small>ms</small></div>
+            <div class="hw-bars" id="hw-bars" aria-hidden="true"></div>
+            <div class="hw-bar-lbl num" id="hw-bar-lbl"></div>
+          </section>
 
-        <div class="section-row home-updates-head">
-          <span class="section-heading">Recent updates</span>
-          <span class="section-label"><span class="live-log-dot" aria-hidden="true"></span>Last verified · <span class="num">18 Dec</span></span>
-        </div>
-        <div class="card home-updates" id="home-updates"></div>
-
-        <!-- Monthly Win Summary (moved from Billing) -->
-        <div class="card home-win">
-          <div class="hero-top">
-            <span class="section-heading">Monthly Win Summary</span>
-            <span class="badge ok" id="win-period">December <span class="num">2026</span></span>
-          </div>
-          <div style="margin-top:10px">
-            <div id="win-rows"></div>
-                      </div>
-        </div>
-
-
-        <div class="card home-care">
-          <div class="hero-top">
+          <section class="hw hw-ssl" id="hw-ssl" hidden>
             <div>
-              <div class="section-label">Active Care Plan</div>
-              <div class="section-heading" style="margin-top:3px" id="care-plan-name">01 Standard · <span class="num">AED 975</span>/mo</div>
+              <div class="hw-lbl">SSL</div>
+              <div class="hw-val num" id="hw-ssl-days">—</div>
+              <div class="hw-sub" id="hw-ssl-left"></div>
+              <div class="hw-sub num" id="hw-ssl-until"></div>
             </div>
-            <button class="btn sm accent-outline" type="button" data-go-tab="packages">Plans →</button>
-          </div>
-          <div class="pkg-desc" style="margin-top:6px" id="care-plan-desc">Next invoice due <span class="num">1 Jan 2027</span> · Dedicated agent every Friday, <span class="num">9 AM – 5 PM</span>.</div>
+            <div class="hw-rmini">
+              <svg viewBox="0 0 70 70" aria-hidden="true">
+                <circle class="hw-rmini-track" cx="35" cy="35" r="29"/>
+                <circle class="hw-rmini-fill" id="hw-ssl-ring" cx="35" cy="35" r="29"/>
+              </svg>
+              <b>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              </b>
+            </div>
+          </section>
+
+          <section class="hw hw-gsc hw-span2" id="hw-gsc" hidden>
+            <div class="hw-gsc-top">
+              <div class="hw-lbl">Search Console</div>
+              <div class="hw-sub num" id="hw-gsc-window"></div>
+            </div>
+            <div class="hw-gsc-stats">
+              <div><b class="num" id="hw-gsc-clicks">—</b><span>Clicks</span></div>
+              <div><b class="num" id="hw-gsc-impr">—</b><span>Impressions</span></div>
+              <div><b class="num" id="hw-gsc-ctr">—</b><span>CTR</span></div>
+              <div><b class="num" id="hw-gsc-pos">—</b><span>Position</span></div>
+            </div>
+            <div class="hw-chart" id="hw-chart-wrap">
+              <svg viewBox="0 0 320 88" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="hwSparkGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#10B981" stop-opacity="0.38"/>
+                    <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path id="hw-chart-area" d="" fill="url(#hwSparkGrad)"/>
+                <path id="hw-chart-line" d="" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+              </svg>
+            </div>
+          </section>
+
+          <section class="hw hw-upd hw-span2" id="hw-updates" hidden>
+            <div class="hw-lbl">Recent updates</div>
+            <div id="home-updates"></div>
+          </section>
+
+          <section class="hw hw-speed" id="hw-speed" hidden>
+            <div class="hw-lbl">Speed audit</div>
+            <div class="hw-val num"><span id="hw-speed-score">—</span><small>/100</small></div>
+            <div class="hw-sub" id="hw-speed-note"></div>
+            <div class="hw-gauge"><i id="hw-speed-fill"></i></div>
+          </section>
+
+          <section class="hw hw-pages" id="hw-pages" hidden>
+            <div class="hw-lbl">Pages we manage</div>
+            <div class="hw-val num" id="hw-pages-count">—</div>
+            <div class="hw-page-chips" id="hw-page-chips"></div>
+          </section>
+        </div>
+
+        <div class="hw-acts">
+          <button class="hw-act hw-act-primary" type="button" data-go-tab="edits">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <span>Request an Edit</span>
+          </button>
+          <a class="hw-act" id="home-wa-support" href="https://wa.me/971567347347?text=Hello%20Webs%20Customer%20Service%2C%20I%20need%20support%20for%20my%20website." target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"/></svg>
+            <span>Direct Support</span>
+            <span class="hw-act-sub" id="support-sub" hidden>WhatsApp priority line</span>
+          </a>
         </div>
       </section>
 
@@ -1714,7 +1730,7 @@
     } catch (e) {}
     if (window.websMarkLiveIcons) window.websMarkLiveIcons();
   </script>
-  <script src="./i18n.js?v=46"></script>
-  <script src="./app.js?v=46"></script>
+  <script src="./i18n.js?v=47"></script>
+  <script src="./app.js?v=47"></script>
 </body>
 </html>
