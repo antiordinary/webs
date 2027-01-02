@@ -1,6 +1,10 @@
 /* webs-v45 — English (ltr) and Arabic (rtl). Brand, domains, codes, mail and phone stay as written. */
 (function () {
   var AR = {
+    'Example': 'مثال',
+    'Custom': 'مخصص',
+    'Special': 'خاص',
+    'Prices to be discussed with us': 'تُحدَّد الأسعار بالتشاور معنا',
     'Your empire. Our wire.': 'الطوب عليك، والأسلاك علينا',
     'Sign In': 'تسجيل الدخول',
     'Sign in with Face ID': 'الدخول بـ Face ID',
