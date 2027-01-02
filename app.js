@@ -425,9 +425,25 @@
     if (ssl.daysRemaining != null) return Math.max(0, Math.min(1, Number(ssl.daysRemaining) / 90));
     return 0.92;
   }
-  function drawHomeChart(series) {
+  function paintDelta(id, value, lowerIsBetter) {
+    const el = $(id);
+    if (!el) return;
+    if (typeof value !== 'number' || !isFinite(value)) { el.hidden = true; el.textContent = ''; return; }
+    const improved = lowerIsBetter ? value < 0 : value > 0;
+    const flat = value === 0;
+    el.hidden = false;
+    el.textContent = (value > 0 ? '↑ ' : value < 0 ? '↓ ' : '') + Math.abs(value).toFixed(1) + (lowerIsBetter ? '' : '%');
+    el.classList.toggle('is-good', flat || improved);
+    el.classList.toggle('is-bad', !flat && !improved);
+  }
+  function drawHomeChart(series, bad) {
     const line = $('hw-chart-line'), area = $('hw-chart-area');
     if (!line || !area) return;
+    const tone = bad ? '#C8102E' : '#10B981';
+    line.setAttribute('stroke', tone);
+    const stops = document.querySelectorAll('#hwSparkGrad stop');
+    if (stops[0]) stops[0].setAttribute('stop-color', tone);
+    if (stops[1]) stops[1].setAttribute('stop-color', tone);
     const W = 320, H = 88, inset = 8, base = 74, top = 12;
     let pts = [];
     if (series && series.length) {
@@ -466,15 +482,33 @@
       if ($('home-checked-day')) $('home-checked-day').textContent = day;
     }
 
+    const siteUp = !!(live && live.reachable && live.httpStatus === 200);
+    const slowMs = 800;
+    const responseSlow = !!(live && live.ttfbMsMedian != null && Number(live.ttfbMsMedian) > slowMs);
+    const sslDays = live && live.ssl && live.ssl.daysRemaining != null ? Number(live.ssl.daysRemaining) : null;
+    const sslSoon = sslDays != null && sslDays < 30;
+    const clicksPct = connected && g.changeVsPrevious28Days && typeof g.changeVsPrevious28Days.clicksPct === 'number' ? g.changeVsPrevious28Days.clicksPct : null;
+    const clicksDown = clicksPct != null && clicksPct < 0;
+    const planPaused = client.subscribed === false || /paused/i.test(String(client.status || ''));
+    const attention = !siteUp || responseSlow || sslSoon || clicksDown || planPaused;
+    if ($('status-dot')) {
+      $('status-dot').classList.toggle('is-bad', attention);
+      $('status-dot').classList.toggle('is-good', !attention);
+      $('status-dot').classList.toggle('warn', attention);
+    }
+
     const liveOk = !!(live && (live.httpStatus != null || live.reachable != null));
     showWidget('hw-live', liveOk);
     if (liveOk) {
       if ($('home-domain')) $('home-domain').textContent = m.host || '';
-      const up = !!(live.reachable && live.httpStatus === 200);
+      const up = siteUp;
       if ($('hw-http')) $('hw-http').textContent = live.httpStatus != null ? ('HTTP ' + live.httpStatus) : tr('Not reachable');
       if ($('hw-live-sub')) $('hw-live-sub').textContent = tr(up ? 'All checks passed' : (live.reachable ? 'Needs attention' : 'Not reachable'));
       if ($('hw-live-word')) $('hw-live-word').textContent = tr(up ? 'Live' : (live.reachable ? 'Watch' : 'Down'));
-      if ($('hw-live')) $('hw-live').classList.toggle('is-down', !up);
+      if ($('hw-live')) {
+        $('hw-live').classList.toggle('is-down', !up);
+        $('hw-live').classList.toggle('is-good', up);
+      }
     }
 
     const samples = (live && Array.isArray(live.samples) ? live.samples : []).map((s) => s && s.ttfbMs).filter((n) => typeof n === 'number' && isFinite(n));
@@ -482,20 +516,28 @@
     showWidget('hw-response', hasTtfb);
     if (hasTtfb) {
       if ($('hw-ttfb')) $('hw-ttfb').textContent = num(live.ttfbMsMedian);
+      if ($('hw-response')) {
+        $('hw-response').classList.toggle('is-bad', responseSlow);
+        $('hw-response').classList.toggle('is-good', !responseSlow);
+      }
       const bars = samples.length ? samples.slice(0, 3) : [live.ttfbMsMedian];
       const max = Math.max.apply(null, bars) || 1;
       if ($('hw-bars')) {
         $('hw-bars').innerHTML = bars.map((v, i) =>
-          '<div class="b' + (i + 1) + '"><i style="height:' + Math.max(18, Math.round((v / max) * 100)) + '%;animation-delay:' + (0.42 + i * 0.1) + 's"></i></div>'
+          '<div class="' + (v > slowMs ? 'is-bad' : 'is-good') + '"><i style="height:' + Math.max(18, Math.round((v / max) * 100)) + '%;animation-delay:' + (0.42 + i * 0.1) + 's"></i></div>'
         ).join('');
       }
-      if ($('hw-bar-lbl')) $('hw-bar-lbl').innerHTML = bars.map((v) => '<span>' + num(v) + '</span>').join('');
+      if ($('hw-bar-lbl')) $('hw-bar-lbl').innerHTML = bars.map((v) => '<span class="' + (v > slowMs ? 'is-bad' : 'is-good') + '">' + num(v) + '</span>').join('');
     }
 
     const ssl = live && live.ssl;
     const hasSsl = !!(ssl && (ssl.daysRemaining != null || ssl.expiresAtDubai));
     showWidget('hw-ssl', hasSsl);
     if (hasSsl) {
+      if ($('hw-ssl')) {
+        $('hw-ssl').classList.toggle('is-bad', sslSoon);
+        $('hw-ssl').classList.toggle('is-good', !sslSoon);
+      }
       if ($('hw-ssl-days')) $('hw-ssl-days').textContent = ssl.daysRemaining != null ? String(ssl.daysRemaining) : '—';
       if ($('hw-ssl-left')) $('hw-ssl-left').textContent = ssl.daysRemaining != null ? daysLeftPhrase(ssl.daysRemaining) : '';
       if ($('hw-ssl-until')) $('hw-ssl-until').textContent = ssl.expiresAtDubai ? (tr('Until') + ' ' + fmtShortDate(ssl.expiresAtDubai)) : '';
@@ -513,12 +555,22 @@
     showWidget('hw-gsc', connected);
     if (connected) {
       const last = g.last28Days;
+      const ch = g.changeVsPrevious28Days || {};
       if ($('hw-gsc-window')) $('hw-gsc-window').textContent = fmtShortDate(last.startDate) + ' – ' + fmtShortDate(last.endDate);
       if ($('hw-gsc-clicks')) $('hw-gsc-clicks').textContent = num(last.clicks);
       if ($('hw-gsc-impr')) $('hw-gsc-impr').textContent = num(last.impressions);
       if ($('hw-gsc-ctr')) $('hw-gsc-ctr').textContent = (Number(last.ctr) * 100).toFixed(1) + '%';
       if ($('hw-gsc-pos')) $('hw-gsc-pos').textContent = Number(last.position).toFixed(1);
-      drawHomeChart(g.dailySeriesComplete28 || []);
+      paintDelta('hw-gsc-clicks-d', ch.clicksPct, false);
+      paintDelta('hw-gsc-impr-d', ch.impressionsPct, false);
+      paintDelta('hw-gsc-ctr-d', ch.ctrPct, false);
+      paintDelta('hw-gsc-pos-d', ch.positionChange, true);
+      const imprDown = typeof ch.impressionsPct === 'number' && ch.impressionsPct < 0;
+      if ($('hw-gsc')) {
+        $('hw-gsc').classList.toggle('is-bad', clicksDown || imprDown);
+        $('hw-gsc').classList.toggle('is-good', !(clicksDown || imprDown));
+      }
+      drawHomeChart(g.dailySeriesComplete28 || [], clicksDown || imprDown);
     }
 
     const updates = realUpdates(key).slice(0, 4).map((u) => {
@@ -541,19 +593,24 @@
         '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>',
         '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'
       ];
-      hu.innerHTML = updates.map((u, i) =>
-        '<div class="hw-row">' +
-          '<span class="hw-ic">' + icons[i % icons.length] + '</span>' +
+      hu.innerHTML = updates.map((u, i) => {
+        const bad = /paused|pending|not reachable|attention|down/i.test(String(u.title || '') + ' ' + String(u.sub || ''));
+        return '<div class="hw-row">' +
+          '<span class="hw-ic ' + (bad ? 'is-bad' : 'is-good') + '">' + icons[i % icons.length] + '</span>' +
           '<div class="hw-tx"><b>' + esc(u.title || '') + '</b><span>' + esc(u.sub || u.title || '') + '</span></div>' +
           '<time class="num">' + esc(u.time || '') + '</time>' +
-        '</div>'
-      ).join('');
+        '</div>';
+      }).join('');
     }
 
     const score = speedScoreOf(live, client);
     showWidget('hw-speed', score != null);
     if (score != null) {
       if ($('hw-speed-score')) $('hw-speed-score').textContent = String(Math.round(score));
+      if ($('hw-speed')) {
+        $('hw-speed').classList.toggle('is-bad', score < 90);
+        $('hw-speed').classList.toggle('is-good', score >= 90);
+      }
       if ($('hw-speed-note')) $('hw-speed-note').textContent = tr(score >= 90 ? 'Weekly check passed' : 'Needs attention');
       const fill = $('hw-speed-fill');
       if (fill) fill.style.setProperty('--hw-fill', String(Math.max(0, Math.min(1, score / 100))));
@@ -1231,7 +1288,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=47').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=48').catch(() => {});
     });
   }
 
