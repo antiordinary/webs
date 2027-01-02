@@ -809,6 +809,7 @@
     if ($('invoice-plan')) {
       $('invoice-plan').textContent = c.invoicePlan || 'Standard Care Plan · Monthly';
       $('invoice-amount').textContent = c.invoiceAmount || 'AED 975';
+      if (document.body.getAttribute('data-screen') === 'pay') lifeCount($('invoice-amount'));
       if ($('invoice-status')) {
         $('invoice-status').textContent = trial
           ? (locked ? 'Ended' : 'Active')
@@ -893,11 +894,53 @@
     if (shell && shell.scrollTo) shell.scrollTo({ top: 0, behavior: 'instant' });
     window.scrollTo({ top: 0, behavior: 'instant' });
     document.body.setAttribute('data-screen', target ? tab : 'home');
+    if (target) lifeEnter(target);
+  }
+
+  function lifeEnter(root) {
+    if (!root) return;
+    const items = root.querySelectorAll('.page-title, .page-sub, .hero-top, .card, .studio-card, .social-card, .social-vault, .studio-wrap, .pkg-group-label');
+    items.forEach((el, i) => {
+      el.classList.remove('life-rise');
+      el.style.setProperty('--life-d', (Math.min(i, 14) * 0.04) + 's');
+      void el.offsetWidth;
+      el.classList.add('life-rise');
+    });
+    if (root.id === 'screen-pay') lifeCount($('invoice-amount'));
+  }
+
+  function lifeCount(el) {
+    if (!el) return;
+    const raw = String(el.textContent || '');
+    const match = raw.match(/(\d[\d,]*)/);
+    if (!match) return;
+    const target = parseInt(match[1].replace(/,/g, ''), 10);
+    if (!isFinite(target) || target <= 0) return;
+    const prefix = raw.slice(0, match.index);
+    const suffix = raw.slice(match.index + match[1].length);
+    const started = performance.now();
+    const dur = 720;
+    const tick = (now) => {
+      const t = Math.min(1, (now - started) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = prefix + Math.round(target * eased).toLocaleString('en-US') + suffix;
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = raw;
+    };
+    requestAnimationFrame(tick);
   }
 
   function openSheet(id) {
     const el = $(id);
-    if (el) el.classList.add('open');
+    if (el) {
+      el.classList.add('open');
+      const sheet = el.querySelector('.sheet');
+      if (sheet) {
+        sheet.classList.remove('life-rise');
+        void sheet.offsetWidth;
+        sheet.classList.add('life-rise');
+      }
+    }
   }
 
   function closeAllSheets() {
@@ -1295,7 +1338,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=51').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=52').catch(() => {});
     });
   }
 
