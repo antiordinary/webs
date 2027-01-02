@@ -7519,3 +7519,11 @@ html[data-mode="dark"] .work-pkg-card.tone-custom { color: var(--pkg-ink); }
 
 html[dir="rtl"] #screen-packages .pkg-example-link,
 html[dir="rtl"] .btn.full { text-align: center; }
+
+.addon-tier-name { min-width: 0; overflow-wrap: anywhere; }
+.addon-note { display: inline; }
+@media (max-width: 360px) {
+  .addon-tiers li { grid-template-columns: minmax(0, 1fr); }
+  .addon-tier-price { grid-column: 1; grid-row: 2; justify-self: start; white-space: normal; }
+  .addon-tier-meta { grid-row: 3; }
+}
