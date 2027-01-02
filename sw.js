@@ -28,12 +28,12 @@ const ASSETS = [
   './assets/icon-512.png?v=45',
   './assets/black-diamond-logo.svg',
   './assets/black-diamond-logo-dark.svg',
-  './assets/showcase-awtar-desktop.webp?v=48',
-  './assets/showcase-awtar-mobile.webp?v=48',
-  './assets/showcase-black-diamond-desktop.webp?v=48',
-  './assets/showcase-black-diamond-mobile.webp?v=48',
-  './assets/showcase-golden-balloon-desktop.webp?v=48',
-  './assets/showcase-golden-balloon-mobile.webp?v=48'
+  './assets/showcase-awtar-desktop.webp?v=49',
+  './assets/showcase-awtar-mobile.webp?v=49',
+  './assets/showcase-black-diamond-desktop.webp?v=49',
+  './assets/showcase-black-diamond-mobile.webp?v=49',
+  './assets/showcase-golden-balloon-desktop.webp?v=49',
+  './assets/showcase-golden-balloon-mobile.webp?v=49'
 ];
 
 self.addEventListener('install', (event) => {

@@ -47,7 +47,7 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js?v=48').catch(function () {});
+      navigator.serviceWorker.register('./sw.js?v=49').catch(function () {});
     });
   }
 })();
