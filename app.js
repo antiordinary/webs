@@ -490,11 +490,18 @@
     const clicksPct = connected && g.changeVsPrevious28Days && typeof g.changeVsPrevious28Days.clicksPct === 'number' ? g.changeVsPrevious28Days.clicksPct : null;
     const clicksDown = clicksPct != null && clicksPct < 0;
     const planPaused = client.subscribed === false || /paused/i.test(String(client.status || ''));
-    const attention = !siteUp || responseSlow || sslSoon || clicksDown || planPaused;
+    // Greeting dot follows site health and the care plan. Search declines stay on the Search Console widget.
+    const greetingBad = key !== 'ceo' && (!siteUp || responseSlow || sslSoon || planPaused);
     if ($('status-dot')) {
-      $('status-dot').classList.toggle('is-bad', attention);
-      $('status-dot').classList.toggle('is-good', !attention);
-      $('status-dot').classList.toggle('warn', attention);
+      $('status-dot').classList.toggle('is-bad', greetingBad);
+      $('status-dot').classList.toggle('is-good', !greetingBad);
+      $('status-dot').classList.toggle('warn', greetingBad);
+    }
+    if ($('status-text') && key !== 'ceo') {
+      if (!siteUp) $('status-text').textContent = tr(live && live.reachable ? 'Needs attention' : 'Not reachable');
+      else if (planPaused) $('status-text').textContent = tr(client.status || 'Care Plan Paused');
+      else if (responseSlow || sslSoon) $('status-text').textContent = tr('Needs attention');
+      else $('status-text').textContent = tr(client.status || 'All systems running smoothly');
     }
 
     const liveOk = !!(live && (live.httpStatus != null || live.reachable != null));
@@ -1288,7 +1295,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=49').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=50').catch(() => {});
     });
   }
 

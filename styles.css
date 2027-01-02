@@ -1798,6 +1798,9 @@ body:not([data-screen="home"]) .topbar { min-height: 0; }
 .live-status-dot:not(.warn) .live-status-halo { animation: liveHalo 2.2s ease-in-out infinite; }
 .live-status-dot { animation: liveCore 2.2s ease-in-out infinite; }
 .live-status-dot.warn { animation: none; }
+#screen-home .live-status-dot.is-bad .live-status-halo,
+#screen-home .live-status-dot.warn .live-status-halo { background: var(--hw-red, #C8102E); }
+#screen-home .live-status-dot.is-good .live-status-halo { background: #10B981; }
 @keyframes liveHalo { 0%, 100% { transform: scale(1.6); opacity: .30; } 50% { transform: scale(3.8); opacity: .04; } }
 @keyframes liveCore { 0%, 100% { transform: scale(.94); } 50% { transform: scale(1.04); } }
 
