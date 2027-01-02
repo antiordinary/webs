@@ -1,13 +1,13 @@
-const CACHE_NAME = 'webs-v50';
+const CACHE_NAME = 'webs-v51';
 const API_ORIGIN = 'https://api.bywebs.co';
 const ASSETS = [
   './',
   './index.html',
   './work.html',
-  './styles.css?v=50',
-  './i18n.js?v=50',
-  './app.js?v=50',
-  './work.js?v=50',
+  './styles.css?v=51',
+  './i18n.js?v=51',
+  './app.js?v=51',
+  './work.js?v=51',
   './manifest.json?v=45',
   './favicon.ico?v=45',
   './favicon-32.png?v=45',
@@ -28,12 +28,12 @@ const ASSETS = [
   './assets/icon-512.png?v=45',
   './assets/black-diamond-logo.svg',
   './assets/black-diamond-logo-dark.svg',
-  './assets/showcase-awtar-desktop.webp?v=49',
-  './assets/showcase-awtar-mobile.webp?v=49',
-  './assets/showcase-black-diamond-desktop.webp?v=49',
-  './assets/showcase-black-diamond-mobile.webp?v=49',
-  './assets/showcase-golden-balloon-desktop.webp?v=49',
-  './assets/showcase-golden-balloon-mobile.webp?v=49'
+  './assets/showcase-awtar-desktop.webp?v=51',
+  './assets/showcase-awtar-mobile.webp?v=51',
+  './assets/showcase-black-diamond-desktop.webp?v=51',
+  './assets/showcase-black-diamond-mobile.webp?v=51',
+  './assets/showcase-golden-balloon-desktop.webp?v=51',
+  './assets/showcase-golden-balloon-mobile.webp?v=51'
 ];
 
 self.addEventListener('install', (event) => {

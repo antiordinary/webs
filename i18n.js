@@ -1,4 +1,4 @@
-/* webs-v49 — English (ltr) and Arabic (rtl). Brand, domains, codes, mail and phone stay as written. */
+/* webs-v51 — English (ltr) and Arabic (rtl). Brand, domains, codes, mail and phone stay as written. */
 (function () {
   var AR = {
     'Example': 'مثال',
