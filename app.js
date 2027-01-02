@@ -930,10 +930,11 @@
   }
 
   document.querySelectorAll('[data-open-sheet]').forEach((el) => {
-    el.addEventListener('click', () => openSheet('sheet-' + el.dataset.openSheet));
+    el.addEventListener('click', (e) => { if (e.target.closest('.pkg-example')) return; openSheet('sheet-' + el.dataset.openSheet); });
     if (el.classList.contains('pkg-card')) {
       el.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet('sheet-' + el.dataset.openSheet); }
+        if (e.target.closest('.pkg-example')) return;
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet('sheet-' + el.dataset.openSheet); }
       });
     }
   });
@@ -1143,7 +1144,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=45').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=46').catch(() => {});
     });
   }
 
