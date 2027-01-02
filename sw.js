@@ -3,9 +3,11 @@ const API_ORIGIN = 'https://api.bywebs.co';
 const ASSETS = [
   './',
   './index.html',
+  './work.html',
   './styles.css?v=50',
   './i18n.js?v=50',
   './app.js?v=50',
+  './work.js?v=50',
   './manifest.json?v=45',
   './favicon.ico?v=45',
   './favicon-32.png?v=45',
@@ -25,7 +27,13 @@ const ASSETS = [
   './assets/icon-192.png?v=45',
   './assets/icon-512.png?v=45',
   './assets/black-diamond-logo.svg',
-  './assets/black-diamond-logo-dark.svg'
+  './assets/black-diamond-logo-dark.svg',
+  './assets/showcase-awtar-desktop.webp?v=48',
+  './assets/showcase-awtar-mobile.webp?v=48',
+  './assets/showcase-black-diamond-desktop.webp?v=48',
+  './assets/showcase-black-diamond-mobile.webp?v=48',
+  './assets/showcase-golden-balloon-desktop.webp?v=48',
+  './assets/showcase-golden-balloon-mobile.webp?v=48'
 ];
 
 self.addEventListener('install', (event) => {
