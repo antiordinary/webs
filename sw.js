@@ -1,11 +1,11 @@
-const CACHE_NAME = 'webs-v46';
+const CACHE_NAME = 'webs-v47';
 const API_ORIGIN = 'https://api.bywebs.co';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=46',
-  './i18n.js?v=46',
-  './app.js?v=46',
+  './styles.css?v=47',
+  './i18n.js?v=47',
+  './app.js?v=47',
   './manifest.json?v=45',
   './favicon.ico?v=45',
   './favicon-32.png?v=45',

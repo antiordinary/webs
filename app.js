@@ -394,96 +394,195 @@
     }
   }
 
-  function renderRealMetrics(key) {
+  function showWidget(id, on) {
+    const el = $(id);
+    if (el) el.hidden = !on;
+  }
+  function speedScoreOf(live, client) {
+    const bag = [live, client];
+    for (let i = 0; i < bag.length; i++) {
+      const src = bag[i];
+      if (!src || typeof src !== 'object') continue;
+      const keys = ['speedScore', 'lighthouseScore', 'performanceScore', 'speedAudit'];
+      for (let k = 0; k < keys.length; k++) {
+        const v = src[keys[k]];
+        if (typeof v === 'number' && isFinite(v)) return v;
+        if (v && typeof v === 'object' && typeof v.score === 'number' && isFinite(v.score)) return v.score;
+      }
+    }
+    return null;
+  }
+  function sslLife(ssl) {
+    if (!ssl) return 0.92;
+    const start = ssl.notBeforeGMT || ssl.expiresAtUTC;
+    const end = ssl.expiresAtUTC || ssl.notAfterGMT;
+    if (ssl.notBeforeGMT && (ssl.expiresAtUTC || ssl.notAfterGMT)) {
+      const a = new Date(ssl.notBeforeGMT).getTime();
+      const b = new Date(ssl.expiresAtUTC || ssl.notAfterGMT).getTime();
+      const now = Date.now();
+      if (isFinite(a) && isFinite(b) && b > a) return Math.max(0, Math.min(1, (b - now) / (b - a)));
+    }
+    if (ssl.daysRemaining != null) return Math.max(0, Math.min(1, Number(ssl.daysRemaining) / 90));
+    return 0.92;
+  }
+  function drawHomeChart(series) {
+    const line = $('hw-chart-line'), area = $('hw-chart-area');
+    if (!line || !area) return;
+    const W = 320, H = 88, inset = 8, base = 74, top = 12;
+    let pts = [];
+    if (series && series.length) {
+      const max = Math.max.apply(null, series.map((d) => d.impressions)) || 1;
+      const inner = W - inset * 2;
+      pts = series.map((d, i) => {
+        const x = series.length === 1 ? W / 2 : inset + (i / (series.length - 1)) * inner;
+        return [x, base - (d.impressions / max) * (base - top)];
+      });
+    }
+    if (!pts.length) { line.setAttribute('d', ''); area.setAttribute('d', ''); return; }
+    const path = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+    line.setAttribute('d', path);
+    area.setAttribute('d', path + ' L' + (W - inset) + ' ' + H + ' L' + inset + ' ' + H + ' Z');
+  }
+  function replayHomeMotion() {
+    const home = $('screen-home');
+    if (!home) return;
+    const bits = home.querySelectorAll('.hw-hello, .hw, .hw-act, .home-ceo');
+    bits.forEach((el, i) => {
+      el.classList.remove('hw-rise');
+      el.style.setProperty('--d', (0.04 + i * 0.05) + 's');
+      void el.offsetWidth;
+      el.classList.add('hw-rise');
+    });
+  }
+  function renderHomeWidgets(key) {
     const m = metricsFor(key);
     const g = m.gsc, live = m.live;
+    const client = CLIENTS[key] || {};
     const connected = !!g.connected && !!g.last28Days;
-    const stamp = fmtDubai(LIVE_METRICS.updatedAt);
-
-    // Hero domain + live badge
-    if ($('home-domain')) $('home-domain').textContent = m.host;
-    const badge = $('home-live-badge');
-    if (badge) {
-      if (live && live.reachable && live.httpStatus === 200) { badge.textContent = tr('HTTP 200 · Live'); badge.classList.add('ok'); badge.classList.remove('warn'); }
-      else if (live) { badge.textContent = live.httpStatus ? ('HTTP ' + live.httpStatus) : tr('Not reachable'); badge.classList.remove('ok'); badge.classList.add('warn'); }
-      else badge.textContent = tr('Status not checked');
+    const checked = $('home-checked');
+    const day = fmtShortDate(LIVE_METRICS.updatedAt);
+    if (checked) {
+      checked.hidden = !day;
+      if ($('home-checked-day')) $('home-checked-day').textContent = day;
     }
 
-    // Traffic label + growth
-    const tl = $('home-traffic-label'), gr = $('home-growth');
+    const liveOk = !!(live && (live.httpStatus != null || live.reachable != null));
+    showWidget('hw-live', liveOk);
+    if (liveOk) {
+      if ($('home-domain')) $('home-domain').textContent = m.host || '';
+      const up = !!(live.reachable && live.httpStatus === 200);
+      if ($('hw-http')) $('hw-http').textContent = live.httpStatus != null ? ('HTTP ' + live.httpStatus) : tr('Not reachable');
+      if ($('hw-live-sub')) $('hw-live-sub').textContent = tr(up ? 'All checks passed' : (live.reachable ? 'Needs attention' : 'Not reachable'));
+      if ($('hw-live-word')) $('hw-live-word').textContent = tr(up ? 'Live' : (live.reachable ? 'Watch' : 'Down'));
+      if ($('hw-live')) $('hw-live').classList.toggle('is-down', !up);
+    }
+
+    const samples = (live && Array.isArray(live.samples) ? live.samples : []).map((s) => s && s.ttfbMs).filter((n) => typeof n === 'number' && isFinite(n));
+    const hasTtfb = !!(live && live.ttfbMsMedian != null);
+    showWidget('hw-response', hasTtfb);
+    if (hasTtfb) {
+      if ($('hw-ttfb')) $('hw-ttfb').textContent = num(live.ttfbMsMedian);
+      const bars = samples.length ? samples.slice(0, 3) : [live.ttfbMsMedian];
+      const max = Math.max.apply(null, bars) || 1;
+      if ($('hw-bars')) {
+        $('hw-bars').innerHTML = bars.map((v, i) =>
+          '<div class="b' + (i + 1) + '"><i style="height:' + Math.max(18, Math.round((v / max) * 100)) + '%;animation-delay:' + (0.42 + i * 0.1) + 's"></i></div>'
+        ).join('');
+      }
+      if ($('hw-bar-lbl')) $('hw-bar-lbl').innerHTML = bars.map((v) => '<span>' + num(v) + '</span>').join('');
+    }
+
+    const ssl = live && live.ssl;
+    const hasSsl = !!(ssl && (ssl.daysRemaining != null || ssl.expiresAtDubai));
+    showWidget('hw-ssl', hasSsl);
+    if (hasSsl) {
+      if ($('hw-ssl-days')) $('hw-ssl-days').textContent = ssl.daysRemaining != null ? String(ssl.daysRemaining) : '—';
+      if ($('hw-ssl-left')) $('hw-ssl-left').textContent = ssl.daysRemaining != null ? daysLeftPhrase(ssl.daysRemaining) : '';
+      if ($('hw-ssl-until')) $('hw-ssl-until').textContent = ssl.expiresAtDubai ? (tr('Until') + ' ' + fmtShortDate(ssl.expiresAtDubai)) : '';
+      const ring = $('hw-ssl-ring');
+      if (ring) {
+        const c = 2 * Math.PI * 29;
+        const frac = sslLife(ssl);
+        ring.style.strokeDasharray = c + ' ' + c;
+        ring.style.strokeDashoffset = String(c);
+        ring.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1) .35s';
+        requestAnimationFrame(() => requestAnimationFrame(() => { ring.style.strokeDashoffset = String(c * (1 - frac)); }));
+      }
+    }
+
+    showWidget('hw-gsc', connected);
     if (connected) {
-      tl.innerHTML = 'Organic impressions · <span class="num">28</span> days · <span class="num">' + esc(fmtShortDate(g.last28Days.startDate)) + ' – ' + esc(fmtShortDate(g.last28Days.endDate)) + '</span>';
-      const ch = g.changeVsPrevious28Days || {};
-      gr.textContent = typeof ch.impressionsPct === 'number' ? pct(ch.impressionsPct) : '—';
-      gr.style.color = (ch.impressionsPct || 0) >= 0 ? 'var(--ok)' : 'var(--warn)';
-      gr.title = 'Impressions vs previous 28 days';
-    } else {
-      tl.textContent = tr('Organic search · Google Search Console');
-      gr.textContent = tr('Search Console not connected yet');
-      gr.style.color = 'var(--text-3)';
-      gr.style.fontSize = '12px';
-    }
-    if (connected) gr.style.fontSize = '14px';
-
-    // Chart
-    drawRealChart(connected ? g.dailySeriesComplete28 : null);
-    const cap = $('chart-caption');
-    if (cap) {
-      cap.textContent = connected
-        ? tr('Daily impressions from Google Search Console · clicks {n} ({d} vs previous 28 days)', { n: num(g.last28Days.clicks), d: pct((g.changeVsPrevious28Days || {}).clicksPct || 0) })
-        : tr('Connect Google Search Console to stream daily organic visits');
-      cap.hidden = false;
+      const last = g.last28Days;
+      if ($('hw-gsc-window')) $('hw-gsc-window').textContent = fmtShortDate(last.startDate) + ' – ' + fmtShortDate(last.endDate);
+      if ($('hw-gsc-clicks')) $('hw-gsc-clicks').textContent = num(last.clicks);
+      if ($('hw-gsc-impr')) $('hw-gsc-impr').textContent = num(last.impressions);
+      if ($('hw-gsc-ctr')) $('hw-gsc-ctr').textContent = (Number(last.ctr) * 100).toFixed(1) + '%';
+      if ($('hw-gsc-pos')) $('hw-gsc-pos').textContent = Number(last.position).toFixed(1);
+      drawHomeChart(g.dailySeriesComplete28 || []);
     }
 
-    // Metric cells
-    $('m-leads').textContent = connected ? num(g.last28Days.clicks) : '0';
-    $('m-visits').textContent = connected ? num(g.last28Days.impressions) : '0';
-    $('m-uptime').textContent = live && live.ttfbMsMedian != null ? num(live.ttfbMsMedian) + ' ms' : '—';
-    if ($('m-leads-lbl')) $('m-leads-lbl').textContent = tr(connected ? 'Organic clicks · 28 days' : 'Organic clicks · not connected');
-    if ($('m-visits-lbl')) $('m-visits-lbl').textContent = tr(connected ? 'Impressions · 28 days' : 'Impressions · not connected');
-    if ($('m-uptime-lbl')) $('m-uptime-lbl').textContent = tr('Server response');
-
-    // Live strip: HTTP, speed, SSL
-    const strip = $('live-strip');
-    if (strip) {
-      let html = '';
-      if (live) {
-        const ssl = live.ssl || {};
-        html += '<span class="live-chip"><span class="live-chip-dot"></span>' + esc(m.host) + ' · HTTP ' + esc(live.httpStatus) + (live.reachable ? ' · Live' : '') + '</span>';
-        if (live.ttfbMsMedian != null) html += '<span class="live-chip">' + tr('Response') + ' <span class="num">' + num(live.ttfbMsMedian) + ' ms</span></span>';
-        if (ssl.expiresAtDubai) html += '<span class="live-chip">' + tr('SSL valid until') + ' <span class="num">' + esc(fmtDayYear(ssl.expiresAtDubai)) + '</span>' + (ssl.daysRemaining != null ? ' · ' + daysLeftHtml(ssl.daysRemaining) : '') + '</span>';
+    const updates = realUpdates(key).slice(0, 4).map((u) => {
+      if (u.title === tr('Live HTTP & SSL check verified') || u.title === 'Live HTTP & SSL check verified') {
+        return { title: tr('Site check verified'), sub: m.host, time: u.time };
       }
-      strip.innerHTML = html;
+      if (u.title === 'Google Search Console synced') {
+        return { title: tr('Search Console synced'), sub: m.host, time: u.time };
+      }
+      if (u.title === 'Google Search Console not connected yet') {
+        return { title: tr('Search Console pending'), sub: m.host, time: u.time };
+      }
+      return { title: u.title, sub: u.sub || '', time: u.time };
+    });
+    showWidget('hw-updates', updates.length > 0);
+    const hu = $('home-updates');
+    if (hu) {
+      const icons = [
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>',
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'
+      ];
+      hu.innerHTML = updates.map((u, i) =>
+        '<div class="hw-row">' +
+          '<span class="hw-ic">' + icons[i % icons.length] + '</span>' +
+          '<div class="hw-tx"><b>' + esc(u.title || '') + '</b><span>' + esc(u.sub || u.title || '') + '</span></div>' +
+          '<time class="num">' + esc(u.time || '') + '</time>' +
+        '</div>'
+      ).join('');
     }
 
-    // Verified summary (replaces Monthly Win Summary fake rows)
-    const wp = $('win-period');
-    if (wp) wp.innerHTML = connected ? '<span class="num">' + esc(fmtShortDate(g.last28Days.startDate)) + ' – ' + esc(fmtShortDate(g.last28Days.endDate)) + '</span>' : 'Verified <span class="num">' + esc(fmtShortDate(LIVE_METRICS.updatedAt)) + '</span>';
-    const rows = $('win-rows');
-    if (rows) {
-      const r = [];
-      if (connected) {
-        const ch = g.changeVsPrevious28Days || {};
-        r.push(['Organic clicks · 28 days', num(g.last28Days.clicks) + ' <span class="win-delta">(' + pct(ch.clicksPct) + ')</span>']);
-        r.push(['Search impressions · 28 days', num(g.last28Days.impressions) + ' <span class="win-delta">(' + pct(ch.impressionsPct) + ')</span>']);
-        r.push(['Previous 28 days', num(g.previous28DaysDomainProperty.clicks) + ' clicks · ' + num(g.previous28DaysDomainProperty.impressions) + ' impressions']);
-        r.push(['Average Google position', Number(g.last28Days.position).toFixed(1)]);
-      } else {
-        r.push(['Organic clicks · 28 days', '0']);
-        r.push(['Search impressions · 28 days', '0']);
-        r.push(['Google Search Console', '<span class="win-note">Not connected yet</span>']);
-      }
-      if (live) {
-        r.push(['Live status', live.reachable ? 'HTTP ' + live.httpStatus + ' · Live' : 'Not reachable over HTTPS']);
-        if (live.ttfbMsMedian != null) r.push(['Server response time', num(live.ttfbMsMedian) + ' ms']);
-        if (live.ssl && live.ssl.expiresAtDubai) {
-          const until = (window.websLang && window.websLang() === 'ar') ? '<span class="ar-run">' + tr('Valid until') + '</span>' : tr('Valid until');
-          r.push(['SSL certificate', until + ' <span class="num">' + esc(fmtDayYear(live.ssl.expiresAtDubai)) + '</span>' + (live.ssl.daysRemaining != null ? '<br><span class="win-note">' + daysLeftHtml(live.ssl.daysRemaining) + '</span>' : '')]);
-        }
-      }
-      r.push(['Last verified check', stamp]);
-      rows.innerHTML = r.map((x) => '<div class="kv-row"><span class="kv-key">' + esc(x[0]) + '</span><span class="num kv-val">' + x[1] + '</span></div>').join('');
+    const score = speedScoreOf(live, client);
+    showWidget('hw-speed', score != null);
+    if (score != null) {
+      if ($('hw-speed-score')) $('hw-speed-score').textContent = String(Math.round(score));
+      if ($('hw-speed-note')) $('hw-speed-note').textContent = tr(score >= 90 ? 'Weekly check passed' : 'Needs attention');
+      const fill = $('hw-speed-fill');
+      if (fill) fill.style.setProperty('--hw-fill', String(Math.max(0, Math.min(1, score / 100))));
     }
+
+    const pages = Array.isArray(client.editPages) ? client.editPages.filter((p) => p && p.label) : [];
+    showWidget('hw-pages', pages.length > 0);
+    if (pages.length) {
+      if ($('hw-pages-count')) $('hw-pages-count').textContent = String(pages.length);
+      const chips = pages.slice(0, 3).map((p, i) => '<span style="animation-delay:' + (0.55 + i * 0.08) + 's">' + esc(p.label) + '</span>');
+      if (pages.length > 3) chips.push('<span style="animation-delay:.8s">+' + (pages.length - 3) + '</span>');
+      if ($('hw-page-chips')) $('hw-page-chips').innerHTML = chips.join('');
+    }
+
+    const speedOn = score != null;
+    const pagesOn = pages.length > 0;
+    if ($('hw-pages')) $('hw-pages').classList.toggle('hw-span2', pagesOn && !speedOn);
+    if ($('hw-speed')) $('hw-speed').classList.toggle('hw-span2', speedOn && !pagesOn);
+    if ($('hw-response')) $('hw-response').classList.toggle('hw-span2', hasTtfb && !hasSsl);
+    if ($('hw-ssl')) $('hw-ssl').classList.toggle('hw-span2', hasSsl && !hasTtfb);
+
+    replayHomeMotion();
+  }
+
+  function renderRealMetrics(key) {
+    const m = metricsFor(key);
+    const live = m.live;
+    const stamp = fmtDubai(LIVE_METRICS.updatedAt);
+    renderHomeWidgets(key);
     // Vault: real SSL + live status (replaces unverified renewal/backup text)
     $('vault-domain').textContent = m.host;
     if ($('vault-ssl-status')) {
@@ -500,29 +599,11 @@
     }
     if ($('vault-live-status')) $('vault-live-status').textContent = live ? ('HTTP ' + live.httpStatus + (live.reachable ? ' · Live' : ' · Not reachable') + (live.ttfbMsMedian != null ? ' · ' + num(live.ttfbMsMedian) + ' ms' : '')) : '—';
     if ($('vault-live-check')) $('vault-live-check').textContent = stamp;
-    const liveLog = document.querySelector('.home-updates-head .section-label');
-    if (liveLog) {
-      const day = fmtShortDate(LIVE_METRICS.updatedAt);
-      liveLog.innerHTML = '<span class="live-log-dot" aria-hidden="true"></span>' + tr('Last verified') + ' · <span class="num">' + esc(day) + '</span>';
-    }
     if ($('ceo-live-summary')) {
       const parts = Object.keys(CLIENTS).filter((k) => k !== 'ceo').map((k) => { const mm = metricsFor(k); return mm.host + ' ' + (mm.live ? 'HTTP ' + mm.live.httpStatus + (mm.live.reachable ? ' live' : ' not reachable') : 'not checked'); });
       $('ceo-live-summary').textContent = 'Live check ' + stamp + ' · ' + parts.join(' · ');
     }
 
-    const head = document.querySelector('.home-win .section-heading');
-    if (head) head.textContent = 'Verified Site Summary';
-
-    // Recent updates (Home)
-    const hu = $('home-updates');
-    if (hu) {
-      hu.innerHTML = realUpdates(key).slice(0, 4).map((u) =>
-        '<div class="timeline-item">' +
-          '<div><div class="timeline-title">' + updateTitleHtml(u) + '</div><div class="timeline-sub">' + updateSubHtml(u) + '</div></div>' +
-          '<span class="num timeline-date">' + esc(u.time) + '</span>' +
-        '</div>'
-      ).join('');
-    }
   }
 
   function localEvents(key) {
@@ -660,7 +741,7 @@
     if (pillName) pillName.textContent = clientShortName(key, c);
     const trial = getTrialState(c);
     const locked = isTrialLocked();
-    $('care-plan-name').innerHTML = c.careName || '01 Standard · <span class="num">AED 975</span>/mo';
+    if ($('care-plan-name')) $('care-plan-name').innerHTML = c.careName || '01 Standard · <span class="num">AED 975</span>/mo';
     if ($('invoice-plan')) {
       $('invoice-plan').textContent = c.invoicePlan || 'Standard Care Plan · Monthly';
       $('invoice-amount').textContent = c.invoiceAmount || 'AED 975';
@@ -692,12 +773,14 @@
         $('invoice-included-list').innerHTML = items.map((it) => '<li>' + chkSvg + '<span>' + esc(it) + '</span></li>').join('');
       }
     }
-    if (trial) {
-      $('care-plan-desc').innerHTML = locked
-        ? '7-Day Care Trial completed · Live website, Vault &amp; Billing remain open. Choose a monthly plan to resume edits.'
-        : '7-Day Complimentary Care Trial · <span class="num">' + esc(trial.label) + '</span>.';
-    } else {
-      $('care-plan-desc').innerHTML = c.careDesc || 'Next invoice due <span class="num">1 Jan 2027</span> · Friday support, <span class="num">9 AM – 5 PM</span>.';
+    if ($('care-plan-desc')) {
+      if (trial) {
+        $('care-plan-desc').innerHTML = locked
+          ? '7-Day Care Trial completed · Live website, Vault &amp; Billing remain open. Choose a monthly plan to resume edits.'
+          : '7-Day Complimentary Care Trial · <span class="num">' + esc(trial.label) + '</span>.';
+      } else {
+        $('care-plan-desc').innerHTML = c.careDesc || 'Next invoice due <span class="num">1 Jan 2027</span> · Friday support, <span class="num">9 AM – 5 PM</span>.';
+      }
     }
     if ($('edits-trial-lock') && $('edit-panel-request')) {
       $('edits-trial-lock').hidden = !locked;
@@ -910,7 +993,11 @@
       while (aliWalker.nextNode()) {
         if (/\bAli\b/.test(aliWalker.currentNode.nodeValue)) aliHits.push(aliWalker.currentNode);
       }
-      aliHits.forEach((n) => { n.nodeValue = n.nodeValue.replace(/\bAli\b/g, 'Webs'); });
+      aliHits.forEach((n) => {
+        const host = n.parentElement;
+        if (host && host.closest && host.closest('#greeting, #arrival-hello, .greeting, .arrival-hello')) return;
+        n.nodeValue = n.nodeValue.replace(/\bAli\b/g, 'Webs');
+      });
     }
   }
 
@@ -1144,7 +1231,7 @@
   // Register Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=46').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=47').catch(() => {});
     });
   }
 
@@ -1769,114 +1856,12 @@ function avatarSvg(id) {
   // ===================== webs-v20: Webs wordmark in top nav -> Home (never an external site) =====================
   if ($('topnav-home')) $('topnav-home').addEventListener('click', () => switchTab('home'));
 
-  // ===================== webs-v20: Home screen animation (CEO-approved preview motion) =====================
+  // ===================== webs-v47: widget home motion always plays =====================
   (function homeAnimation() {
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-    const seg = (t, s, e) => clamp((t - s) / (e - s));
-    const easeOut = (x) => 1 - Math.pow(1 - x, 3);
-    const easeInOut = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-    const home = $('screen-home');
-    if (!home) return;
-    let raf = 0;
-    const counters = ['m-leads', 'm-visits', 'm-uptime', 'home-growth'].map((id) => $(id)).filter(Boolean);
-    const targets = new Map();
-    function parseNum(txt) {
-      const m = String(txt).match(/^([^\d-]*)(-?[\d,]*\.?\d+)(.*)$/);
-      if (!m) return null;
-      const raw = m[2].replace(/,/g, '');
-      const dec = raw.indexOf('.') >= 0 ? raw.split('.')[1].length : 0;
-      return { pre: m[1], val: parseFloat(raw), post: m[3], dec: dec, comma: m[2].indexOf(',') >= 0 };
-    }
-    function fmtNum(p, k) {
-      const v = p.val * k;
-      let s = p.dec ? v.toFixed(p.dec) : String(Math.round(v));
-      if (p.comma) s = Number(s).toLocaleString('en-US', { minimumFractionDigits: p.dec, maximumFractionDigits: p.dec });
-      return p.pre + s + p.post;
-    }
-    function items() {
-      const list = [];
-      const greet = document.querySelector('.home-hello');
-      if (greet) list.push([greet, 0.0]);
-      const blocks = [home.querySelector('.home-hero'), ...home.querySelectorAll('.action-card'),
-        home.querySelector('.home-updates-head'), home.querySelector('.home-updates'),
-        home.querySelector('.home-win'), home.querySelector('.home-care')].filter(Boolean);
-      blocks.forEach((el, i) => list.push([el, 0.28 + i * 0.075]));
-      const ceo = $('ceo-home-banner');
-      if (ceo) list.push([ceo, 0.2]);
-      return list;
-    }
-    function clearStyles(list) {
-      list.forEach(([el]) => { el.style.opacity = ''; el.style.transform = ''; });
-    }
-    function placeDot() { pinChartDot(); }
-    function finish() {
-      cancelAnimationFrame(raf);
-      clearStyles(items());
-      counters.forEach((el) => { if (targets.has(el)) el.textContent = targets.get(el).text; });
-      const line = $('chart-line'), area = $('chart-area'), rect = $('area-rect'), dot = $('chart-dot');
-      if (line) { line.style.strokeDasharray = ''; line.style.strokeDashoffset = ''; }
-      if (area) area.style.opacity = '';
-      if (rect) rect.setAttribute('width', '320');
-      if (dot) { dot.style.opacity = ''; dot.style.transform = ''; placeDot(); }
-    }
-    function play() {
-      cancelAnimationFrame(raf);
-      if (reduce) { finish(); return; }
-      counters.forEach((el) => {
-        const cur = targets.get(el);
-        const txt = (cur && el.dataset.animating === '1') ? cur.text : el.textContent;
-        const p = parseNum(txt);
-        if (p) targets.set(el, { text: txt, p: p });
-        el.dataset.animating = '1';
-      });
-      const list = items();
-      const line = $('chart-line'), area = $('chart-area'), rect = $('area-rect'), dot = $('chart-dot');
-      const t0 = performance.now();
-      const DUR = 2.6;
-      function frame(now) {
-        const t = (now - t0) / 1000;
-        list.forEach(([el, s]) => {
-          const p = easeOut(seg(t, s, s + 0.6));
-          el.style.opacity = String(p);
-          el.style.transform = 'translateY(' + ((1 - p) * (s === 0 ? 8 : 10)) + 'px)';
-        });
-        counters.forEach((el, i) => {
-          const tg = targets.get(el);
-          if (tg) el.textContent = fmtNum(tg.p, easeOut(seg(t, 0.42 + i * 0.07, 1.27 + i * 0.07)));
-        });
-        const dp = easeInOut(seg(t, 0.85, 2.2));
-        if (line) { line.style.strokeDasharray = '1'; line.style.strokeDashoffset = String(1 - dp); }
-        if (rect) rect.setAttribute('width', String(320 * dp));
-        if (area) area.style.opacity = String(easeOut(seg(t, 1.1, 2.4)));
-        if (dot) {
-          placeDot();
-          const dIn = easeOut(seg(t, 2.1, 2.5));
-          dot.style.opacity = String(dIn);
-          dot.style.transform = 'scale(' + (0.6 + 0.4 * dIn) + ')';
-        }
-        if (t < DUR) raf = requestAnimationFrame(frame);
-        else { counters.forEach((el) => { el.dataset.animating = ''; }); finish(); }
-      }
-      raf = requestAnimationFrame(frame);
-    }
-    window.addEventListener('resize', placeDot);
-    // Play when Home opens (tab switch) and on first load once the globe loader has faded.
+    const play = () => { try { replayHomeMotion(); } catch (e) {} };
     document.querySelectorAll('[data-tab="home"], [data-go-tab="home"], #topnav-home').forEach((b) => {
       b.addEventListener('click', () => setTimeout(play, 0));
     });
-    const loader = $('loader');
-    let started = false;
-    const start = () => { if (started) return; started = true; finish(); placeDot(); };
-    if (window.ResizeObserver) {
-      const svg = $('chart-wrap') && $('chart-wrap').querySelector('svg');
-      if (svg) new ResizeObserver(() => placeDot()).observe(svg);
-    }
-    if (loader && !loader.classList.contains('hidden')) {
-      const mo = new MutationObserver(() => { if (loader.classList.contains('hidden')) { mo.disconnect(); start(); } });
-      mo.observe(loader, { attributes: true, attributeFilter: ['class'] });
-      setTimeout(start, 9000);
-    } else start();
     window.websPlayHomeAnimation = play;
   })();
 
