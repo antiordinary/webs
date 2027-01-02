@@ -1,7 +1,8 @@
-/* webs-v47 — English (ltr) and Arabic (rtl). Brand, domains, codes, mail and phone stay as written. */
+/* webs-v48 — English (ltr) and Arabic (rtl). Brand, domains, codes, mail and phone stay as written. */
 (function () {
   var AR = {
     'Example': 'مثال',
+    'Awtar Music Institute': 'معهد أوتار للموسيقى',
     'Custom': 'مخصص',
     'Special': 'خاص',
     'Prices to be discussed with us': 'تُحدَّد الأسعار بالتشاور معنا',
