@@ -6198,6 +6198,7 @@ html[data-mode="dark"] .auth-trademark {
   color: #141519;
   font-weight: 600;
 }
+#screen-packages > .pkg-card.tone-addup { flex-wrap: wrap; }
 #screen-packages > .pkg-card.pkg-custom {
   cursor: default;
   border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
@@ -6207,6 +6208,7 @@ html[data-mode="dark"] .auth-trademark {
 html[dir="rtl"] #screen-packages .pkg-example-label { letter-spacing: 0; }
 @media (min-width: 900px) {
   #screen-packages > .pkg-card.tone-titanium { row-gap: 22px; }
+  #screen-packages > .pkg-card.tone-addup,
   #screen-packages > .pkg-card.pkg-custom { grid-column: 1 / -1; }
   #screen-packages .tone-titanium .pkg-example { margin-top: 0; padding-top: 20px; }
   #screen-packages .pkg-example-media { gap: 12px; }
